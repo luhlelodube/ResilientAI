@@ -1,0 +1,192 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern, microtype, booktabs, tabularx, array, enumitem, xcolor, tikz, hyperref}
+\usetikzlibrary{positioning,arrows.meta}
+\definecolor{navy}{HTML}{17324D}
+\definecolor{teal}{HTML}{176B70}
+\hypersetup{colorlinks=true,linkcolor=navy,urlcolor=teal,pdftitle={ResilientAI Project Proposal V1.0},pdfauthor={Luhlelo Bonkhe Dube}}
+\usepackage{titlesec}
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{teal}}{\thesubsection}{0.6em}{}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlist{nosep,leftmargin=*}\renewcommand{\arraystretch}{1.2}
+\widowpenalty=10000\clubpenalty=10000\raggedbottom\pagestyle{empty}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\begin{document}
+\begin{center}
+{\large\bfseries National Dong Hwa University}\\ Department of Computer Science and Information Engineering\\[22mm]
+{\color{teal}\large\bfseries DISTRIBUTED SYSTEMS TERM PROJECT PROPOSAL}\\[5mm]
+{\fontsize{34}{40}\selectfont\bfseries\color{navy} ResilientAI}\\[4mm]
+{\Large An Adaptive, Fault-Tolerant Distributed AI Task Scheduling and Execution Framework}\\[13mm]
+\begin{tabular}{rl}
+Student & Luhlelo Bonkhe Dube\\
+Student ID & 411221323\\
+Course & Distributed Systems\\
+Course codes & CSIE52400 / CSIE71900 / CSIEM0140\\
+Instructor & Prof. Shiow-yang Wu\\
+Semester & Fall 2026\\
+Semester theme & Distributed Systems \& Artificial Intelligence\\
+Version & V1.0\\
+Date & December 10, 2026\\
+\end{tabular}\\[12mm]
+{\color{teal}\rule{0.85\linewidth}{0.6pt}}
+\end{center}
+\section*{Abstract}
+ResilientAI proposes a distributed AI task scheduling and execution framework that coordinates independent computational workers through remote procedure calls and message-oriented middleware. The system will integrate real pretrained neural network inference, adaptive scheduling, dynamic worker registration, persistent task management, failure detection, task recovery, duplicate and stale result protection, and Lamport logical clocks. Docker containers, RabbitMQ, XML-RPC and ONNX Runtime will support a reproducible implementation. A lightweight web dashboard will expose operational status and performance. Controlled experiments will evaluate correctness, scalability, scheduling effectiveness, communication overhead and worker-level resilience. The project emphasizes the application of distributed systems principles to AI infrastructure rather than the development of a new neural network.
+
+\textbf{Keywords:} Distributed systems, AI inference, adaptive scheduling, fault tolerance, message queues, RPC, logical clocks.
+\newpage
+\section{Background and motivation}
+AI inference services must accommodate concurrent computational workloads under limited resources. A single inference process may become a bottleneck or interrupt ongoing work when it fails. Distributing requests across independent workers can improve capacity, but introduces communication costs, coordination requirements, inconsistent observations of worker health and ambiguous execution outcomes. ResilientAI applies concepts from the Distributed Systems course to these challenges through a functioning system and controlled evaluation.
+\section{Problem statement}
+The central problem is how to coordinate independent AI inference workers while adapting task allocation to changing load and availability, recovering unfinished tasks, and maintaining consistent authoritative results despite retries, delayed messages and worker failures.
+\section{Aim and objectives}
+The aim is to design, implement and experimentally evaluate a distributed AI execution framework. Specific objectives are to:
+\begin{enumerate}
+\item Establish independent network-connected coordinator and worker processes using Docker.
+\item Implement direct RPC control operations and indirect RabbitMQ communication.
+\item Execute real AI inference concurrently across workers.
+\item Compare round-robin and adaptive load-aware scheduling.
+\item Support dynamic worker registration, persistent task state and worker failure recovery.
+\item Prevent duplicate and stale result commitments using execution attempts and atomic state transitions.
+\item Apply Lamport logical clocks and structured distributed event logs.
+\item Provide a live web monitoring dashboard and automated correctness tests.
+\item Conduct scalability, fault injection and communication overhead experiments.
+\end{enumerate}
+\section{Research questions}
+\begin{enumerate}[label=RQ\arabic*.,leftmargin=2.1em]
+\item How does distributed inference compare with direct local inference in execution time and throughput?
+\item How does worker count affect performance and resource utilization?
+\item How does adaptive scheduling compare with round-robin under homogeneous and heterogeneous workloads?
+\item To what extent can unfinished tasks be recovered after worker failures?
+\item How do communication delays, message sizes and reliability mechanisms affect execution?
+\item Can logical clocks, attempt identifiers and atomic state transitions support consistent and traceable task management?
+\end{enumerate}
+\newpage
+\section{Proposed system architecture}
+The system uses a central coordinator and independent computational workers. Clients submit tasks through a REST API. The coordinator owns task state, selects workers and publishes assignments to dedicated queues. Workers register and validate attempts using XML-RPC and return inference results through RabbitMQ. Per-worker queues ensure that the project's scheduler, rather than the broker's consumer selection, controls task allocation.
+\begin{center}
+\begin{tikzpicture}[font=\small, node distance=9mm, block/.style={draw=navy,rounded corners=3pt,fill=navy!5,align=center,minimum height=10mm}, worker/.style={block,draw=teal,fill=teal!6,minimum width=40mm}, arr/.style={-{Latex[length=2mm]},thick,draw=navy}]
+\node[block,minimum width=60mm] (client) {Client / load generator / dashboard};
+\node[block,below=of client,minimum width=100mm] (coord) {Coordinator: REST API / XML-RPC\\Scheduler, registry, recovery, event logging};
+\node[block,right=5mm of coord,minimum height=15mm] (db) {SQLite\\Outbox};
+\node[block,below=of coord,minimum width=100mm,fill=teal!6] (broker) {RabbitMQ: direct exchange\\Per-worker queues / result queue / dead-letter queue};
+\node[worker,below=of broker] (w2) {Worker 2\\Model replica};
+\node[worker,left=5mm of w2] (w1) {Worker 1\\Model replica};
+\node[worker,right=5mm of w2] (w3) {Worker 3\\Model replica};
+\draw[arr,<->] (client)-- node[right]{HTTP} (coord);\draw[arr,<->] (coord)--(db);\draw[arr,<->] (coord)--node[right]{AMQP}(broker);
+\foreach \w in {w1,w2,w3}{\draw[arr,<->] (broker.south) -- (\w.north);}
+\draw[arr,dashed] (w1.west) -- ++(-5mm,0) |- node[pos=.25,left,align=center]{RPC\\control} (coord.west);
+\end{tikzpicture}\\[2mm]
+{\small Figure 1. Proposed logical deployment; additional workers may register dynamically.}
+\end{center}
+\subsection{Component responsibilities}
+\begin{tabularx}{\linewidth}{@{}p{39mm}Y@{}}\toprule
+Component & Responsibility\\\midrule
+Coordinator & API, registration, scheduling, authoritative task state, recovery and result validation.\\
+RabbitMQ & Durable task routing, result delivery, acknowledgments and redelivery.\\
+AI workers & Independent inference, heartbeat reporting, attempt validation and local logical clocks.\\
+SQLite & Persistent tasks, attempts, results, event records and transactional outbox.\\
+Dashboard & Read-only display of worker health, task states, scheduling and measured metrics.\\
+Experiment runner & Controlled workloads, fault injection and reproducible measurements.\\\bottomrule
+\end{tabularx}
+\newpage
+\section{AI workload and scheduling methodology}
+\subsection{Real AI inference}
+The initial workload is image classification using a pretrained MobileNetV3 model and CPU-based ONNX Runtime. Each worker loads an independent replica of the same model and processes separate image requests. This is request-parallel replicated-model inference, not model parallelism or distributed training. The exact model artifact, image dataset, licenses, preprocessing and numerical tolerance will be verified before implementation. Model and input checksums will support repeatability.
+\subsection{Scheduling policies}
+Round-robin will cyclically select eligible workers as the baseline. Adaptive scheduling will select the eligible worker with the lowest estimated completion cost:
+\[S_i=(q_i+1)\hat{t}_i+\hat{L}_i.\]
+Here $q_i$ denotes outstanding assigned tasks, $\hat{t}_i$ estimated processing duration, and $\hat{L}_i$ estimated communication cost. Processing estimates will be updated using an exponentially weighted moving average. Workers initially have one inference slot. Both policies will share identical eligibility rules and reliability mechanisms; the adaptive policy is a proposed heuristic, not a proven improvement.
+\section{Reliability and distributed coordination}
+\subsection{Failure handling and persistence}
+Workers will report periodic heartbeats. Timeouts indicate suspected failures, not proof of a crash. Unfinished attempts assigned to unavailable workers will be invalidated and recoverable tasks reassigned with new attempt identifiers. Worker session IDs distinguish process restarts. Atomic result validation will reject duplicates and obsolete attempts. The intended guarantee is at most one accepted successful result per logical task, not exactly-once physical execution.
+
+A transactional outbox will record assignment state and outgoing messages in one SQLite transaction. Publisher confirms, mandatory routing checks and manual acknowledgments will support reliable delivery. Workers will acknowledge tasks after confirmed result publication; the coordinator will acknowledge results after durable commitment or safe rejection. Retries may still cause duplicate delivery. Bounded retries and task deadlines will prevent indefinite recovery loops.
+\subsection{Logical clocks and observability}
+Each process maintains a Lamport counter, incrementing it for local and send events and updating it on receipt using $C_i\leftarrow\max(C_i,C_m)+1$. Structured logs will record message, task, attempt and process-session identifiers. Tests will check happened-before timestamp invariants. Logical clocks are not physical timers; monotonic clocks will measure durations and evaluate leases. The dashboard will show actual task, worker, scheduling and event information.
+\newpage
+\section{Course alignment and expected contributions}
+\begin{tabularx}{\linewidth}{@{}p{34mm}YY@{}}\toprule
+Lecture & Applied knowledge & Planned evidence\\\midrule
+01 Introduction & Transparency, scalability, dependability & Multi-worker execution and crash recovery\\
+02 Basic Concepts & Middleware, process isolation & Independent container services\\
+03 Architectures and Models & Coordinator-worker architecture, failure models & Architecture and failure assumptions\\
+04 Networking & TCP/IP, latency, throughput & Communication measurements\\
+05 Processes and OS Support & Concurrency, adaptive load sharing & Concurrent execution and scheduling tests\\
+06 Communication & Message passing, serialization, network endpoints & RPC and AMQP interfaces\\
+07a RPC & Request-reply, retries, duplicate filtering & Control operations and protocol tests\\
+07b RMI & Remote interfaces and invocation semantics & Conceptual comparison with RPC\\
+08 Indirect Communication & Message queues, space/time uncoupling & RabbitMQ routing and redelivery\\
+09 Coordination & Logical clocks, happened-before & Event traces and invariant tests\\
+Semester theme & Distributed systems for AI & Real replicated-model inference\\\bottomrule
+\end{tabularx}
+
+Beyond isolated classroom exercises, the project will integrate adaptive scheduling, execution attempt fencing, transactional outbox persistence, fault injection, distributed tracing and a monitoring dashboard into a single operational system. These are engineering contributions, not claims of research novelty.
+\section{Experimental methodology}
+\begin{tabularx}{\linewidth}{@{}p{40mm}YY@{}}\toprule
+Experiment & Configuration & Measures\\\midrule
+E01 Correctness & Local vs distributed inference & Prediction agreement\\
+E02 Scalability & 1, 2, 4 workers & Throughput, speedup, efficiency\\
+E03 Scheduling & Round-robin vs adaptive & Completion time, p95 latency\\
+E04 Heterogeneity & Different CPU limits & Load balance, throughput\\
+E05 Concurrency & 10, 50, 100 concurrent submissions & Queue and response latency\\
+E06 Fault tolerance & Worker crash/restart/isolation & Recovery time, success rate\\
+E07 Communication & Payload sizes and injected delays & Bytes, latency\\
+E08 Coordination & Duplicate and stale messages & Invalid commits, clock violations\\
+E09 Resource utilization & Different worker counts & CPU, RAM, duration\\\bottomrule
+\end{tabularx}
+\newpage
+\subsection{Evaluation controls}
+Principal performance scenarios will be repeated at least three times using the same model, workload manifest, warm-up procedure, thread settings and recorded resource configuration. Direct local inference and one-worker distributed inference will distinguish middleware overhead from parallel execution benefits. Application message sizes will be reported separately from network traffic. Raw logs, configurations and results will be retained. No performance claims will be made before measurement.
+\section{Development environment}
+\begin{tabularx}{\linewidth}{@{}p{53mm}Y@{}}\toprule
+Component & Verified configuration (December 10, 2026)\\\midrule
+Host & Razer Blade 14 (2022), Windows 11 Home x64\\
+CPU & AMD Ryzen 9 6900HX; 8 cores, 16 logical processors\\
+Memory & 16 GB installed; 15.26 GiB reported usable\\
+GPU & NVIDIA GeForce RTX 3080 Ti Laptop GPU, 16 GB VRAM\\
+Free storage & 376.49 GiB reported on C: drive\\
+Host Python / pip & 3.12.10 / 25.0.1\\
+Docker Desktop / Engine & 4.52.0 / 29.0.1; Linux amd64 context\\
+Docker Compose & 2.40.3-desktop.1\\
+WSL & 2.6.1.0; Ubuntu and docker-desktop running under WSL2\\
+Docker resources & 16 logical CPUs; 7.39 GiB reported memory\\
+Git / VS Code & 2.52.0.windows.1 / 1.150.0\\\bottomrule
+\end{tabularx}
+
+The proposed software stack is Python 3.12, FastAPI, XML-RPC, RabbitMQ, Pika, SQLite, ONNX Runtime, psutil, Pytest, pandas, NumPy and Matplotlib. Docker Compose will provision isolated services and persistent volumes. The main experiments will use CPU inference; optional GPU acceleration is not required. Dependency compatibility and container resource consumption remain to be tested.
+\section{Expected contributions and limitations}
+Expected outputs include a working distributed inference framework, two scheduling policies, persistent task recovery, duplicate-safe result commitment, logical event tracing, a live dashboard and a reproducible benchmark suite. The initial system runs on one physical host; it demonstrates logical distribution and process-level failures, not geographic distribution or multi-host scaling. The coordinator and broker remain single points of failure. Byzantine faults, permanent infrastructure failure, distributed consensus and exactly-once physical execution are outside scope. Performance gains are not assumed.
+\newpage
+\section{Development schedule}
+\begin{tabularx}{\linewidth}{@{}p{34mm}Y@{}}\toprule
+December 2026 & Planned activities\\\midrule
+10-11 & Proposal, architecture specification and environment verification\\
+11-12 & Container smoke tests, model and workload verification\\
+12-14 & Distributed communication and execution baseline\\
+14-16 & Scheduling, registration and persistent state\\
+16-17 & Failure recovery and result protection\\
+17-18 & Logical clocks, structured logging and dashboard\\
+18-20 & Automated testing and experimental evaluation\\
+20-22 & Report, README and analysis\\
+22-23 & Demonstration video and final submission verification\\\bottomrule
+\end{tabularx}
+
+The internal completion deadline is December 23, 2026. The final examination and independent study video are due December 24. The term project submission period is December 28-31, subject to confirmation on e-Learning. The independent study is a separate assessment; this project does not reproduce the selected paper.
+\section{Expected deliverables}
+\begin{enumerate}
+\item Formal project proposal.
+\item Complete project source code.
+\item Data and configuration files.
+\item Automated test cases and experimental results.
+\item README and execution instructions.
+\item Project demonstration video.
+\item Final project report in PDF format.
+\end{enumerate}
+\section{Conclusion}
+ResilientAI will apply distributed architecture, remote invocation, indirect communication, concurrency, failure handling and coordination to a genuine AI workload. The project will prioritize correctness and reproducibility, with meaningful experiments and explicit limitations. At proposal stage the environment has been inspected, but application functionality and experimental outcomes remain unverified.
+\section*{Course material basis}
+S.-y. Wu, \emph{Distributed Systems}, National Dong Hwa University, Fall 2026. Course information and lectures 01-09, including Lecture 07a (RPC) and 07b (RMI); Independent Study: Students \& Papers announcement. These course materials establish the academic context and lecture alignment. External model and software references will be documented once exact artifacts and versions are selected.
+\end{document}
