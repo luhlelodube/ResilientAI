@@ -1,0 +1,64 @@
+[
+    {
+        "Id": "sha256:42765a59429b70da31e28057488b90f3226574e409833551a343da8107cf9d4d",
+        "RepoTags": [
+            "resilientai-inference:phase2"
+        ],
+        "RepoDigests": [
+            "resilientai-inference@sha256:42765a59429b70da31e28057488b90f3226574e409833551a343da8107cf9d4d"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-12-11T14:36:23.090350333Z",
+        "Config": {
+            "User": "10001:10001",
+            "Env": [
+                "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "LANG=C.UTF-8",
+                "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+                "PYTHON_VERSION=3.12.16",
+                "PYTHON_SHA256=b5796915dc45ff745cfb4e990a7e7c93d6f546328a102ce31448d69ebc37575c",
+                "PYTHONDONTWRITEBYTECODE=1",
+                "PYTHONUNBUFFERED=1",
+                "PIP_NO_CACHE_DIR=1"
+            ],
+            "Entrypoint": [
+                "python",
+                "-m",
+                "src.worker.inference"
+            ],
+            "WorkingDir": "/app",
+            "Labels": {
+                "org.opencontainers.image.description": "CPU inference environment for ResilientAI workers",
+                "org.opencontainers.image.title": "ResilientAI Inference",
+                "org.opencontainers.image.version": "1.0.0"
+            }
+        },
+        "Architecture": "amd64",
+        "Os": "linux",
+        "Size": 115756935,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:54ae9782e24f4abba5eebc5cc388f983b590abb011b69f20e0e592240bb7a698",
+                "sha256:dc8af65e94dc68431087c659ec8fe872bd0554ddbfd8c82fdab7ce035d778857",
+                "sha256:e1beed03d15a898c7106b87ab2c37ddd392bd1f69b08600b6c886b5b80bc1ae6",
+                "sha256:7283aa26293991a17d79b1cdb1da7786e3242b5caa67439cec6964ee545ff2b8",
+                "sha256:7bb70b042f46410005c4809bd9d5419f4d84f39c7b8099720ae3e0a67317d336",
+                "sha256:74efcbd524c8b7f0f4a7d57f57227002048ad84287c8dcf79b0123e67c905890",
+                "sha256:4c4a21e18e52d8200cc31b7a082c1d4fdc43c26c3896ec23e742d0a7ad98d1ff",
+                "sha256:bfd3effd03c92778d57fc9194bf81d6a42104925f43642bb2f721439912e870b",
+                "sha256:10a651129110de654951366fcf37223fa274b3e9209d207e445dd552ad3e4697",
+                "sha256:4d5e0cd751837661c7c1bb1708128259f7bcc0cd5df517ad995adb47cde3a241",
+                "sha256:c3d721a9b4060f5c89ee4c903c7baefcb024c6b2bfc85e26e3c1ccb279654fcb"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-12-11T14:48:07.960052906Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "digest": "sha256:42765a59429b70da31e28057488b90f3226574e409833551a343da8107cf9d4d",
+            "size": 856
+        }
+    }
+]

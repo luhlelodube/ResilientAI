@@ -1,0 +1,49 @@
+{
+  "workload_id": "resilientai_initial_workload",
+  "version": "1.0.0",
+  "purpose": "Functional inference verification and preliminary CPU benchmarking",
+  "acquisition_date": "2026-12-11",
+  "unique_images": 3,
+  "redistribution_status": "pending_review",
+  "images": [
+    {
+      "filename": "dog.jpg",
+      "source_url": "https://raw.githubusercontent.com/pytorch/hub/master/images/dog.jpg",
+      "sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "size_bytes": 661378,
+      "width": 1546,
+      "height": 1213,
+      "color_mode": "RGB",
+      "verified_top_prediction": "Samoyed",
+      "verified_class_id": 258
+    },
+    {
+      "filename": "cat.jpg",
+      "source_url": "https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/timm/cat.jpg",
+      "sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "size_bytes": 173131,
+      "width": 640,
+      "height": 480,
+      "color_mode": "RGB",
+      "verified_top_prediction": "Egyptian cat",
+      "verified_class_id": 285
+    },
+    {
+      "filename": "parrots.png",
+      "source_url": "https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/parrots.png",
+      "sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "size_bytes": 207553,
+      "width": 768,
+      "height": 512,
+      "color_mode": "L",
+      "verified_top_prediction": "macaw",
+      "verified_class_id": 88
+    }
+  ],
+  "limitations": [
+    "Three unique images only.",
+    "Not a representative classification accuracy dataset.",
+    "Repeated requests measure execution performance rather than model generalization.",
+    "Image redistribution rights require separate verification."
+  ]
+}

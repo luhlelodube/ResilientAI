@@ -13,4 +13,60 @@ Host Python 3.12.10, pip 25.0.1, Git 2.52.0.windows.1, VS Code 1.150.0. WSL 2.6.
 - Created resilientai-test-network, started Python HTTP server in independent container and executed client container using service hostname: HTTP 200, PASS.
 - Stopped temporary server and removed test network. Nine previous containers remained stopped.
 
-Resource budgets and exact runtime dependency pins remain pending. No GPU container test, RabbitMQ test or actual model execution performed. Host ports require recheck after Docker startup.
+## Phase 1 final verification
+
+Host ports 8000, 8080, 9000, 5672 and 15672 were checked before and after Docker startup. No listeners were observed during the environment checks.
+
+The initial Git baseline was committed as `6d49f85` and synchronized with origin/main.
+
+## Phase 2 environment - December 11, 2026
+
+Host virtual environment:
+
+- Python 3.12.10.
+- pip 26.3.1.
+- ONNX Runtime 1.32.0.
+- ONNX 1.23.2.
+- NumPy 2.5.5.
+- Pillow 13.0.0.
+- Pytest 9.2.0.
+- psutil 7.2.2.
+
+Windows dependency consistency and CPUExecutionProvider availability verified.
+
+Exact Windows and Linux dependency versions are recorded in requirements-windows.lock.txt and requirements-linux.lock.txt.
+
+## Verified Linux inference container
+
+- Docker Desktop 4.52.0.
+- Docker Engine 29.0.1.
+- Linux amd64 architecture.
+- 16 available logical processors.
+- Docker memory allocation: 7933726720 bytes.
+- Inference test CPU quota: 1 CPU.
+- Inference test memory limit: 512 MiB.
+- Application UID and GID: 10001.
+- Read-only model and workload mounts.
+- Network disabled during inference verification.
+
+Pinned Python base image digest:
+
+`sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016`
+
+Final verified Phase 2 inference image ID:
+
+`sha256:42765a59429b70da31e28057488b90f3226574e409833551a343da8107cf9d4d`
+
+Reported image size: 115756935 bytes.
+
+## Verification results
+
+Real model inference passed on Windows and Linux Docker.
+
+All 44 Windows automated regression tests passed, including comparison against saved Linux prediction evidence.
+
+A non-fatal ONNX Runtime telemetry identifier persistence warning occurred during Linux execution. Inference remained successful.
+
+GPU container execution and RabbitMQ integration have not been verified.
+
+Dependency version locking improves reproducibility but does not pin individual package artifact hashes.

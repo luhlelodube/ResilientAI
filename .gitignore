@@ -37,3 +37,6 @@ models/*.pth
 # Raw inputs and run outputs are added deliberately after review
 data/raw/
 results/runs/
+
+# Downloaded third-party classification labels
+models/imagenet_classes.txt

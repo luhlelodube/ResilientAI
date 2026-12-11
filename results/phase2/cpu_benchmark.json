@@ -1,0 +1,4404 @@
+{
+  "benchmark": "standalone_cpu_inference",
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python_version": "3.12.10",
+    "onnxruntime_version": "1.32.0",
+    "logical_cpus": 16,
+    "physical_cores": 8
+  },
+  "configuration": {
+    "model_id": "mobilenetv3_small_075",
+    "model_sha256": "9d3c03b8334c9de3a09c30ea03162e0c116e7c3e2af00aa9e73709d5888de85d",
+    "provider": "CPUExecutionProvider",
+    "intra_op_threads": 1,
+    "inter_op_threads": 1,
+    "iterations_per_image": 100,
+    "warmup_iterations_per_image": 10,
+    "unique_images": 3,
+    "execution_mode": "sequential",
+    "input_mode": "preloaded_bytes"
+  },
+  "model_initialization_ms": 33.70169999834616,
+  "total_requests": 300,
+  "elapsed_seconds": 5.641956499996013,
+  "throughput_tasks_per_second": 53.17304378369666,
+  "resource_usage": {
+    "rss_before_mib": 76.75390625,
+    "rss_after_mib": 77.4765625,
+    "process_cpu_seconds": 5.625,
+    "average_cpu_percent_one_core_scale": 99.69945709443125
+  },
+  "overall": {
+    "preprocessing": {
+      "count": 300,
+      "mean_ms": 15.792216999883143,
+      "median_ms": 9.655799993197434,
+      "std_ms": 11.15081988724192,
+      "min_ms": 5.712500002118759,
+      "max_ms": 42.666699999244884,
+      "p95_ms": 36.9421350020275,
+      "p99_ms": 38.41316599573473
+    },
+    "inference": {
+      "count": 300,
+      "mean_ms": 2.4461093333472186,
+      "median_ms": 2.311099997314159,
+      "std_ms": 0.5270804624584787,
+      "min_ms": 1.752299998770468,
+      "max_ms": 4.68929999624379,
+      "p95_ms": 3.2557500009716027,
+      "p99_ms": 3.9785679958004034
+    },
+    "postprocessing": {
+      "count": 300,
+      "mean_ms": 0.09653833345510066,
+      "median_ms": 0.08489999891025946,
+      "std_ms": 0.028396563552221896,
+      "min_ms": 0.06880000000819564,
+      "max_ms": 0.23960000544320792,
+      "p95_ms": 0.15397999377455565,
+      "p99_ms": 0.17774099906091564
+    },
+    "total": {
+      "count": 300,
+      "mean_ms": 18.459870000030303,
+      "median_ms": 12.608000004547648,
+      "std_ms": 11.24558578294591,
+      "min_ms": 7.860199999413453,
+      "max_ms": 45.62859999714419,
+      "p95_ms": 39.58683000601013,
+      "p99_ms": 41.56029600126201
+    }
+  },
+  "per_image": {
+    "dog.jpg": {
+      "preprocessing": {
+        "count": 100,
+        "mean_ms": 30.831731999351177,
+        "median_ms": 30.718100002559368,
+        "std_ms": 5.343119362815205,
+        "min_ms": 23.651199997402728,
+        "max_ms": 42.666699999244884,
+        "p95_ms": 37.919694994343445,
+        "p99_ms": 41.33584299313953
+      },
+      "inference": {
+        "count": 100,
+        "mean_ms": 2.4398879999353085,
+        "median_ms": 2.3122999991755933,
+        "std_ms": 0.5283947426906113,
+        "min_ms": 1.786199994967319,
+        "max_ms": 4.005100010544993,
+        "p95_ms": 3.2576200006587896,
+        "p99_ms": 3.609990998520518
+      },
+      "postprocessing": {
+        "count": 100,
+        "mean_ms": 0.09345000085886568,
+        "median_ms": 0.08090000483207405,
+        "std_ms": 0.022499668756197702,
+        "min_ms": 0.07190000906120986,
+        "max_ms": 0.1664000010350719,
+        "p95_ms": 0.13381999960984103,
+        "p99_ms": 0.16610299877356738
+      },
+      "total": {
+        "count": 100,
+        "mean_ms": 33.482368999539176,
+        "median_ms": 33.84855001058895,
+        "std_ms": 5.726707997603351,
+        "min_ms": 25.88050000485964,
+        "max_ms": 45.62859999714419,
+        "p95_ms": 41.16005000396399,
+        "p99_ms": 45.1865650023683
+      }
+    },
+    "cat.jpg": {
+      "preprocessing": {
+        "count": 100,
+        "mean_ms": 7.855927999626147,
+        "median_ms": 7.535049997386523,
+        "std_ms": 1.583281047279999,
+        "min_ms": 5.712500002118759,
+        "max_ms": 14.177800010656938,
+        "p95_ms": 10.075475001212908,
+        "p99_ms": 10.821699998196
+      },
+      "inference": {
+        "count": 100,
+        "mean_ms": 2.4699089999194257,
+        "median_ms": 2.352549992792774,
+        "std_ms": 0.5498329276008868,
+        "min_ms": 1.752299998770468,
+        "max_ms": 4.68929999624379,
+        "p95_ms": 3.32482498997706,
+        "p99_ms": 4.386557996040212
+      },
+      "postprocessing": {
+        "count": 100,
+        "mean_ms": 0.09955100031220354,
+        "median_ms": 0.08705000072950497,
+        "std_ms": 0.03346478939254304,
+        "min_ms": 0.06880000000819564,
+        "max_ms": 0.23960000544320792,
+        "p95_ms": 0.1672000071266666,
+        "p99_ms": 0.2314820012543351
+      },
+      "total": {
+        "count": 100,
+        "mean_ms": 10.555436000286136,
+        "median_ms": 10.541250005189795,
+        "std_ms": 2.0055436562642557,
+        "min_ms": 7.860199999413453,
+        "max_ms": 18.91099999193102,
+        "p95_ms": 13.490854988776846,
+        "p99_ms": 14.213647995056842
+      }
+    },
+    "parrots.png": {
+      "preprocessing": {
+        "count": 100,
+        "mean_ms": 8.688991000672104,
+        "median_ms": 8.57700000051409,
+        "std_ms": 1.5294230815804482,
+        "min_ms": 6.594400008907542,
+        "max_ms": 11.76110000233166,
+        "p95_ms": 10.862580009415979,
+        "p99_ms": 11.251744999171935
+      },
+      "inference": {
+        "count": 100,
+        "mean_ms": 2.428531000186922,
+        "median_ms": 2.2431999968830496,
+        "std_ms": 0.5010090442537212,
+        "min_ms": 1.7820999928517267,
+        "max_ms": 3.9782999956514686,
+        "p95_ms": 3.1930600031046197,
+        "p99_ms": 3.92206799966516
+      },
+      "postprocessing": {
+        "count": 100,
+        "mean_ms": 0.09661399919423275,
+        "median_ms": 0.08605000039096922,
+        "std_ms": 0.027827101113470643,
+        "min_ms": 0.06909998774062842,
+        "max_ms": 0.17759999900590628,
+        "p95_ms": 0.15869499766267833,
+        "p99_ms": 0.17235298786545175
+      },
+      "total": {
+        "count": 100,
+        "mean_ms": 11.341805000265595,
+        "median_ms": 11.616499999945518,
+        "std_ms": 1.9364417291407197,
+        "min_ms": 8.653400000184774,
+        "max_ms": 15.661200013710186,
+        "p95_ms": 14.204330002394272,
+        "p99_ms": 14.764259998191852
+      }
+    }
+  },
+  "records": [
+    {
+      "iteration": 1,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 30.40529999998398,
+        "inference": 2.542699992773123,
+        "postprocessing": 0.079699995694682,
+        "total": 33.1447000062326
+      }
+    },
+    {
+      "iteration": 1,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 7.000300000072457,
+        "inference": 2.6236999983666465,
+        "postprocessing": 0.08600000001024455,
+        "total": 9.840499988058582
+      }
+    },
+    {
+      "iteration": 1,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 7.558600002084859,
+        "inference": 2.3167000035755336,
+        "postprocessing": 0.07980001100804657,
+        "total": 10.06539999798406
+      }
+    },
+    {
+      "iteration": 2,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 27.761200006352738,
+        "inference": 2.1590999967884272,
+        "postprocessing": 0.07770000956952572,
+        "total": 30.110199993941933
+      }
+    },
+    {
+      "iteration": 2,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 6.689900008495897,
+        "inference": 2.3123999999370426,
+        "postprocessing": 0.07860000187065452,
+        "total": 9.228400012943894
+      }
+    },
+    {
+      "iteration": 2,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 7.494899997254834,
+        "inference": 2.0994999940739945,
+        "postprocessing": 0.07760000880807638,
+        "total": 9.781900007510558
+      }
+    },
+    {
+      "iteration": 3,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 27.565800002776086,
+        "inference": 2.044900000328198,
+        "postprocessing": 0.0779999973019585,
+        "total": 29.79260000574868
+      }
+    },
+    {
+      "iteration": 3,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 6.418699995265342,
+        "inference": 2.76389998907689,
+        "postprocessing": 0.07539999205619097,
+        "total": 9.367199992993847
+      }
+    },
+    {
+      "iteration": 3,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 8.207899998524226,
+        "inference": 3.4099999902537093,
+        "postprocessing": 0.16899999172892421,
+        "total": 12.024399999063462
+      }
+    },
+    {
+      "iteration": 4,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 33.91339999507181,
+        "inference": 2.1606999944197014,
+        "postprocessing": 0.10170000314246863,
+        "total": 36.30419999535661
+      }
+    },
+    {
+      "iteration": 4,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 6.591400000615977,
+        "inference": 2.267600008053705,
+        "postprocessing": 0.23960000544320792,
+        "total": 9.224800000083633
+      }
+    },
+    {
+      "iteration": 4,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 9.115300010307692,
+        "inference": 2.1798000088892877,
+        "postprocessing": 0.09780000254977494,
+        "total": 11.52679999358952
+      }
+    },
+    {
+      "iteration": 5,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 25.178800002322532,
+        "inference": 1.97870000556577,
+        "postprocessing": 0.07800001185387373,
+        "total": 27.343800000380725
+      }
+    },
+    {
+      "iteration": 5,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 6.304700000328012,
+        "inference": 2.1198000031290576,
+        "postprocessing": 0.09219998901244253,
+        "total": 8.756900002481416
+      }
+    },
+    {
+      "iteration": 5,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 7.085799996275455,
+        "inference": 1.923300005728379,
+        "postprocessing": 0.0785999873187393,
+        "total": 9.17479999770876
+      }
+    },
+    {
+      "iteration": 6,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 24.61550000589341,
+        "inference": 1.9271999917691574,
+        "postprocessing": 0.0737999944249168,
+        "total": 26.722499998868443
+      }
+    },
+    {
+      "iteration": 6,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 6.395899996277876,
+        "inference": 2.468400009092875,
+        "postprocessing": 0.07569999434053898,
+        "total": 9.042300007422455
+      }
+    },
+    {
+      "iteration": 6,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 6.7559000017354265,
+        "inference": 1.9684999861055985,
+        "postprocessing": 0.07199999527074397,
+        "total": 8.877899992512539
+      }
+    },
+    {
+      "iteration": 7,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 25.146900006802753,
+        "inference": 2.24609998986125,
+        "postprocessing": 0.07789999654050916,
+        "total": 27.571899991016835
+      }
+    },
+    {
+      "iteration": 7,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 5.990500008920208,
+        "inference": 2.1434000082081184,
+        "postprocessing": 0.07510000432375818,
+        "total": 8.312400008435361
+      }
+    },
+    {
+      "iteration": 7,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 7.0989000087138265,
+        "inference": 1.9578999927034602,
+        "postprocessing": 0.07720000576227903,
+        "total": 9.257199999410659
+      }
+    },
+    {
+      "iteration": 8,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 24.805799999739975,
+        "inference": 2.30089999968186,
+        "postprocessing": 0.10710000060498714,
+        "total": 27.359700005035847
+      }
+    },
+    {
+      "iteration": 8,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 5.920199997490272,
+        "inference": 1.789500005543232,
+        "postprocessing": 0.06920000305399299,
+        "total": 7.860199999413453
+      }
+    },
+    {
+      "iteration": 8,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 6.689699992421083,
+        "inference": 1.942700007930398,
+        "postprocessing": 0.06909998774062842,
+        "total": 8.782299992162734
+      }
+    },
+    {
+      "iteration": 9,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 24.723399998038076,
+        "inference": 1.851399996667169,
+        "postprocessing": 0.07419999747071415,
+        "total": 26.734500002930872
+      }
+    },
+    {
+      "iteration": 9,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 6.060400002752431,
+        "inference": 1.8778999947244301,
+        "postprocessing": 0.07049999840091914,
+        "total": 8.105600005364977
+      }
+    },
+    {
+      "iteration": 9,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 7.080399998812936,
+        "inference": 1.985499999136664,
+        "postprocessing": 0.07510000432375818,
+        "total": 9.250300005078316
+      }
+    },
+    {
+      "iteration": 10,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 25.146400002995506,
+        "inference": 1.9281999993836507,
+        "postprocessing": 0.07219999679364264,
+        "total": 27.233800006797537
+      }
+    },
+    {
+      "iteration": 10,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 6.031400000210851,
+        "inference": 1.752299998770468,
+        "postprocessing": 0.06880000000819564,
+        "total": 7.926200007204898
+      }
+    },
+    {
+      "iteration": 10,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 7.645299992873333,
+        "inference": 1.987000010558404,
+        "postprocessing": 0.07219999679364264,
+        "total": 9.790199997951277
+      }
+    },
+    {
+      "iteration": 11,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 24.837300006765872,
+        "inference": 1.872299995739013,
+        "postprocessing": 0.07239999831654131,
+        "total": 26.867100008530542
+      }
+    },
+    {
+      "iteration": 11,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 5.983700000797398,
+        "inference": 1.8951000092783943,
+        "postprocessing": 0.07259999983943999,
+        "total": 8.04809998953715
+      }
+    },
+    {
+      "iteration": 11,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 7.524200002080761,
+        "inference": 2.5775000103749335,
+        "postprocessing": 0.08610000077169389,
+        "total": 10.337600004277192
+      }
+    },
+    {
+      "iteration": 12,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 26.05770000081975,
+        "inference": 2.4532000097678974,
+        "postprocessing": 0.07490000280085951,
+        "total": 28.687300000456162
+      }
+    },
+    {
+      "iteration": 12,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 6.277899999986403,
+        "inference": 2.0158999977866188,
+        "postprocessing": 0.09549999958835542,
+        "total": 8.504900004481897
+      }
+    },
+    {
+      "iteration": 12,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 6.894799997098744,
+        "inference": 1.8199000041931868,
+        "postprocessing": 0.07529999129474163,
+        "total": 8.869299999787472
+      }
+    },
+    {
+      "iteration": 13,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 24.51180000207387,
+        "inference": 1.8683000089367852,
+        "postprocessing": 0.07380000897683203,
+        "total": 26.549200003501028
+      }
+    },
+    {
+      "iteration": 13,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 6.156100003863685,
+        "inference": 2.056900004390627,
+        "postprocessing": 0.07720000576227903,
+        "total": 8.411400005570613
+      }
+    },
+    {
+      "iteration": 13,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 7.477900013327599,
+        "inference": 2.0991000055801123,
+        "postprocessing": 0.07470000127796084,
+        "total": 9.752699988894165
+      }
+    },
+    {
+      "iteration": 14,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 24.44399999512825,
+        "inference": 2.0115000079385936,
+        "postprocessing": 0.07660000119358301,
+        "total": 26.639999996405095
+      }
+    },
+    {
+      "iteration": 14,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 6.859300003270619,
+        "inference": 3.427699994063005,
+        "postprocessing": 0.08250000246334821,
+        "total": 10.510300009627827
+      }
+    },
+    {
+      "iteration": 14,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 7.9123000032268465,
+        "inference": 2.1037999977124855,
+        "postprocessing": 0.07750000804662704,
+        "total": 10.321600013412535
+      }
+    },
+    {
+      "iteration": 15,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 26.918399991700426,
+        "inference": 2.056800003629178,
+        "postprocessing": 0.08840000373311341,
+        "total": 29.18409999983851
+      }
+    },
+    {
+      "iteration": 15,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 6.933299999218434,
+        "inference": 1.9462999916868284,
+        "postprocessing": 0.07850000110920519,
+        "total": 9.059400006663054
+      }
+    },
+    {
+      "iteration": 15,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 7.26950001262594,
+        "inference": 2.0431000011740252,
+        "postprocessing": 0.07640001422259957,
+        "total": 9.490600001299754
+      }
+    },
+    {
+      "iteration": 16,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 25.673000011011027,
+        "inference": 2.23500000720378,
+        "postprocessing": 0.08209999941755086,
+        "total": 28.09269999852404
+      }
+    },
+    {
+      "iteration": 16,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 6.390900001861155,
+        "inference": 1.978799991775304,
+        "postprocessing": 0.08100000559352338,
+        "total": 8.556200002203695
+      }
+    },
+    {
+      "iteration": 16,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 7.128099998226389,
+        "inference": 1.951000012923032,
+        "postprocessing": 0.07369999366346747,
+        "total": 9.256799996364862
+      }
+    },
+    {
+      "iteration": 17,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 25.408100002096035,
+        "inference": 1.933799998369068,
+        "postprocessing": 0.07940000796224922,
+        "total": 27.5240000046324
+      }
+    },
+    {
+      "iteration": 17,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 6.332700009807013,
+        "inference": 1.8625000084284693,
+        "postprocessing": 0.07100000220816582,
+        "total": 8.351099997526035
+      }
+    },
+    {
+      "iteration": 17,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 7.337499991990626,
+        "inference": 1.94089999422431,
+        "postprocessing": 0.07559999357908964,
+        "total": 9.452999991481192
+      }
+    },
+    {
+      "iteration": 18,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 25.01859999028966,
+        "inference": 1.8554999987827614,
+        "postprocessing": 0.08440000237897038,
+        "total": 27.054499994846992
+      }
+    },
+    {
+      "iteration": 18,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 6.114000003435649,
+        "inference": 2.107299995259382,
+        "postprocessing": 0.07450001430697739,
+        "total": 8.401099999900907
+      }
+    },
+    {
+      "iteration": 18,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 6.8949000124121085,
+        "inference": 1.9712000066647306,
+        "postprocessing": 0.07740000728517771,
+        "total": 9.054699999978766
+      }
+    },
+    {
+      "iteration": 19,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 26.94830000109505,
+        "inference": 2.011399992625229,
+        "postprocessing": 0.07870000263210386,
+        "total": 29.148700006771833
+      }
+    },
+    {
+      "iteration": 19,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 6.913000004715286,
+        "inference": 3.727699993760325,
+        "postprocessing": 0.0813000078778714,
+        "total": 10.88460000755731
+      }
+    },
+    {
+      "iteration": 19,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 7.295100003830157,
+        "inference": 2.5107999972533435,
+        "postprocessing": 0.11350000568199903,
+        "total": 10.097400008817203
+      }
+    },
+    {
+      "iteration": 20,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 33.91970001393929,
+        "inference": 2.823500006343238,
+        "postprocessing": 0.10029999248217791,
+        "total": 36.98569998960011
+      }
+    },
+    {
+      "iteration": 20,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 8.432200003881007,
+        "inference": 2.741700009210035,
+        "postprocessing": 0.07589999586343765,
+        "total": 11.359099997207522
+      }
+    },
+    {
+      "iteration": 20,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 9.560300008160993,
+        "inference": 2.841900000930764,
+        "postprocessing": 0.10030000703409314,
+        "total": 12.64320001064334
+      }
+    },
+    {
+      "iteration": 21,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 30.463600007351488,
+        "inference": 3.2547000009799376,
+        "postprocessing": 0.11500000255182385,
+        "total": 33.98790000937879
+      }
+    },
+    {
+      "iteration": 21,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 8.554699990781955,
+        "inference": 3.0912999936845154,
+        "postprocessing": 0.11629999789875001,
+        "total": 11.9358999945689
+      }
+    },
+    {
+      "iteration": 21,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 11.246599999140017,
+        "inference": 3.9782999956514686,
+        "postprocessing": 0.14509999891743064,
+        "total": 15.661200013710186
+      }
+    },
+    {
+      "iteration": 22,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 27.36170000571292,
+        "inference": 2.1720999939134344,
+        "postprocessing": 0.07900000491645187,
+        "total": 29.72699998645112
+      }
+    },
+    {
+      "iteration": 22,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 6.43540000601206,
+        "inference": 2.0263000042177737,
+        "postprocessing": 0.07940000796224922,
+        "total": 8.652899996377528
+      }
+    },
+    {
+      "iteration": 22,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 7.606800005305558,
+        "inference": 2.0749000104842708,
+        "postprocessing": 0.07390000973828137,
+        "total": 9.852800008957274
+      }
+    },
+    {
+      "iteration": 23,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 25.832100000116043,
+        "inference": 1.937799999723211,
+        "postprocessing": 0.07740000728517771,
+        "total": 27.948500006459653
+      }
+    },
+    {
+      "iteration": 23,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 7.484799993108027,
+        "inference": 2.4473999947076663,
+        "postprocessing": 0.09459999273531139,
+        "total": 10.193699999945238
+      }
+    },
+    {
+      "iteration": 23,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 7.433800012222491,
+        "inference": 2.1471000072779134,
+        "postprocessing": 0.09370000043418258,
+        "total": 9.784099995158613
+      }
+    },
+    {
+      "iteration": 24,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 25.209999992512167,
+        "inference": 1.9434999994700775,
+        "postprocessing": 0.07590001041535288,
+        "total": 27.317000000039116
+      }
+    },
+    {
+      "iteration": 24,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 7.0964999904390424,
+        "inference": 2.001500004553236,
+        "postprocessing": 0.07439999899361283,
+        "total": 9.268699999665841
+      }
+    },
+    {
+      "iteration": 24,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 7.0509000070160255,
+        "inference": 2.001499990001321,
+        "postprocessing": 0.07340000593103468,
+        "total": 9.218200008035637
+      }
+    },
+    {
+      "iteration": 25,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 25.304499999037944,
+        "inference": 1.844300000811927,
+        "postprocessing": 0.072900002123788,
+        "total": 27.302999995299615
+      }
+    },
+    {
+      "iteration": 25,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 6.696399999782443,
+        "inference": 2.107899999828078,
+        "postprocessing": 0.0779999973019585,
+        "total": 8.986700006062165
+      }
+    },
+    {
+      "iteration": 25,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 7.103399999323301,
+        "inference": 2.021200009039603,
+        "postprocessing": 0.07399999594781548,
+        "total": 9.297099997638725
+      }
+    },
+    {
+      "iteration": 26,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 26.328199994168244,
+        "inference": 1.8831000052159652,
+        "postprocessing": 0.07429999823216349,
+        "total": 28.384599994751625
+      }
+    },
+    {
+      "iteration": 26,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 6.466899998486042,
+        "inference": 1.880299998447299,
+        "postprocessing": 0.07140000525396317,
+        "total": 8.511199994245544
+      }
+    },
+    {
+      "iteration": 26,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 6.786400001146831,
+        "inference": 2.120200006174855,
+        "postprocessing": 0.07700000423938036,
+        "total": 9.091600004467182
+      }
+    },
+    {
+      "iteration": 27,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 24.673799998709,
+        "inference": 1.9167999998899177,
+        "postprocessing": 0.07999999797903001,
+        "total": 26.77120000589639
+      }
+    },
+    {
+      "iteration": 27,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 6.190000000060536,
+        "inference": 2.0145000016782433,
+        "postprocessing": 0.07439999899361283,
+        "total": 8.383200009120628
+      }
+    },
+    {
+      "iteration": 27,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 7.00949999736622,
+        "inference": 1.9286999886389822,
+        "postprocessing": 0.08909999451134354,
+        "total": 9.139699992374517
+      }
+    },
+    {
+      "iteration": 28,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 25.23460000520572,
+        "inference": 1.8931999948108569,
+        "postprocessing": 0.07500000356230885,
+        "total": 27.296900007058866
+      }
+    },
+    {
+      "iteration": 28,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 6.226099998457357,
+        "inference": 1.822499994887039,
+        "postprocessing": 0.076299998909235,
+        "total": 8.226199992350303
+      }
+    },
+    {
+      "iteration": 28,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 6.712099988362752,
+        "inference": 1.92760000936687,
+        "postprocessing": 0.07480000203941017,
+        "total": 8.812699990812689
+      }
+    },
+    {
+      "iteration": 29,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 24.43039999343455,
+        "inference": 1.9162000098731369,
+        "postprocessing": 0.07709999044891447,
+        "total": 26.52759999909904
+      }
+    },
+    {
+      "iteration": 29,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 5.712500002118759,
+        "inference": 2.1953999967081472,
+        "postprocessing": 0.09960000170394778,
+        "total": 8.13170000037644
+      }
+    },
+    {
+      "iteration": 29,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 7.410699996398762,
+        "inference": 2.3612999939359725,
+        "postprocessing": 0.09000000136438757,
+        "total": 9.980500006349757
+      }
+    },
+    {
+      "iteration": 30,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 25.079099999857135,
+        "inference": 1.9736999965971336,
+        "postprocessing": 0.07429999823216349,
+        "total": 27.22649999486748
+      }
+    },
+    {
+      "iteration": 30,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 6.2470999982906505,
+        "inference": 2.0176999969407916,
+        "postprocessing": 0.09089999366551638,
+        "total": 8.462899990263395
+      }
+    },
+    {
+      "iteration": 30,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 7.415000000037253,
+        "inference": 1.9308999908389524,
+        "postprocessing": 0.07419999747071415,
+        "total": 9.516799997072667
+      }
+    },
+    {
+      "iteration": 31,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 24.982300004921854,
+        "inference": 1.8885000026784837,
+        "postprocessing": 0.07509998977184296,
+        "total": 27.042699992307462
+      }
+    },
+    {
+      "iteration": 31,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 6.618199986405671,
+        "inference": 2.3412999871652573,
+        "postprocessing": 0.08280000474769622,
+        "total": 9.190299999318086
+      }
+    },
+    {
+      "iteration": 31,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 7.677300003706478,
+        "inference": 2.1217000030446798,
+        "postprocessing": 0.08869999146554619,
+        "total": 9.979499998735264
+      }
+    },
+    {
+      "iteration": 32,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 24.75550000963267,
+        "inference": 1.9712999928742647,
+        "postprocessing": 0.07739999273326248,
+        "total": 26.911099994322285
+      }
+    },
+    {
+      "iteration": 32,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 6.666700006462634,
+        "inference": 2.6553000061539933,
+        "postprocessing": 0.07749999349471182,
+        "total": 9.509899988188408
+      }
+    },
+    {
+      "iteration": 32,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 7.448099990142509,
+        "inference": 1.923699994222261,
+        "postprocessing": 0.07300000288523734,
+        "total": 9.542299987515435
+      }
+    },
+    {
+      "iteration": 33,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 25.438700002268888,
+        "inference": 3.1732000061310828,
+        "postprocessing": 0.08589999924879521,
+        "total": 28.86239999497775
+      }
+    },
+    {
+      "iteration": 33,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 7.223000007797964,
+        "inference": 2.1318000071914867,
+        "postprocessing": 0.07510000432375818,
+        "total": 9.53779999690596
+      }
+    },
+    {
+      "iteration": 33,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 7.079700008034706,
+        "inference": 1.8182000058004633,
+        "postprocessing": 0.07280000136233866,
+        "total": 9.05399999464862
+      }
+    },
+    {
+      "iteration": 34,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 24.70589999575168,
+        "inference": 2.3832000006223097,
+        "postprocessing": 0.08180001168511808,
+        "total": 27.29340000951197
+      }
+    },
+    {
+      "iteration": 34,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 5.971000005956739,
+        "inference": 1.9745000026887283,
+        "postprocessing": 0.07510000432375818,
+        "total": 8.121800012304448
+      }
+    },
+    {
+      "iteration": 34,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 6.838600005721673,
+        "inference": 2.0533000060822815,
+        "postprocessing": 0.07690000347793102,
+        "total": 9.081199998036027
+      }
+    },
+    {
+      "iteration": 35,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 24.890799992135726,
+        "inference": 1.8084000039380044,
+        "postprocessing": 0.07239999831654131,
+        "total": 26.853799994569272
+      }
+    },
+    {
+      "iteration": 35,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 6.260800000745803,
+        "inference": 1.9262000132584944,
+        "postprocessing": 0.07249999907799065,
+        "total": 8.352199991350062
+      }
+    },
+    {
+      "iteration": 35,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 7.156499996199273,
+        "inference": 2.933900002972223,
+        "postprocessing": 0.07999999797903001,
+        "total": 10.290899997926317
+      }
+    },
+    {
+      "iteration": 36,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 26.92170000227634,
+        "inference": 1.786199994967319,
+        "postprocessing": 0.07229999755509198,
+        "total": 28.85930000047665
+      }
+    },
+    {
+      "iteration": 36,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 6.105699998443015,
+        "inference": 1.9828000076813623,
+        "postprocessing": 0.07359999290201813,
+        "total": 8.254699991084635
+      }
+    },
+    {
+      "iteration": 36,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 6.633199998759665,
+        "inference": 1.9127999985357746,
+        "postprocessing": 0.07369999366346747,
+        "total": 8.715999996638857
+      }
+    },
+    {
+      "iteration": 37,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 23.814999993192032,
+        "inference": 1.8853000074159354,
+        "postprocessing": 0.07520000508520752,
+        "total": 25.88050000485964
+      }
+    },
+    {
+      "iteration": 37,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 6.1227999976836145,
+        "inference": 1.8711000011535361,
+        "postprocessing": 0.07110000296961516,
+        "total": 8.158299999195151
+      }
+    },
+    {
+      "iteration": 37,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 7.240599996293895,
+        "inference": 1.9019000028492883,
+        "postprocessing": 0.07150000601541251,
+        "total": 9.30309999966994
+      }
+    },
+    {
+      "iteration": 38,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 24.671399994986132,
+        "inference": 1.84830000216607,
+        "postprocessing": 0.076299998909235,
+        "total": 26.69189999869559
+      }
+    },
+    {
+      "iteration": 38,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 5.95900000189431,
+        "inference": 1.8798000091919675,
+        "postprocessing": 0.10640000982675701,
+        "total": 8.040200002142228
+      }
+    },
+    {
+      "iteration": 38,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 6.902399996761233,
+        "inference": 2.00089999998454,
+        "postprocessing": 0.079699995694682,
+        "total": 9.100900002522394
+      }
+    },
+    {
+      "iteration": 39,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 24.474699996062554,
+        "inference": 2.1566999930655584,
+        "postprocessing": 0.13359999866224825,
+        "total": 26.89559999271296
+      }
+    },
+    {
+      "iteration": 39,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 7.12510000448674,
+        "inference": 2.201800001785159,
+        "postprocessing": 0.07160000677686185,
+        "total": 9.482000008574687
+      }
+    },
+    {
+      "iteration": 39,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 7.6206999947316945,
+        "inference": 2.216599998064339,
+        "postprocessing": 0.0889999937498942,
+        "total": 10.061599998152815
+      }
+    },
+    {
+      "iteration": 40,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 24.932799991802312,
+        "inference": 1.8517999997129664,
+        "postprocessing": 0.07430001278407872,
+        "total": 26.952699990943074
+      }
+    },
+    {
+      "iteration": 40,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 5.953799991402775,
+        "inference": 2.24539999908302,
+        "postprocessing": 0.08879999222699553,
+        "total": 8.450199995422736
+      }
+    },
+    {
+      "iteration": 40,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 7.027300001936965,
+        "inference": 1.7820999928517267,
+        "postprocessing": 0.0695999915478751,
+        "total": 8.957500001997687
+      }
+    },
+    {
+      "iteration": 41,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 24.412699989625253,
+        "inference": 2.091600006679073,
+        "postprocessing": 0.07779999577905983,
+        "total": 26.700899994466454
+      }
+    },
+    {
+      "iteration": 41,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 6.756499991752207,
+        "inference": 1.88460000208579,
+        "postprocessing": 0.07959999493323267,
+        "total": 8.815699999104254
+      }
+    },
+    {
+      "iteration": 41,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 6.667299996479414,
+        "inference": 1.9234999926993623,
+        "postprocessing": 0.06969999230932444,
+        "total": 8.747499989112839
+      }
+    },
+    {
+      "iteration": 42,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 23.651199997402728,
+        "inference": 2.334100005100481,
+        "postprocessing": 0.08740001067053527,
+        "total": 26.209899995592423
+      }
+    },
+    {
+      "iteration": 42,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 6.3193999958457425,
+        "inference": 1.857199997175485,
+        "postprocessing": 0.06900000153109431,
+        "total": 8.325800008606166
+      }
+    },
+    {
+      "iteration": 42,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 6.6430000006221235,
+        "inference": 1.8535999988671392,
+        "postprocessing": 0.0703999976394698,
+        "total": 8.653400000184774
+      }
+    },
+    {
+      "iteration": 43,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 25.103899999521673,
+        "inference": 1.9047999958274886,
+        "postprocessing": 0.07870000263210386,
+        "total": 27.198499999940395
+      }
+    },
+    {
+      "iteration": 43,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 6.681400001980364,
+        "inference": 1.8395999941276386,
+        "postprocessing": 0.07179999374784529,
+        "total": 8.6860000010347
+      }
+    },
+    {
+      "iteration": 43,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 6.594400008907542,
+        "inference": 1.9249999895691872,
+        "postprocessing": 0.076299998909235,
+        "total": 8.696999997482635
+      }
+    },
+    {
+      "iteration": 44,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 36.733300003106706,
+        "inference": 2.2110999998403713,
+        "postprocessing": 0.15550000534858555,
+        "total": 39.2814999941038
+      }
+    },
+    {
+      "iteration": 44,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 9.164300005068071,
+        "inference": 2.856999999494292,
+        "postprocessing": 0.10859999747481197,
+        "total": 12.25650000560563
+      }
+    },
+    {
+      "iteration": 44,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 10.76900000043679,
+        "inference": 3.1535000016447157,
+        "postprocessing": 0.08350001007784158,
+        "total": 14.157300000078976
+      }
+    },
+    {
+      "iteration": 45,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 37.68280000076629,
+        "inference": 3.1887999939499423,
+        "postprocessing": 0.07720000576227903,
+        "total": 41.05860000709072
+      }
+    },
+    {
+      "iteration": 45,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 9.874700001091696,
+        "inference": 2.5212999898940325,
+        "postprocessing": 0.07760000880807638,
+        "total": 12.598800007253885
+      }
+    },
+    {
+      "iteration": 45,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 10.329299999284558,
+        "inference": 2.966300002299249,
+        "postprocessing": 0.11190000805072486,
+        "total": 13.538300001528114
+      }
+    },
+    {
+      "iteration": 46,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 35.45239999948535,
+        "inference": 2.823500006343238,
+        "postprocessing": 0.07730000652372837,
+        "total": 38.45819999696687
+      }
+    },
+    {
+      "iteration": 46,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 8.676099998410791,
+        "inference": 3.0486000032396987,
+        "postprocessing": 0.14700001338496804,
+        "total": 12.123499996960163
+      }
+    },
+    {
+      "iteration": 46,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 10.232700005872175,
+        "inference": 2.160500007448718,
+        "postprocessing": 0.11239999730605632,
+        "total": 12.629000004380941
+      }
+    },
+    {
+      "iteration": 47,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 33.96109999448527,
+        "inference": 3.2525999995414168,
+        "postprocessing": 0.11589999485295266,
+        "total": 37.50140000192914
+      }
+    },
+    {
+      "iteration": 47,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 9.417199995368719,
+        "inference": 2.267999996547587,
+        "postprocessing": 0.11999999696854502,
+        "total": 12.0150000002468
+      }
+    },
+    {
+      "iteration": 47,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 10.856300010345876,
+        "inference": 2.934000003733672,
+        "postprocessing": 0.11609999637585133,
+        "total": 14.040000009117648
+      }
+    },
+    {
+      "iteration": 48,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 35.62199999578297,
+        "inference": 2.632499992614612,
+        "postprocessing": 0.07479998748749495,
+        "total": 38.41389999433886
+      }
+    },
+    {
+      "iteration": 48,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 9.775500002433546,
+        "inference": 3.378499997779727,
+        "postprocessing": 0.1672000071266666,
+        "total": 13.52989999577403
+      }
+    },
+    {
+      "iteration": 48,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 10.236699992674403,
+        "inference": 3.013599998666905,
+        "postprocessing": 0.11379999341443181,
+        "total": 13.512299992726184
+      }
+    },
+    {
+      "iteration": 49,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 37.21819999918807,
+        "inference": 2.798399989842437,
+        "postprocessing": 0.1336999994236976,
+        "total": 40.28159999870695
+      }
+    },
+    {
+      "iteration": 49,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 10.075400001369417,
+        "inference": 2.9074000049149618,
+        "postprocessing": 0.11189999349880964,
+        "total": 13.226600000052713
+      }
+    },
+    {
+      "iteration": 49,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 10.356400001910515,
+        "inference": 2.857400002540089,
+        "postprocessing": 0.11360000644344836,
+        "total": 13.482199996360578
+      }
+    },
+    {
+      "iteration": 50,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 37.694099999498576,
+        "inference": 3.1400000007124618,
+        "postprocessing": 0.11480000102892518,
+        "total": 41.07980000844691
+      }
+    },
+    {
+      "iteration": 50,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 9.200599990435876,
+        "inference": 2.935199998319149,
+        "postprocessing": 0.10900000052060932,
+        "total": 12.406599998939782
+      }
+    },
+    {
+      "iteration": 50,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 9.72070000716485,
+        "inference": 2.91060000017751,
+        "postprocessing": 0.1230000052601099,
+        "total": 12.912900012452155
+      }
+    },
+    {
+      "iteration": 51,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 36.492799990810454,
+        "inference": 3.2162999996216968,
+        "postprocessing": 0.07789999654050916,
+        "total": 39.912899999762885
+      }
+    },
+    {
+      "iteration": 51,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 10.076899998239242,
+        "inference": 2.1826000011060387,
+        "postprocessing": 0.11239999730605632,
+        "total": 12.49870000174269
+      }
+    },
+    {
+      "iteration": 51,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 11.185800001840107,
+        "inference": 2.841900000930764,
+        "postprocessing": 0.17229998775292188,
+        "total": 14.340800000354648
+      }
+    },
+    {
+      "iteration": 52,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 37.07109999959357,
+        "inference": 3.1140000064624473,
+        "postprocessing": 0.07660000119358301,
+        "total": 40.36870000709314
+      }
+    },
+    {
+      "iteration": 52,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 8.3541000058176,
+        "inference": 2.854600010323338,
+        "postprocessing": 0.10869999823626131,
+        "total": 11.452200007624924
+      }
+    },
+    {
+      "iteration": 52,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 10.422299994388595,
+        "inference": 2.80909999855794,
+        "postprocessing": 0.07410001126118004,
+        "total": 13.3988000015961
+      }
+    },
+    {
+      "iteration": 53,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 39.64730000006966,
+        "inference": 4.005100010544993,
+        "postprocessing": 0.1660999987507239,
+        "total": 44.0052000049036
+      }
+    },
+    {
+      "iteration": 53,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 14.177800010656938,
+        "inference": 4.383499996038154,
+        "postprocessing": 0.17189999925903976,
+        "total": 18.91099999193102
+      }
+    },
+    {
+      "iteration": 53,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 8.62520000373479,
+        "inference": 2.990299995872192,
+        "postprocessing": 0.15259999781847,
+        "total": 11.976800000411458
+      }
+    },
+    {
+      "iteration": 54,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 35.06709999055602,
+        "inference": 2.793399995425716,
+        "postprocessing": 0.11149999045301229,
+        "total": 38.103899991256185
+      }
+    },
+    {
+      "iteration": 54,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 8.499399991706014,
+        "inference": 2.7190999971935526,
+        "postprocessing": 0.1672000071266666,
+        "total": 11.661900003673509
+      }
+    },
+    {
+      "iteration": 54,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 10.118200007127598,
+        "inference": 2.979899989441037,
+        "postprocessing": 0.11130000348202884,
+        "total": 13.339199998881668
+      }
+    },
+    {
+      "iteration": 55,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 34.572500007925555,
+        "inference": 2.543900001910515,
+        "postprocessing": 0.09919999865815043,
+        "total": 37.40490000927821
+      }
+    },
+    {
+      "iteration": 55,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 9.103899996262044,
+        "inference": 1.8352999904891476,
+        "postprocessing": 0.11890000314451754,
+        "total": 11.143299998366274
+      }
+    },
+    {
+      "iteration": 55,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 10.78830000187736,
+        "inference": 3.1657000072300434,
+        "postprocessing": 0.11550000635907054,
+        "total": 14.203500002622604
+      }
+    },
+    {
+      "iteration": 56,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 35.16319999471307,
+        "inference": 3.018599993083626,
+        "postprocessing": 0.11440001253504306,
+        "total": 38.41219999594614
+      }
+    },
+    {
+      "iteration": 56,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 8.726799991563894,
+        "inference": 2.7051999932155013,
+        "postprocessing": 0.13819999003317207,
+        "total": 11.789999989559874
+      }
+    },
+    {
+      "iteration": 56,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 10.119099999428727,
+        "inference": 2.53649998921901,
+        "postprocessing": 0.09490000957157463,
+        "total": 12.885100004496053
+      }
+    },
+    {
+      "iteration": 57,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 36.939500001608394,
+        "inference": 2.1840999979758635,
+        "postprocessing": 0.13610000314656645,
+        "total": 39.39980000723153
+      }
+    },
+    {
+      "iteration": 57,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 9.633099994971417,
+        "inference": 3.054200002225116,
+        "postprocessing": 0.10859999747481197,
+        "total": 12.916899999254383
+      }
+    },
+    {
+      "iteration": 57,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 10.689999995520338,
+        "inference": 2.7430000045569614,
+        "postprocessing": 0.17759999900590628,
+        "total": 13.845299996319227
+      }
+    },
+    {
+      "iteration": 58,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 32.79270000348333,
+        "inference": 2.932400006102398,
+        "postprocessing": 0.07409999670926481,
+        "total": 35.90050000639167
+      }
+    },
+    {
+      "iteration": 58,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 9.694699998362921,
+        "inference": 2.8512999997474253,
+        "postprocessing": 0.09529999806545675,
+        "total": 12.746000007609837
+      }
+    },
+    {
+      "iteration": 58,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 9.968700003810227,
+        "inference": 2.789600010146387,
+        "postprocessing": 0.07239999831654131,
+        "total": 12.935299993841909
+      }
+    },
+    {
+      "iteration": 59,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 37.91119999368675,
+        "inference": 2.9855000029783696,
+        "postprocessing": 0.11350000568199903,
+        "total": 41.14040000422392
+      }
+    },
+    {
+      "iteration": 59,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 9.67849999142345,
+        "inference": 2.7765999984694645,
+        "postprocessing": 0.07080000068526715,
+        "total": 12.617200001841411
+      }
+    },
+    {
+      "iteration": 59,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 10.494899994228035,
+        "inference": 3.921499999705702,
+        "postprocessing": 0.11719999019987881,
+        "total": 14.755199998035096
+      }
+    },
+    {
+      "iteration": 60,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 38.40069999569096,
+        "inference": 2.8962999931536615,
+        "postprocessing": 0.11530000483617187,
+        "total": 41.53560000122525
+      }
+    },
+    {
+      "iteration": 60,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 10.787799998070113,
+        "inference": 2.9504000121960416,
+        "postprocessing": 0.07939999341033399,
+        "total": 13.905899992096238
+      }
+    },
+    {
+      "iteration": 60,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 8.98820000293199,
+        "inference": 2.5525999953970313,
+        "postprocessing": 0.08600000001024455,
+        "total": 11.727799996151589
+      }
+    },
+    {
+      "iteration": 61,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 34.82610000355635,
+        "inference": 3.003499994520098,
+        "postprocessing": 0.1137000072048977,
+        "total": 38.085300009697676
+      }
+    },
+    {
+      "iteration": 61,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 7.60949999676086,
+        "inference": 3.173599994624965,
+        "postprocessing": 0.08739999611862004,
+        "total": 10.996099998010322
+      }
+    },
+    {
+      "iteration": 61,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 10.266800003591925,
+        "inference": 2.0014000037917867,
+        "postprocessing": 0.0737999944249168,
+        "total": 12.449999994714744
+      }
+    },
+    {
+      "iteration": 62,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 34.658399992622435,
+        "inference": 2.7411999908508733,
+        "postprocessing": 0.10040000779554248,
+        "total": 37.600799987558275
+      }
+    },
+    {
+      "iteration": 62,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 8.453699992969632,
+        "inference": 2.7956999983871356,
+        "postprocessing": 0.1292000088142231,
+        "total": 11.50769999367185
+      }
+    },
+    {
+      "iteration": 62,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 9.518500010017306,
+        "inference": 2.7911000070162117,
+        "postprocessing": 0.11059999815188348,
+        "total": 12.549900013254955
+      }
+    },
+    {
+      "iteration": 63,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 36.251700003049336,
+        "inference": 1.9023000058950856,
+        "postprocessing": 0.11359999189153314,
+        "total": 38.37750000820961
+      }
+    },
+    {
+      "iteration": 63,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 9.415199994691648,
+        "inference": 3.321999989566393,
+        "postprocessing": 0.2314000012120232,
+        "total": 13.277799997013062
+      }
+    },
+    {
+      "iteration": 63,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 9.867900007520802,
+        "inference": 2.51869999920018,
+        "postprocessing": 0.1326000055996701,
+        "total": 12.652200006414205
+      }
+    },
+    {
+      "iteration": 64,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 33.3227000082843,
+        "inference": 3.0805999995209277,
+        "postprocessing": 0.112599998828955,
+        "total": 36.65309998905286
+      }
+    },
+    {
+      "iteration": 64,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 7.961299997987226,
+        "inference": 3.0727999983355403,
+        "postprocessing": 0.07069999992381781,
+        "total": 11.196899999049492
+      }
+    },
+    {
+      "iteration": 64,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 9.559800004353747,
+        "inference": 2.7977000136161223,
+        "postprocessing": 0.12369999603834003,
+        "total": 12.641299996175803
+      }
+    },
+    {
+      "iteration": 65,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 36.61640000063926,
+        "inference": 2.4929000064730644,
+        "postprocessing": 0.07310000364668667,
+        "total": 39.27899998961948
+      }
+    },
+    {
+      "iteration": 65,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 10.22219999867957,
+        "inference": 2.8473999991547316,
+        "postprocessing": 0.1517999917268753,
+        "total": 13.375499998801388
+      }
+    },
+    {
+      "iteration": 65,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 10.755499999504536,
+        "inference": 3.101900001638569,
+        "postprocessing": 0.112599998828955,
+        "total": 14.097699997364543
+      }
+    },
+    {
+      "iteration": 66,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 36.99220000999048,
+        "inference": 2.5637000071583316,
+        "postprocessing": 0.11310000263620168,
+        "total": 39.76709999551531
+      }
+    },
+    {
+      "iteration": 66,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 10.063100009574555,
+        "inference": 3.177599995979108,
+        "postprocessing": 0.11770000855904073,
+        "total": 13.488799988408573
+      }
+    },
+    {
+      "iteration": 66,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 10.429199988720939,
+        "inference": 2.948399996967055,
+        "postprocessing": 0.1714999962132424,
+        "total": 13.77679999859538
+      }
+    },
+    {
+      "iteration": 67,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 41.32239999307785,
+        "inference": 3.6059999983990565,
+        "postprocessing": 0.11409999569877982,
+        "total": 45.182100002421066
+      }
+    },
+    {
+      "iteration": 67,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 9.164399991277605,
+        "inference": 2.748800005065277,
+        "postprocessing": 0.11300000187475234,
+        "total": 12.142299994593486
+      }
+    },
+    {
+      "iteration": 67,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 11.76110000233166,
+        "inference": 2.2413999977288768,
+        "postprocessing": 0.08359999628737569,
+        "total": 14.220099998055957
+      }
+    },
+    {
+      "iteration": 68,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 34.24839999934193,
+        "inference": 3.153300000121817,
+        "postprocessing": 0.07760000880807638,
+        "total": 37.59389999322593
+      }
+    },
+    {
+      "iteration": 68,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 8.580699999583885,
+        "inference": 2.246100004413165,
+        "postprocessing": 0.10829999519046396,
+        "total": 11.054500006139278
+      }
+    },
+    {
+      "iteration": 68,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 10.280499991495162,
+        "inference": 1.9618999940576032,
+        "postprocessing": 0.10910000128205866,
+        "total": 12.460799989639781
+      }
+    },
+    {
+      "iteration": 69,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 34.53809999336954,
+        "inference": 1.9589000003179535,
+        "postprocessing": 0.07529999129474163,
+        "total": 36.67529999802355
+      }
+    },
+    {
+      "iteration": 69,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 9.220200008712709,
+        "inference": 2.805700001772493,
+        "postprocessing": 0.10750000365078449,
+        "total": 12.247600010596216
+      }
+    },
+    {
+      "iteration": 69,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 9.495899998000823,
+        "inference": 3.070899998419918,
+        "postprocessing": 0.12939999578520656,
+        "total": 12.828999999328516
+      }
+    },
+    {
+      "iteration": 70,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 36.17160000430886,
+        "inference": 3.1366000039270148,
+        "postprocessing": 0.11649999942164868,
+        "total": 39.57750000699889
+      }
+    },
+    {
+      "iteration": 70,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 8.824600008665584,
+        "inference": 2.6180999993812293,
+        "postprocessing": 0.11000000813510269,
+        "total": 11.699100010446273
+      }
+    },
+    {
+      "iteration": 70,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 10.02370000060182,
+        "inference": 2.442900004098192,
+        "postprocessing": 0.07169999298639596,
+        "total": 12.632400001166388
+      }
+    },
+    {
+      "iteration": 71,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 37.75199998926837,
+        "inference": 2.330999996047467,
+        "postprocessing": 0.11649999942164868,
+        "total": 40.32309999456629
+      }
+    },
+    {
+      "iteration": 71,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 9.00960000581108,
+        "inference": 2.6929000014206395,
+        "postprocessing": 0.13210000179242343,
+        "total": 11.98770001064986
+      }
+    },
+    {
+      "iteration": 71,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 11.18309999583289,
+        "inference": 3.275700000813231,
+        "postprocessing": 0.07339999137911946,
+        "total": 14.628399992943741
+      }
+    },
+    {
+      "iteration": 72,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 36.188299985951744,
+        "inference": 3.4087000094586983,
+        "postprocessing": 0.07329999061767012,
+        "total": 39.764099987223744
+      }
+    },
+    {
+      "iteration": 72,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 9.748499986017123,
+        "inference": 2.131600005668588,
+        "postprocessing": 0.1078000059351325,
+        "total": 12.110499999835156
+      }
+    },
+    {
+      "iteration": 72,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 9.963300006347708,
+        "inference": 2.5067999958992004,
+        "postprocessing": 0.10990000737365335,
+        "total": 12.693100012256764
+      }
+    },
+    {
+      "iteration": 73,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 37.517899996601045,
+        "inference": 3.0273000011220574,
+        "postprocessing": 0.10900000052060932,
+        "total": 40.77409999445081
+      }
+    },
+    {
+      "iteration": 73,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 9.784299996681511,
+        "inference": 3.1805000035092235,
+        "postprocessing": 0.07449999975506216,
+        "total": 13.141499992343597
+      }
+    },
+    {
+      "iteration": 73,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 9.285199994337745,
+        "inference": 2.4301999947056174,
+        "postprocessing": 0.11239999730605632,
+        "total": 11.946600003284402
+      }
+    },
+    {
+      "iteration": 74,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 36.75169999769423,
+        "inference": 2.3236999986693263,
+        "postprocessing": 0.13689999468624592,
+        "total": 39.35469999851193
+      }
+    },
+    {
+      "iteration": 74,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 9.378999995533377,
+        "inference": 2.207600002293475,
+        "postprocessing": 0.10999999358318746,
+        "total": 11.8365999951493
+      }
+    },
+    {
+      "iteration": 74,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 10.746600004495122,
+        "inference": 3.0398999952012673,
+        "postprocessing": 0.14629999350290745,
+        "total": 14.108600007602945
+      }
+    },
+    {
+      "iteration": 75,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 38.081100006820634,
+        "inference": 3.2179999980144203,
+        "postprocessing": 0.10750000365078449,
+        "total": 41.53339999902528
+      }
+    },
+    {
+      "iteration": 75,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 9.433299986994825,
+        "inference": 2.16760000330396,
+        "postprocessing": 0.1258000120287761,
+        "total": 11.917799987713806
+      }
+    },
+    {
+      "iteration": 75,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 10.180199999012984,
+        "inference": 3.1183000101009384,
+        "postprocessing": 0.11129998893011361,
+        "total": 13.537599996197969
+      }
+    },
+    {
+      "iteration": 76,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 34.01940000185277,
+        "inference": 2.4360999959753826,
+        "postprocessing": 0.1134999911300838,
+        "total": 36.694800000987016
+      }
+    },
+    {
+      "iteration": 76,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 8.64000000001397,
+        "inference": 2.6482999965082854,
+        "postprocessing": 0.07199999527074397,
+        "total": 11.45859999815002
+      }
+    },
+    {
+      "iteration": 76,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 9.121199997025542,
+        "inference": 2.784500000416301,
+        "postprocessing": 0.11520000407472253,
+        "total": 12.130799994338304
+      }
+    },
+    {
+      "iteration": 77,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 34.68300000531599,
+        "inference": 2.219300004071556,
+        "postprocessing": 0.11660000018309802,
+        "total": 37.1515000006184
+      }
+    },
+    {
+      "iteration": 77,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 9.161299996776506,
+        "inference": 2.3637999984202906,
+        "postprocessing": 0.148899998748675,
+        "total": 11.852700001327321
+      }
+    },
+    {
+      "iteration": 77,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 10.260099996230565,
+        "inference": 2.1921000006841496,
+        "postprocessing": 0.15829999756533653,
+        "total": 12.728000001516193
+      }
+    },
+    {
+      "iteration": 78,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 32.23699999216478,
+        "inference": 3.3130999945569783,
+        "postprocessing": 0.07670000195503235,
+        "total": 35.73419999156613
+      }
+    },
+    {
+      "iteration": 78,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 8.994700008770451,
+        "inference": 3.09729999571573,
+        "postprocessing": 0.07180000829976052,
+        "total": 12.26909999968484
+      }
+    },
+    {
+      "iteration": 78,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 9.491499993600883,
+        "inference": 2.0172999938949943,
+        "postprocessing": 0.12440000136848539,
+        "total": 11.769200005801395
+      }
+    },
+    {
+      "iteration": 79,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 36.31660000246484,
+        "inference": 2.229199992143549,
+        "postprocessing": 0.07320000440813601,
+        "total": 38.71980000985786
+      }
+    },
+    {
+      "iteration": 79,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 10.675400000764057,
+        "inference": 2.624499989906326,
+        "postprocessing": 0.10140000085812062,
+        "total": 13.569300004746765
+      }
+    },
+    {
+      "iteration": 79,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 10.094600002048537,
+        "inference": 2.3496000067098066,
+        "postprocessing": 0.0720999960321933,
+        "total": 12.72840000456199
+      }
+    },
+    {
+      "iteration": 80,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 33.407199996872805,
+        "inference": 3.0438999965554103,
+        "postprocessing": 0.09410000347997993,
+        "total": 36.666699990746565
+      }
+    },
+    {
+      "iteration": 80,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 8.110599999781698,
+        "inference": 2.23349999578204,
+        "postprocessing": 0.11690000246744603,
+        "total": 10.572200000751764
+      }
+    },
+    {
+      "iteration": 80,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 10.535400011576712,
+        "inference": 3.156100006890483,
+        "postprocessing": 0.07249999907799065,
+        "total": 13.864600012311712
+      }
+    },
+    {
+      "iteration": 81,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 33.45570000237785,
+        "inference": 3.0051000067032874,
+        "postprocessing": 0.11879998783115298,
+        "total": 36.690399996587075
+      }
+    },
+    {
+      "iteration": 81,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 9.63249999040272,
+        "inference": 2.2259999968810007,
+        "postprocessing": 0.08289999095723033,
+        "total": 12.096599995857105
+      }
+    },
+    {
+      "iteration": 81,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 10.517499991692603,
+        "inference": 1.8706999981077388,
+        "postprocessing": 0.08779999916441739,
+        "total": 12.577600005897693
+      }
+    },
+    {
+      "iteration": 82,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 33.353100006934255,
+        "inference": 3.086199998506345,
+        "postprocessing": 0.1664000010350719,
+        "total": 36.741000003530644
+      }
+    },
+    {
+      "iteration": 82,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 8.150000008754432,
+        "inference": 2.4889000051189214,
+        "postprocessing": 0.11239999730605632,
+        "total": 10.914700003922917
+      }
+    },
+    {
+      "iteration": 82,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 10.036799998488277,
+        "inference": 2.309799994691275,
+        "postprocessing": 0.11979999544564635,
+        "total": 12.596799992024899
+      }
+    },
+    {
+      "iteration": 83,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 37.0829000021331,
+        "inference": 1.8539000011514872,
+        "postprocessing": 0.07190000906120986,
+        "total": 39.095000000088476
+      }
+    },
+    {
+      "iteration": 83,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 9.506300004431978,
+        "inference": 2.3898000072222203,
+        "postprocessing": 0.07330000516958535,
+        "total": 12.081200009561144
+      }
+    },
+    {
+      "iteration": 83,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 7.953599997563288,
+        "inference": 2.0189999922877178,
+        "postprocessing": 0.07500000356230885,
+        "total": 10.282100003678352
+      }
+    },
+    {
+      "iteration": 84,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 29.200199991464615,
+        "inference": 2.7446000021882355,
+        "postprocessing": 0.12850000348407775,
+        "total": 32.23460000299383
+      }
+    },
+    {
+      "iteration": 84,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 7.5853000016650185,
+        "inference": 2.562099994975142,
+        "postprocessing": 0.09190000128000975,
+        "total": 10.37430000724271
+      }
+    },
+    {
+      "iteration": 84,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 7.346600003074855,
+        "inference": 2.2449999960372224,
+        "postprocessing": 0.09030000364873558,
+        "total": 9.826900000916794
+      }
+    },
+    {
+      "iteration": 85,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 30.972599997767247,
+        "inference": 2.552200006903149,
+        "postprocessing": 0.07300000288523734,
+        "total": 33.70920001179911
+      }
+    },
+    {
+      "iteration": 85,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 6.50790000509005,
+        "inference": 1.9991000008303672,
+        "postprocessing": 0.07189999450929463,
+        "total": 8.681699997396208
+      }
+    },
+    {
+      "iteration": 85,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 7.4505999946268275,
+        "inference": 2.4012999929254875,
+        "postprocessing": 0.07399999594781548,
+        "total": 10.01939999696333
+      }
+    },
+    {
+      "iteration": 86,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 29.01699999347329,
+        "inference": 1.9619999948190525,
+        "postprocessing": 0.09840000711847097,
+        "total": 31.185300002107397
+      }
+    },
+    {
+      "iteration": 86,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 7.471899996744469,
+        "inference": 2.0397000043885782,
+        "postprocessing": 0.08310000703204423,
+        "total": 9.7408000001451
+      }
+    },
+    {
+      "iteration": 86,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 7.550800000899471,
+        "inference": 2.9506999999284744,
+        "postprocessing": 0.1134999911300838,
+        "total": 10.76019999163691
+      }
+    },
+    {
+      "iteration": 87,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 36.49990000121761,
+        "inference": 2.336599995032884,
+        "postprocessing": 0.12510000669863075,
+        "total": 39.13340000144672
+      }
+    },
+    {
+      "iteration": 87,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 8.713600007467903,
+        "inference": 2.853300000424497,
+        "postprocessing": 0.12929999502375722,
+        "total": 11.811100004706532
+      }
+    },
+    {
+      "iteration": 87,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 9.323799997218885,
+        "inference": 2.473999993526377,
+        "postprocessing": 0.07919999188743532,
+        "total": 12.011999991955236
+      }
+    },
+    {
+      "iteration": 88,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 33.945099989068694,
+        "inference": 3.448000003118068,
+        "postprocessing": 0.09560000034980476,
+        "total": 37.67019999213517
+      }
+    },
+    {
+      "iteration": 88,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 8.048400006373413,
+        "inference": 1.9579000072553754,
+        "postprocessing": 0.08769999840296805,
+        "total": 10.18379999732133
+      }
+    },
+    {
+      "iteration": 88,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 8.795100002316758,
+        "inference": 2.1521000016946346,
+        "postprocessing": 0.09679999493528157,
+        "total": 11.212400000658818
+      }
+    },
+    {
+      "iteration": 89,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 29.179400007706136,
+        "inference": 2.755299996351823,
+        "postprocessing": 0.09359999967273325,
+        "total": 32.15410000120755
+      }
+    },
+    {
+      "iteration": 89,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 7.3742999957175925,
+        "inference": 2.8187000134494156,
+        "postprocessing": 0.1475999888498336,
+        "total": 10.630499993567355
+      }
+    },
+    {
+      "iteration": 89,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 10.478800002601929,
+        "inference": 3.1654000049456954,
+        "postprocessing": 0.11789999553002417,
+        "total": 13.898700010031462
+      }
+    },
+    {
+      "iteration": 90,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 33.671700002742,
+        "inference": 2.596799997263588,
+        "postprocessing": 0.112900001113303,
+        "total": 36.501399998087436
+      }
+    },
+    {
+      "iteration": 90,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 9.414299987838604,
+        "inference": 2.848999996786006,
+        "postprocessing": 0.10849999671336263,
+        "total": 12.49870000174269
+      }
+    },
+    {
+      "iteration": 90,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 10.981899991747923,
+        "inference": 2.3970000038389117,
+        "postprocessing": 0.07249999907799065,
+        "total": 13.545399997383356
+      }
+    },
+    {
+      "iteration": 91,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 34.88469999865629,
+        "inference": 3.043799995793961,
+        "postprocessing": 0.12820000119972974,
+        "total": 38.21400000015274
+      }
+    },
+    {
+      "iteration": 91,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 9.82220000878442,
+        "inference": 2.616800004034303,
+        "postprocessing": 0.11990001075901091,
+        "total": 12.687300011748448
+      }
+    },
+    {
+      "iteration": 91,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 9.606299994629808,
+        "inference": 3.192000003764406,
+        "postprocessing": 0.07270000060088933,
+        "total": 12.9707000014605
+      }
+    },
+    {
+      "iteration": 92,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 26.32050000829622,
+        "inference": 2.56979999539908,
+        "postprocessing": 0.10710000060498714,
+        "total": 29.134299998986535
+      }
+    },
+    {
+      "iteration": 92,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 6.974100004299544,
+        "inference": 2.6194999954896048,
+        "postprocessing": 0.08539999544154853,
+        "total": 9.781000000657514
+      }
+    },
+    {
+      "iteration": 92,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 7.575000010547228,
+        "inference": 2.137400006176904,
+        "postprocessing": 0.07059999916236848,
+        "total": 9.879600009298883
+      }
+    },
+    {
+      "iteration": 93,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 34.782299990183674,
+        "inference": 1.7947000014828518,
+        "postprocessing": 0.0923000043258071,
+        "total": 36.750600003870204
+      }
+    },
+    {
+      "iteration": 93,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 9.267799992812797,
+        "inference": 2.762300005997531,
+        "postprocessing": 0.11229999654460698,
+        "total": 12.260999996215105
+      }
+    },
+    {
+      "iteration": 93,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 9.823400003369898,
+        "inference": 3.2131999905686826,
+        "postprocessing": 0.16619999951217324,
+        "total": 13.388899998972192
+      }
+    },
+    {
+      "iteration": 94,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 42.666699999244884,
+        "inference": 2.740800002356991,
+        "postprocessing": 0.10080001084133983,
+        "total": 45.62859999714419
+      }
+    },
+    {
+      "iteration": 94,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 9.137200002442114,
+        "inference": 4.68929999624379,
+        "postprocessing": 0.15389999316539615,
+        "total": 14.166199995088391
+      }
+    },
+    {
+      "iteration": 94,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 10.331800003768876,
+        "inference": 2.095399991958402,
+        "postprocessing": 0.14679999731015414,
+        "total": 12.740100006340072
+      }
+    },
+    {
+      "iteration": 95,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 37.058399990200996,
+        "inference": 2.286400005687028,
+        "postprocessing": 0.08369999704882503,
+        "total": 39.558199991006404
+      }
+    },
+    {
+      "iteration": 95,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 7.9492000077152625,
+        "inference": 2.8080999909434468,
+        "postprocessing": 0.08670000534038991,
+        "total": 10.95799999893643
+      }
+    },
+    {
+      "iteration": 95,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 7.521899999119341,
+        "inference": 2.120899996953085,
+        "postprocessing": 0.11379999341443181,
+        "total": 9.89050000498537
+      }
+    },
+    {
+      "iteration": 96,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 25.47150000464171,
+        "inference": 2.4015000090003014,
+        "postprocessing": 0.08689999231137335,
+        "total": 28.074300003936514
+      }
+    },
+    {
+      "iteration": 96,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 6.4427000033902,
+        "inference": 1.9844999915221706,
+        "postprocessing": 0.07499998901039362,
+        "total": 8.60580000153277
+      }
+    },
+    {
+      "iteration": 96,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 8.52879999729339,
+        "inference": 2.9368999967118725,
+        "postprocessing": 0.10219999239780009,
+        "total": 11.706200006301515
+      }
+    },
+    {
+      "iteration": 97,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 29.144300002371892,
+        "inference": 1.982499990845099,
+        "postprocessing": 0.07500000356230885,
+        "total": 31.29500000795815
+      }
+    },
+    {
+      "iteration": 97,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 6.72649999614805,
+        "inference": 3.1420000013895333,
+        "postprocessing": 0.11150000500492752,
+        "total": 10.165500003495254
+      }
+    },
+    {
+      "iteration": 97,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 9.180299995932728,
+        "inference": 2.7211999986320734,
+        "postprocessing": 0.09590000263415277,
+        "total": 12.109299990697764
+      }
+    },
+    {
+      "iteration": 98,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 24.967300007119775,
+        "inference": 1.9218999950680882,
+        "postprocessing": 0.0746000005165115,
+        "total": 27.05679999780841
+      }
+    },
+    {
+      "iteration": 98,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 6.044099995051511,
+        "inference": 1.8284999969182536,
+        "postprocessing": 0.06910000229254365,
+        "total": 8.030800003325567
+      }
+    },
+    {
+      "iteration": 98,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 7.25840000086464,
+        "inference": 1.9442000048002228,
+        "postprocessing": 0.07270000060088933,
+        "total": 9.361999997054227
+      }
+    },
+    {
+      "iteration": 99,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 24.68859999498818,
+        "inference": 1.9492999999783933,
+        "postprocessing": 0.07819999882485718,
+        "total": 26.821399995242245
+      }
+    },
+    {
+      "iteration": 99,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 6.09009999607224,
+        "inference": 1.8579999887151644,
+        "postprocessing": 0.1917000045068562,
+        "total": 8.261199996923096
+      }
+    },
+    {
+      "iteration": 99,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 7.123999996110797,
+        "inference": 1.924900003359653,
+        "postprocessing": 0.07310000364668667,
+        "total": 9.20820000465028
+      }
+    },
+    {
+      "iteration": 100,
+      "image": "dog.jpg",
+      "input_size_bytes": 661378,
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "top_prediction": "Samoyed",
+      "top_probability": 0.43275171518325806,
+      "timing_ms": {
+        "preprocessing": 26.81309999024961,
+        "inference": 1.9516000029398128,
+        "postprocessing": 0.07239999831654131,
+        "total": 28.927899998961948
+      }
+    },
+    {
+      "iteration": 100,
+      "image": "cat.jpg",
+      "input_size_bytes": 173131,
+      "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+      "top_prediction": "Egyptian cat",
+      "top_probability": 0.39848431944847107,
+      "timing_ms": {
+        "preprocessing": 6.695699994452298,
+        "inference": 1.8381999980192631,
+        "postprocessing": 0.06880000000819564,
+        "total": 8.682400002726354
+      }
+    },
+    {
+      "iteration": 100,
+      "image": "parrots.png",
+      "input_size_bytes": 207553,
+      "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+      "top_prediction": "macaw",
+      "top_probability": 0.13759110867977142,
+      "timing_ms": {
+        "preprocessing": 7.460200009518303,
+        "inference": 2.02020000142511,
+        "postprocessing": 0.10259999544359744,
+        "total": 9.720500005641952
+      }
+    }
+  ]
+}
