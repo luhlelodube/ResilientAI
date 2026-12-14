@@ -49,12 +49,14 @@ def main():
                 if task['session_id']!=session_id or task['worker_id']!=worker_id: raise ValueError('wrong worker session')
             except (ValueError,KeyError,TypeError):
                 ch.basic_reject(method.delivery_tag,requeue=False); continue
+            service_start=time.perf_counter()
             try:
                 data=base64.b64decode(task['image_b64'],validate=True)
                 if hashlib.sha256(data).hexdigest()!=task['input_sha256'] or task['model_sha256']!=model_hash: raise ValueError('task integrity mismatch')
                 result.update(status='completed',result=engine.predict_bytes(data,top_k=task['top_k']))
             except Exception as exc:
                 result.update(status='failed',error=type(exc).__name__)
+            result['service_ms']=(time.perf_counter()-service_start)*1000
             publish(ch,'',RESULT_QUEUE,result)
             ch.basic_ack(method.delivery_tag)
             print('Task',task['task_id'],result['status'],flush=True)

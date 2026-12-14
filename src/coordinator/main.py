@@ -10,6 +10,7 @@ from contextlib import asynccontextmanager
 from xmlrpc.server import SimpleXMLRPCServer
 from socketserver import ThreadingMixIn
 from fastapi import FastAPI, HTTPException, Request
+from src.common.scheduling import choose, update_service
 from src.common.messaging import connect, setup, publish, EXCHANGE, RESULT_QUEUE, MAX_IMAGE_BYTES
 
 lock = threading.RLock()
@@ -20,6 +21,11 @@ rr = 0
 stop = threading.Event()
 ready = threading.Event()
 OFFLINE = float(os.getenv('WORKER_OFFLINE_SECONDS', '10'))
+CAPACITY = int(os.getenv('WORKER_MAX_OUTSTANDING', '8'))
+POLICY = os.getenv('SCHEDULING_POLICY', 'round_robin')
+INITIAL_SERVICE = float(os.getenv('INITIAL_SERVICE_MS', '18.46'))
+if POLICY not in ('round_robin', 'adaptive') or CAPACITY < 1 or not 0 < INITIAL_SERVICE < float('inf'):
+    raise ValueError('invalid scheduler configuration')
 
 class RPCServer(ThreadingMixIn, SimpleXMLRPCServer):
     daemon_threads = True
@@ -33,7 +39,7 @@ def register(worker_id, session_id, model_sha256):
         if old and old['session_id'] == session_id:
             old['seen'] = time.monotonic()
             return True
-        workers[worker_id] = dict(worker_id=worker_id, session_id=session_id, model_sha256=model_sha256, seen=time.monotonic(), outstanding=0, completed=0)
+        workers[worker_id] = dict(worker_id=worker_id, session_id=session_id, model_sha256=model_sha256, seen=time.monotonic(), outstanding=0, completed=0, service_ms=INITIAL_SERVICE, service_samples=0)
     return True
 
 def heartbeat(worker_id, session_id):
@@ -70,6 +76,11 @@ def consume_results():
                             if w and w['session_id'] == t['session_id']:
                                 w['outstanding'] = max(0,w['outstanding']-1)
                                 w['completed'] += int(r['status']=='completed')
+                                if r['status'] == 'completed':
+                                    sample = r.get('service_ms')
+                                    if isinstance(sample, (float, int)) and 0 < sample < float('inf'):
+                                        w['service_ms'] = update_service(w['service_ms'], sample)
+                                        w['service_samples'] += 1
                     ch.basic_ack(method.delivery_tag)
                 except (ValueError, KeyError, TypeError):
                     ch.basic_reject(method.delivery_tag, requeue=False)
@@ -92,11 +103,15 @@ async def lifespan(app):
     finally:
         stop.set(); rpc.shutdown(); rpc.server_close(); thread.join(timeout=5)
 
-app = FastAPI(title='ResilientAI Phase 3', lifespan=lifespan)
+app = FastAPI(title='ResilientAI Phase 4', lifespan=lifespan)
 
 @app.get('/health')
 def health():
     return {'status':'ok' if ready.is_set() else 'starting','broker_ready':ready.is_set()}
+
+@app.get('/scheduler')
+def scheduler():
+    return {'policy': POLICY, 'capacity': CAPACITY, 'initial_service_ms': INITIAL_SERVICE, 'ewma_alpha': 0.25}
 
 @app.get('/workers')
 def list_workers():
@@ -123,9 +138,9 @@ async def submit(request: Request, top_k: int=5, request_id: str | None=None):
                 old = tasks[requests[request_id]]
                 if (old['input_sha256'],old['top_k']) != (digest,top_k): raise HTTPException(409,'request_id reused with different input')
                 return {'task_id':old['task_id'],'worker_id':old['worker_id'],'status':old['status']}
-            eligible = sorted((w for w in workers.values() if time.monotonic()-w['seen']<OFFLINE and w['outstanding']<8), key=lambda w:w['worker_id'])
+            eligible = sorted((w for w in workers.values() if time.monotonic()-w['seen']<OFFLINE and w['outstanding']<CAPACITY), key=lambda w:w['worker_id'])
             if not ready.is_set() or not eligible: raise HTTPException(503,'no available worker')
-            w=eligible[rr%len(eligible)]; rr+=1
+            w=choose(eligible, POLICY, rr); rr+=1
             t=dict(task_id=str(uuid.uuid4()), attempt_id=str(uuid.uuid4()), worker_id=w['worker_id'], session_id=w['session_id'], model_sha256=w['model_sha256'], input_sha256=digest, top_k=top_k, status='dispatched', submitted_at=time.time())
             tasks[t['task_id']]=t; w['outstanding']+=1
             if request_id: requests[request_id]=t['task_id']

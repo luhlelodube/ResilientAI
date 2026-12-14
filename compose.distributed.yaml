@@ -12,6 +12,9 @@ services:
       RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD:?required}
       RABBITMQ_VHOST: resilientai
       WORKER_OFFLINE_SECONDS: "10"
+      SCHEDULING_POLICY: ${SCHEDULING_POLICY:-round_robin}
+      WORKER_MAX_OUTSTANDING: ${WORKER_MAX_OUTSTANDING:-8}
+      INITIAL_SERVICE_MS: ${INITIAL_SERVICE_MS:-18.46}
     depends_on:
       rabbitmq:
         condition: service_healthy
