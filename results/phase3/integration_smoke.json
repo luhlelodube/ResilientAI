@@ -1,0 +1,718 @@
+{
+  "completed": 12,
+  "worker_counts": {
+    "83988023c0a5": 6,
+    "70c0cc0998eb": 6
+  },
+  "records": [
+    {
+      "image": "dog.jpg",
+      "task_id": "5ca4cbb0-6213-4fc3-8f35-a014f8a0cd3b",
+      "worker_id": "83988023c0a5",
+      "latency_ms": 491.9231000003492,
+      "result": {
+        "model_id": "mobilenetv3_small_075",
+        "model_version": "1.0.0",
+        "model_sha256": "9d3c03b8334c9de3a09c30ea03162e0c116e7c3e2af00aa9e73709d5888de85d",
+        "provider": "CPUExecutionProvider",
+        "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+        "input_size_bytes": 661378,
+        "input_shape": [
+          1,
+          3,
+          224,
+          224
+        ],
+        "probability_sum": 0.9999998807907104,
+        "predictions": [
+          {
+            "rank": 1,
+            "class_id": 258,
+            "label": "Samoyed",
+            "probability": 0.43275171518325806
+          },
+          {
+            "rank": 2,
+            "class_id": 259,
+            "label": "Pomeranian",
+            "probability": 0.08199111372232437
+          },
+          {
+            "rank": 3,
+            "class_id": 104,
+            "label": "wallaby",
+            "probability": 0.0651477724313736
+          },
+          {
+            "rank": 4,
+            "class_id": 279,
+            "label": "Arctic fox",
+            "probability": 0.0354449637234211
+          },
+          {
+            "rank": 5,
+            "class_id": 270,
+            "label": "white wolf",
+            "probability": 0.019908038899302483
+          }
+        ],
+        "timing_ms": {
+          "preprocessing": 40.656222999928104,
+          "inference": 2.5823649999665577,
+          "postprocessing": 0.08367999998881714,
+          "total": 43.472529000041504
+        }
+      }
+    },
+    {
+      "image": "cat.jpg",
+      "task_id": "4c4c9eba-4ad2-40fa-ba75-c203c63f9077",
+      "worker_id": "70c0cc0998eb",
+      "latency_ms": 490.9654999992199,
+      "result": {
+        "model_id": "mobilenetv3_small_075",
+        "model_version": "1.0.0",
+        "model_sha256": "9d3c03b8334c9de3a09c30ea03162e0c116e7c3e2af00aa9e73709d5888de85d",
+        "provider": "CPUExecutionProvider",
+        "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+        "input_size_bytes": 173131,
+        "input_shape": [
+          1,
+          3,
+          224,
+          224
+        ],
+        "probability_sum": 1.000000238418579,
+        "predictions": [
+          {
+            "rank": 1,
+            "class_id": 285,
+            "label": "Egyptian cat",
+            "probability": 0.39848431944847107
+          },
+          {
+            "rank": 2,
+            "class_id": 281,
+            "label": "tabby",
+            "probability": 0.21801431477069855
+          },
+          {
+            "rank": 3,
+            "class_id": 282,
+            "label": "tiger cat",
+            "probability": 0.03654373809695244
+          },
+          {
+            "rank": 4,
+            "class_id": 761,
+            "label": "remote control",
+            "probability": 0.022187232971191406
+          },
+          {
+            "rank": 5,
+            "class_id": 330,
+            "label": "wood rabbit",
+            "probability": 0.010159299708902836
+          }
+        ],
+        "timing_ms": {
+          "preprocessing": 6.74193899999409,
+          "inference": 2.445152999939637,
+          "postprocessing": 0.14399600001979707,
+          "total": 9.506243999908293
+        }
+      }
+    },
+    {
+      "image": "parrots.png",
+      "task_id": "a5aa58df-82bc-4fff-bd4c-c674c230919f",
+      "worker_id": "70c0cc0998eb",
+      "latency_ms": 490.48579999907815,
+      "result": {
+        "model_id": "mobilenetv3_small_075",
+        "model_version": "1.0.0",
+        "model_sha256": "9d3c03b8334c9de3a09c30ea03162e0c116e7c3e2af00aa9e73709d5888de85d",
+        "provider": "CPUExecutionProvider",
+        "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+        "input_size_bytes": 207553,
+        "input_shape": [
+          1,
+          3,
+          224,
+          224
+        ],
+        "probability_sum": 1.0000001192092896,
+        "predictions": [
+          {
+            "rank": 1,
+            "class_id": 88,
+            "label": "macaw",
+            "probability": 0.13759110867977142
+          },
+          {
+            "rank": 2,
+            "class_id": 23,
+            "label": "vulture",
+            "probability": 0.11854332685470581
+          },
+          {
+            "rank": 3,
+            "class_id": 99,
+            "label": "goose",
+            "probability": 0.11249120533466339
+          },
+          {
+            "rank": 4,
+            "class_id": 132,
+            "label": "American egret",
+            "probability": 0.03699522092938423
+          },
+          {
+            "rank": 5,
+            "class_id": 134,
+            "label": "crane",
+            "probability": 0.025746582075953484
+          }
+        ],
+        "timing_ms": {
+          "preprocessing": 8.564064999973198,
+          "inference": 2.330914999902234,
+          "postprocessing": 0.11374799998975504,
+          "total": 11.175089999937882
+        }
+      }
+    },
+    {
+      "image": "dog.jpg",
+      "task_id": "827917d3-ee51-4d86-ba2b-81310e528efb",
+      "worker_id": "83988023c0a5",
+      "latency_ms": 490.7542000000831,
+      "result": {
+        "model_id": "mobilenetv3_small_075",
+        "model_version": "1.0.0",
+        "model_sha256": "9d3c03b8334c9de3a09c30ea03162e0c116e7c3e2af00aa9e73709d5888de85d",
+        "provider": "CPUExecutionProvider",
+        "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+        "input_size_bytes": 661378,
+        "input_shape": [
+          1,
+          3,
+          224,
+          224
+        ],
+        "probability_sum": 0.9999998807907104,
+        "predictions": [
+          {
+            "rank": 1,
+            "class_id": 258,
+            "label": "Samoyed",
+            "probability": 0.43275171518325806
+          },
+          {
+            "rank": 2,
+            "class_id": 259,
+            "label": "Pomeranian",
+            "probability": 0.08199111372232437
+          },
+          {
+            "rank": 3,
+            "class_id": 104,
+            "label": "wallaby",
+            "probability": 0.0651477724313736
+          },
+          {
+            "rank": 4,
+            "class_id": 279,
+            "label": "Arctic fox",
+            "probability": 0.0354449637234211
+          },
+          {
+            "rank": 5,
+            "class_id": 270,
+            "label": "white wolf",
+            "probability": 0.019908038899302483
+          }
+        ],
+        "timing_ms": {
+          "preprocessing": 40.11685699992995,
+          "inference": 1.9980729999815594,
+          "postprocessing": 0.0843940000549992,
+          "total": 42.34040100004677
+        }
+      }
+    },
+    {
+      "image": "cat.jpg",
+      "task_id": "0c3a10cc-2baa-44d5-8151-a578f55831b2",
+      "worker_id": "70c0cc0998eb",
+      "latency_ms": 378.2391999993706,
+      "result": {
+        "model_id": "mobilenetv3_small_075",
+        "model_version": "1.0.0",
+        "model_sha256": "9d3c03b8334c9de3a09c30ea03162e0c116e7c3e2af00aa9e73709d5888de85d",
+        "provider": "CPUExecutionProvider",
+        "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+        "input_size_bytes": 173131,
+        "input_shape": [
+          1,
+          3,
+          224,
+          224
+        ],
+        "probability_sum": 1.000000238418579,
+        "predictions": [
+          {
+            "rank": 1,
+            "class_id": 285,
+            "label": "Egyptian cat",
+            "probability": 0.39848431944847107
+          },
+          {
+            "rank": 2,
+            "class_id": 281,
+            "label": "tabby",
+            "probability": 0.21801431477069855
+          },
+          {
+            "rank": 3,
+            "class_id": 282,
+            "label": "tiger cat",
+            "probability": 0.03654373809695244
+          },
+          {
+            "rank": 4,
+            "class_id": 761,
+            "label": "remote control",
+            "probability": 0.022187232971191406
+          },
+          {
+            "rank": 5,
+            "class_id": 330,
+            "label": "wood rabbit",
+            "probability": 0.010159299708902836
+          }
+        ],
+        "timing_ms": {
+          "preprocessing": 6.817686999966099,
+          "inference": 1.7682599999488957,
+          "postprocessing": 0.07613799994032888,
+          "total": 8.767820999992182
+        }
+      }
+    },
+    {
+      "image": "parrots.png",
+      "task_id": "3504d7c7-2237-4ddf-85d2-763049fe5dbe",
+      "worker_id": "83988023c0a5",
+      "latency_ms": 327.72169999952894,
+      "result": {
+        "model_id": "mobilenetv3_small_075",
+        "model_version": "1.0.0",
+        "model_sha256": "9d3c03b8334c9de3a09c30ea03162e0c116e7c3e2af00aa9e73709d5888de85d",
+        "provider": "CPUExecutionProvider",
+        "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+        "input_size_bytes": 207553,
+        "input_shape": [
+          1,
+          3,
+          224,
+          224
+        ],
+        "probability_sum": 1.0000001192092896,
+        "predictions": [
+          {
+            "rank": 1,
+            "class_id": 88,
+            "label": "macaw",
+            "probability": 0.13759110867977142
+          },
+          {
+            "rank": 2,
+            "class_id": 23,
+            "label": "vulture",
+            "probability": 0.11854332685470581
+          },
+          {
+            "rank": 3,
+            "class_id": 99,
+            "label": "goose",
+            "probability": 0.11249120533466339
+          },
+          {
+            "rank": 4,
+            "class_id": 132,
+            "label": "American egret",
+            "probability": 0.03699522092938423
+          },
+          {
+            "rank": 5,
+            "class_id": 134,
+            "label": "crane",
+            "probability": 0.025746582075953484
+          }
+        ],
+        "timing_ms": {
+          "preprocessing": 8.253817999957391,
+          "inference": 1.8732239999508238,
+          "postprocessing": 0.07599100001698389,
+          "total": 10.325242000021717
+        }
+      }
+    },
+    {
+      "image": "dog.jpg",
+      "task_id": "94cfbcd2-ed9f-41c5-814c-d3cdc000df53",
+      "worker_id": "70c0cc0998eb",
+      "latency_ms": 434.62410000029195,
+      "result": {
+        "model_id": "mobilenetv3_small_075",
+        "model_version": "1.0.0",
+        "model_sha256": "9d3c03b8334c9de3a09c30ea03162e0c116e7c3e2af00aa9e73709d5888de85d",
+        "provider": "CPUExecutionProvider",
+        "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+        "input_size_bytes": 661378,
+        "input_shape": [
+          1,
+          3,
+          224,
+          224
+        ],
+        "probability_sum": 0.9999998807907104,
+        "predictions": [
+          {
+            "rank": 1,
+            "class_id": 258,
+            "label": "Samoyed",
+            "probability": 0.43275171518325806
+          },
+          {
+            "rank": 2,
+            "class_id": 259,
+            "label": "Pomeranian",
+            "probability": 0.08199111372232437
+          },
+          {
+            "rank": 3,
+            "class_id": 104,
+            "label": "wallaby",
+            "probability": 0.0651477724313736
+          },
+          {
+            "rank": 4,
+            "class_id": 279,
+            "label": "Arctic fox",
+            "probability": 0.0354449637234211
+          },
+          {
+            "rank": 5,
+            "class_id": 270,
+            "label": "white wolf",
+            "probability": 0.019908038899302483
+          }
+        ],
+        "timing_ms": {
+          "preprocessing": 39.39080899999681,
+          "inference": 1.8104959999618586,
+          "postprocessing": 0.07664700001441815,
+          "total": 41.40149999989262
+        }
+      }
+    },
+    {
+      "image": "cat.jpg",
+      "task_id": "a1c92c08-23c3-4f7d-bf85-ada70ad438c4",
+      "worker_id": "83988023c0a5",
+      "latency_ms": 383.7008999998943,
+      "result": {
+        "model_id": "mobilenetv3_small_075",
+        "model_version": "1.0.0",
+        "model_sha256": "9d3c03b8334c9de3a09c30ea03162e0c116e7c3e2af00aa9e73709d5888de85d",
+        "provider": "CPUExecutionProvider",
+        "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+        "input_size_bytes": 173131,
+        "input_shape": [
+          1,
+          3,
+          224,
+          224
+        ],
+        "probability_sum": 1.000000238418579,
+        "predictions": [
+          {
+            "rank": 1,
+            "class_id": 285,
+            "label": "Egyptian cat",
+            "probability": 0.39848431944847107
+          },
+          {
+            "rank": 2,
+            "class_id": 281,
+            "label": "tabby",
+            "probability": 0.21801431477069855
+          },
+          {
+            "rank": 3,
+            "class_id": 282,
+            "label": "tiger cat",
+            "probability": 0.03654373809695244
+          },
+          {
+            "rank": 4,
+            "class_id": 761,
+            "label": "remote control",
+            "probability": 0.022187232971191406
+          },
+          {
+            "rank": 5,
+            "class_id": 330,
+            "label": "wood rabbit",
+            "probability": 0.010159299708902836
+          }
+        ],
+        "timing_ms": {
+          "preprocessing": 8.027687999970112,
+          "inference": 2.2153080000180125,
+          "postprocessing": 0.07800700007010164,
+          "total": 10.442437999927279
+        }
+      }
+    },
+    {
+      "image": "parrots.png",
+      "task_id": "f25fdc61-692d-4cfa-b070-29b250ff9ee3",
+      "worker_id": "70c0cc0998eb",
+      "latency_ms": 348.829200000182,
+      "result": {
+        "model_id": "mobilenetv3_small_075",
+        "model_version": "1.0.0",
+        "model_sha256": "9d3c03b8334c9de3a09c30ea03162e0c116e7c3e2af00aa9e73709d5888de85d",
+        "provider": "CPUExecutionProvider",
+        "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+        "input_size_bytes": 207553,
+        "input_shape": [
+          1,
+          3,
+          224,
+          224
+        ],
+        "probability_sum": 1.0000001192092896,
+        "predictions": [
+          {
+            "rank": 1,
+            "class_id": 88,
+            "label": "macaw",
+            "probability": 0.13759110867977142
+          },
+          {
+            "rank": 2,
+            "class_id": 23,
+            "label": "vulture",
+            "probability": 0.11854332685470581
+          },
+          {
+            "rank": 3,
+            "class_id": 99,
+            "label": "goose",
+            "probability": 0.11249120533466339
+          },
+          {
+            "rank": 4,
+            "class_id": 132,
+            "label": "American egret",
+            "probability": 0.03699522092938423
+          },
+          {
+            "rank": 5,
+            "class_id": 134,
+            "label": "crane",
+            "probability": 0.025746582075953484
+          }
+        ],
+        "timing_ms": {
+          "preprocessing": 7.077186000060465,
+          "inference": 2.5189419999378515,
+          "postprocessing": 0.1111759999048445,
+          "total": 9.923874000037358
+        }
+      }
+    },
+    {
+      "image": "dog.jpg",
+      "task_id": "2d50acde-6b0f-4465-bfb4-ca88948bd61e",
+      "worker_id": "83988023c0a5",
+      "latency_ms": 472.37029999996594,
+      "result": {
+        "model_id": "mobilenetv3_small_075",
+        "model_version": "1.0.0",
+        "model_sha256": "9d3c03b8334c9de3a09c30ea03162e0c116e7c3e2af00aa9e73709d5888de85d",
+        "provider": "CPUExecutionProvider",
+        "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+        "input_size_bytes": 661378,
+        "input_shape": [
+          1,
+          3,
+          224,
+          224
+        ],
+        "probability_sum": 0.9999998807907104,
+        "predictions": [
+          {
+            "rank": 1,
+            "class_id": 258,
+            "label": "Samoyed",
+            "probability": 0.43275171518325806
+          },
+          {
+            "rank": 2,
+            "class_id": 259,
+            "label": "Pomeranian",
+            "probability": 0.08199111372232437
+          },
+          {
+            "rank": 3,
+            "class_id": 104,
+            "label": "wallaby",
+            "probability": 0.0651477724313736
+          },
+          {
+            "rank": 4,
+            "class_id": 279,
+            "label": "Arctic fox",
+            "probability": 0.0354449637234211
+          },
+          {
+            "rank": 5,
+            "class_id": 270,
+            "label": "white wolf",
+            "probability": 0.019908038899302483
+          }
+        ],
+        "timing_ms": {
+          "preprocessing": 47.505631000035464,
+          "inference": 3.7536659999659605,
+          "postprocessing": 0.09428200007732812,
+          "total": 51.56570899998769
+        }
+      }
+    },
+    {
+      "image": "cat.jpg",
+      "task_id": "6dd51401-1d43-4212-8261-bfe87f8df391",
+      "worker_id": "70c0cc0998eb",
+      "latency_ms": 358.93620000024384,
+      "result": {
+        "model_id": "mobilenetv3_small_075",
+        "model_version": "1.0.0",
+        "model_sha256": "9d3c03b8334c9de3a09c30ea03162e0c116e7c3e2af00aa9e73709d5888de85d",
+        "provider": "CPUExecutionProvider",
+        "input_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+        "input_size_bytes": 173131,
+        "input_shape": [
+          1,
+          3,
+          224,
+          224
+        ],
+        "probability_sum": 1.000000238418579,
+        "predictions": [
+          {
+            "rank": 1,
+            "class_id": 285,
+            "label": "Egyptian cat",
+            "probability": 0.39848431944847107
+          },
+          {
+            "rank": 2,
+            "class_id": 281,
+            "label": "tabby",
+            "probability": 0.21801431477069855
+          },
+          {
+            "rank": 3,
+            "class_id": 282,
+            "label": "tiger cat",
+            "probability": 0.03654373809695244
+          },
+          {
+            "rank": 4,
+            "class_id": 761,
+            "label": "remote control",
+            "probability": 0.022187232971191406
+          },
+          {
+            "rank": 5,
+            "class_id": 330,
+            "label": "wood rabbit",
+            "probability": 0.010159299708902836
+          }
+        ],
+        "timing_ms": {
+          "preprocessing": 6.632182000089415,
+          "inference": 1.9889760000069145,
+          "postprocessing": 0.07668599994303804,
+          "total": 8.826938999959566
+        }
+      }
+    },
+    {
+      "image": "parrots.png",
+      "task_id": "8dc39a87-faa2-41b6-92f4-9edfc4f958bb",
+      "worker_id": "83988023c0a5",
+      "latency_ms": 371.5116000003036,
+      "result": {
+        "model_id": "mobilenetv3_small_075",
+        "model_version": "1.0.0",
+        "model_sha256": "9d3c03b8334c9de3a09c30ea03162e0c116e7c3e2af00aa9e73709d5888de85d",
+        "provider": "CPUExecutionProvider",
+        "input_sha256": "d14e9adf584087f478dc9231c64caf6631d363dfd2188b10a4bd1c0a4020d082",
+        "input_size_bytes": 207553,
+        "input_shape": [
+          1,
+          3,
+          224,
+          224
+        ],
+        "probability_sum": 1.0000001192092896,
+        "predictions": [
+          {
+            "rank": 1,
+            "class_id": 88,
+            "label": "macaw",
+            "probability": 0.13759110867977142
+          },
+          {
+            "rank": 2,
+            "class_id": 23,
+            "label": "vulture",
+            "probability": 0.11854332685470581
+          },
+          {
+            "rank": 3,
+            "class_id": 99,
+            "label": "goose",
+            "probability": 0.11249120533466339
+          },
+          {
+            "rank": 4,
+            "class_id": 132,
+            "label": "American egret",
+            "probability": 0.03699522092938423
+          },
+          {
+            "rank": 5,
+            "class_id": 134,
+            "label": "crane",
+            "probability": 0.025746582075953484
+          }
+        ],
+        "timing_ms": {
+          "preprocessing": 10.810735000063687,
+          "inference": 3.2385890000341533,
+          "postprocessing": 0.08019699998840224,
+          "total": 14.290680000044631
+        }
+      }
+    }
+  ],
+  "note": "Smoke test; latency includes duplicate submission and polling; not a throughput benchmark."
+}

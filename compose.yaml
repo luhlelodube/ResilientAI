@@ -1,0 +1,34 @@
+
+name: resilientai
+
+services:
+  rabbitmq:
+    image: rabbitmq:4.4.1-management
+    hostname: resilientai-rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:?required}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:?required}
+      RABBITMQ_DEFAULT_VHOST: resilientai
+    ports:
+      - "127.0.0.1:5672:5672"
+      - "127.0.0.1:15672:15672"
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    networks:
+      - resilientai_network
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 15s
+    mem_limit: 1g
+    cpus: 1.0
+    restart: unless-stopped
+
+networks:
+  resilientai_network:
+    driver: bridge
+
+volumes:
+  rabbitmq_data:

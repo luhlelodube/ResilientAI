@@ -1,0 +1,9 @@
+FROM python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1
+WORKDIR /app
+COPY requirements-linux.lock.txt requirements-distributed.txt ./
+RUN python -m pip install --only-binary=:all: -r requirements-linux.lock.txt -r requirements-distributed.txt && python -m pip check
+RUN groupadd -g 10001 resilientai && useradd -u 10001 -g 10001 --no-create-home resilientai
+COPY --chown=10001:10001 src/ /app/src/
+USER 10001:10001
+CMD ["python", "-m", "src.worker.main"]
