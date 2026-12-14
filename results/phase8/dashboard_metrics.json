@@ -1,0 +1,21 @@
+{
+  "tasks": {
+    "completed": 340
+  },
+  "total": 340,
+  "completed_last_60s": 0,
+  "mean_completion_ms": 316.0530125393587,
+  "event_counts": {
+    "attempt_lost": 1,
+    "claimed": 341,
+    "dispatched": 341,
+    "lease_renewed": 8,
+    "publish_confirmed": 341,
+    "result_committed": 340,
+    "result_rejected": 1,
+    "submitted": 340,
+    "worker_registered": 11
+  },
+  "online_workers": 4,
+  "clock": 1887
+}

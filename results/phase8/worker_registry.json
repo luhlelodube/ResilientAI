@@ -1,0 +1,52 @@
+[
+  {
+    "worker_id": "a8825dde2fbd",
+    "session_id": "3512b959-6447-46b3-bb88-a5ed126a8fcb",
+    "model_sha256": "9d3c03b8334c9de3a09c30ea03162e0c116e7c3e2af00aa9e73709d5888de85d",
+    "outstanding": 0,
+    "completed": 20,
+    "service_ms": 21.648869125877408,
+    "service_samples": 20,
+    "online": false
+  },
+  {
+    "worker_id": "8479d7ff3793",
+    "session_id": "630cede2-4b23-4631-9a4d-c958957c44c7",
+    "model_sha256": "9d3c03b8334c9de3a09c30ea03162e0c116e7c3e2af00aa9e73709d5888de85d",
+    "outstanding": 0,
+    "completed": 166,
+    "service_ms": 22.966344925319394,
+    "service_samples": 166,
+    "online": true
+  },
+  {
+    "worker_id": "473917784f7a",
+    "session_id": "25cb954f-27d1-4e8a-9746-d81f1c4d5218",
+    "model_sha256": "9d3c03b8334c9de3a09c30ea03162e0c116e7c3e2af00aa9e73709d5888de85d",
+    "outstanding": 0,
+    "completed": 94,
+    "service_ms": 24.14528721084731,
+    "service_samples": 94,
+    "online": true
+  },
+  {
+    "worker_id": "e99951775b6e",
+    "session_id": "e3e0da85-cf19-4520-b4db-8eceb56297a6",
+    "model_sha256": "9d3c03b8334c9de3a09c30ea03162e0c116e7c3e2af00aa9e73709d5888de85d",
+    "outstanding": 0,
+    "completed": 21,
+    "service_ms": 10.787883920345111,
+    "service_samples": 21,
+    "online": true
+  },
+  {
+    "worker_id": "57e18f977ef1",
+    "session_id": "447db919-303f-4d5e-8631-e2955139ede8",
+    "model_sha256": "9d3c03b8334c9de3a09c30ea03162e0c116e7c3e2af00aa9e73709d5888de85d",
+    "outstanding": 0,
+    "completed": 26,
+    "service_ms": 27.737676688555315,
+    "service_samples": 26,
+    "online": true
+  }
+]

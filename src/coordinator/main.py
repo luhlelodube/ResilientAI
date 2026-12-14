@@ -186,3 +186,24 @@ def get_task(task_id:str):
     with lock:
         if task_id not in tasks: raise HTTPException(404,'unknown task')
         return {k:v for k,v in tasks[task_id].items() if k!='image_b64'}
+
+@app.get('/dashboard', include_in_schema=False)
+def dashboard():
+    from fastapi.responses import FileResponse
+    from pathlib import Path
+    return FileResponse(Path(__file__).resolve().parents[1] / 'dashboard' / 'index.html')
+
+@app.get('/metrics')
+def metrics():
+    from collections import Counter
+    import statistics
+    with lock:
+        counts = Counter(t['status'] for t in tasks.values())
+        finished = [t for t in tasks.values() if t['status']=='completed' and 'finished_at' in t]
+        durations = [(t['finished_at']-t['submitted_at'])*1000 for t in finished]
+        recent = sum(t['finished_at'] >= time.time()-60 for t in finished)
+        kinds = dict(store.db.execute('SELECT kind,COUNT(*) FROM events GROUP BY kind'))
+        return dict(tasks=dict(counts), total=len(tasks), completed_last_60s=recent,
+                    mean_completion_ms=statistics.mean(durations) if durations else None,
+                    event_counts=kinds, online_workers=sum(online(w) for w in workers.values()),
+                    clock=clock.value)
