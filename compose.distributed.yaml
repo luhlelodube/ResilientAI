@@ -14,11 +14,16 @@ services:
       WORKER_OFFLINE_SECONDS: "10"
       SCHEDULING_POLICY: ${SCHEDULING_POLICY:-round_robin}
       WORKER_MAX_OUTSTANDING: ${WORKER_MAX_OUTSTANDING:-8}
+      TASK_LEASE_SECONDS: "30"
+      MAX_TASK_ATTEMPTS: "3"
+      STATE_DB: /app/state/resilientai.sqlite
       INITIAL_SERVICE_MS: ${INITIAL_SERVICE_MS:-18.46}
     depends_on:
       rabbitmq:
         condition: service_healthy
     networks: [resilientai_network]
+    volumes:
+      - coordinator_state:/app/state
     ports: ["127.0.0.1:8080:8000"]
     healthcheck:
       test: ["CMD", "python", "-c", "import json,urllib.request; assert json.load(urllib.request.urlopen('http://127.0.0.1:8000/health',timeout=3))['broker_ready']"]
@@ -31,6 +36,7 @@ services:
     image: resilientai-distributed:phase3
     environment:
       <<: *broker_env
+      TEST_TASK_DELAY_SECONDS: ${TEST_TASK_DELAY_SECONDS:-0}
       COORDINATOR_RPC_URL: http://coordinator:9000
     depends_on:
       coordinator:
@@ -40,3 +46,6 @@ services:
       - ./models:/app/models:ro
     cpus: 1.0
     mem_limit: 512m
+
+volumes:
+  coordinator_state:

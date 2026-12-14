@@ -1,0 +1,842 @@
+[
+  {
+    "id": 1,
+    "clock": 2,
+    "kind": "worker_registered",
+    "task_id": null,
+    "detail": {
+      "worker_id": "d72626cc8956",
+      "session_id": "2a83b82c-9ca2-4f3b-a86a-cd4a9b20f383"
+    },
+    "timestamp": 1797264671.6992252
+  },
+  {
+    "id": 2,
+    "clock": 3,
+    "kind": "worker_registered",
+    "task_id": null,
+    "detail": {
+      "worker_id": "4bb877424912",
+      "session_id": "58fe9389-fffc-4b03-91e6-337aeaa598f4"
+    },
+    "timestamp": 1797264671.8362634
+  },
+  {
+    "id": 3,
+    "clock": 4,
+    "kind": "submitted",
+    "task_id": "cc05ec48-7f0a-4d3b-848c-79142fb3b7d8",
+    "detail": {},
+    "timestamp": 1797264684.035429
+  },
+  {
+    "id": 4,
+    "clock": 5,
+    "kind": "dispatched",
+    "task_id": "cc05ec48-7f0a-4d3b-848c-79142fb3b7d8",
+    "detail": {
+      "worker_id": "4bb877424912",
+      "attempt_id": "2f76472f-4e07-4f5a-9fa2-5e1081bcda92"
+    },
+    "timestamp": 1797264684.0683298
+  },
+  {
+    "id": 5,
+    "clock": 6,
+    "kind": "publish_confirmed",
+    "task_id": null,
+    "detail": {
+      "task_id": "cc05ec48-7f0a-4d3b-848c-79142fb3b7d8",
+      "attempt_id": "2f76472f-4e07-4f5a-9fa2-5e1081bcda92"
+    },
+    "timestamp": 1797264684.100946
+  },
+  {
+    "id": 6,
+    "clock": 7,
+    "kind": "claimed",
+    "task_id": "cc05ec48-7f0a-4d3b-848c-79142fb3b7d8",
+    "detail": {
+      "worker_id": "4bb877424912",
+      "attempt_id": "2f76472f-4e07-4f5a-9fa2-5e1081bcda92",
+      "remote_clock": 6
+    },
+    "timestamp": 1797264684.1537127
+  },
+  {
+    "id": 7,
+    "clock": 8,
+    "kind": "attempt_lost",
+    "task_id": "cc05ec48-7f0a-4d3b-848c-79142fb3b7d8",
+    "detail": {
+      "reason": "worker unavailable or lease expired",
+      "attempt_id": "2f76472f-4e07-4f5a-9fa2-5e1081bcda92"
+    },
+    "timestamp": 1797264694.7623768
+  },
+  {
+    "id": 8,
+    "clock": 9,
+    "kind": "dispatched",
+    "task_id": "cc05ec48-7f0a-4d3b-848c-79142fb3b7d8",
+    "detail": {
+      "worker_id": "d72626cc8956",
+      "attempt_id": "84ce430c-27ff-464f-b322-7c7bc7aa16c7"
+    },
+    "timestamp": 1797264694.7794366
+  },
+  {
+    "id": 9,
+    "clock": 10,
+    "kind": "publish_confirmed",
+    "task_id": null,
+    "detail": {
+      "task_id": "cc05ec48-7f0a-4d3b-848c-79142fb3b7d8",
+      "attempt_id": "84ce430c-27ff-464f-b322-7c7bc7aa16c7"
+    },
+    "timestamp": 1797264694.794559
+  },
+  {
+    "id": 10,
+    "clock": 11,
+    "kind": "claimed",
+    "task_id": "cc05ec48-7f0a-4d3b-848c-79142fb3b7d8",
+    "detail": {
+      "worker_id": "d72626cc8956",
+      "attempt_id": "84ce430c-27ff-464f-b322-7c7bc7aa16c7",
+      "remote_clock": 10
+    },
+    "timestamp": 1797264694.8410182
+  },
+  {
+    "id": 11,
+    "clock": 12,
+    "kind": "lease_renewed",
+    "task_id": "cc05ec48-7f0a-4d3b-848c-79142fb3b7d8",
+    "detail": {},
+    "timestamp": 1797264696.6197274
+  },
+  {
+    "id": 12,
+    "clock": 13,
+    "kind": "lease_renewed",
+    "task_id": "cc05ec48-7f0a-4d3b-848c-79142fb3b7d8",
+    "detail": {},
+    "timestamp": 1797264698.6323185
+  },
+  {
+    "id": 13,
+    "clock": 14,
+    "kind": "result_committed",
+    "task_id": "cc05ec48-7f0a-4d3b-848c-79142fb3b7d8",
+    "detail": {
+      "attempt_id": "84ce430c-27ff-464f-b322-7c7bc7aa16c7",
+      "status": "completed",
+      "remote_clock": 13
+    },
+    "timestamp": 1797264698.9388258
+  },
+  {
+    "id": 14,
+    "clock": 15,
+    "kind": "result_rejected",
+    "task_id": null,
+    "detail": {
+      "task_id": "cc05ec48-7f0a-4d3b-848c-79142fb3b7d8",
+      "attempt_id": "2f76472f-4e07-4f5a-9fa2-5e1081bcda92"
+    },
+    "timestamp": 1797264699.113089
+  },
+  {
+    "id": 15,
+    "clock": 16,
+    "kind": "worker_registered",
+    "task_id": null,
+    "detail": {
+      "worker_id": "d72626cc8956",
+      "session_id": "2a83b82c-9ca2-4f3b-a86a-cd4a9b20f383"
+    },
+    "timestamp": 1797264702.6597295
+  },
+  {
+    "id": 16,
+    "clock": 17,
+    "kind": "worker_registered",
+    "task_id": null,
+    "detail": {
+      "worker_id": "4bb877424912",
+      "session_id": "58fe9389-fffc-4b03-91e6-337aeaa598f4"
+    },
+    "timestamp": 1797264707.031001
+  },
+  {
+    "id": 17,
+    "clock": 18,
+    "kind": "worker_registered",
+    "task_id": null,
+    "detail": {
+      "worker_id": "e408e8c87f60",
+      "session_id": "51937f67-10fa-4004-acc2-d7fea0e4bb08"
+    },
+    "timestamp": 1797264726.6129434
+  },
+  {
+    "id": 18,
+    "clock": 19,
+    "kind": "worker_registered",
+    "task_id": null,
+    "detail": {
+      "worker_id": "1d4e524a694a",
+      "session_id": "a4c97bbb-c42d-4d54-b569-c868eb8ba66f"
+    },
+    "timestamp": 1797264726.9000833
+  },
+  {
+    "id": 19,
+    "clock": 20,
+    "kind": "submitted",
+    "task_id": "c9530ce3-58de-4682-8191-f735dca52b4c",
+    "detail": {},
+    "timestamp": 1797264735.4832144
+  },
+  {
+    "id": 20,
+    "clock": 21,
+    "kind": "submitted",
+    "task_id": "31f503c5-f110-4651-a185-f1bcac1ab5b9",
+    "detail": {},
+    "timestamp": 1797264735.5059142
+  },
+  {
+    "id": 21,
+    "clock": 22,
+    "kind": "submitted",
+    "task_id": "44687644-d309-4b4e-a2e1-612cae3605c2",
+    "detail": {},
+    "timestamp": 1797264735.5172253
+  },
+  {
+    "id": 22,
+    "clock": 23,
+    "kind": "submitted",
+    "task_id": "6829d59c-7d5c-4b54-b15a-aeb52723c484",
+    "detail": {},
+    "timestamp": 1797264735.532686
+  },
+  {
+    "id": 23,
+    "clock": 24,
+    "kind": "dispatched",
+    "task_id": "c9530ce3-58de-4682-8191-f735dca52b4c",
+    "detail": {
+      "worker_id": "1d4e524a694a",
+      "attempt_id": "4c732ac3-d816-4b51-b9e7-726f3bc17086"
+    },
+    "timestamp": 1797264735.5467184
+  },
+  {
+    "id": 24,
+    "clock": 25,
+    "kind": "dispatched",
+    "task_id": "31f503c5-f110-4651-a185-f1bcac1ab5b9",
+    "detail": {
+      "worker_id": "e408e8c87f60",
+      "attempt_id": "b3644e98-d48d-4048-bf4a-60b90dc913a7"
+    },
+    "timestamp": 1797264735.5597508
+  },
+  {
+    "id": 25,
+    "clock": 26,
+    "kind": "dispatched",
+    "task_id": "44687644-d309-4b4e-a2e1-612cae3605c2",
+    "detail": {
+      "worker_id": "1d4e524a694a",
+      "attempt_id": "f0d8451f-5c74-4407-aada-254c74e8a8e9"
+    },
+    "timestamp": 1797264735.5901458
+  },
+  {
+    "id": 26,
+    "clock": 27,
+    "kind": "dispatched",
+    "task_id": "6829d59c-7d5c-4b54-b15a-aeb52723c484",
+    "detail": {
+      "worker_id": "e408e8c87f60",
+      "attempt_id": "62c8c216-923b-4076-be35-4e352305f415"
+    },
+    "timestamp": 1797264735.6023312
+  },
+  {
+    "id": 27,
+    "clock": 28,
+    "kind": "publish_confirmed",
+    "task_id": null,
+    "detail": {
+      "task_id": "c9530ce3-58de-4682-8191-f735dca52b4c",
+      "attempt_id": "4c732ac3-d816-4b51-b9e7-726f3bc17086"
+    },
+    "timestamp": 1797264735.619775
+  },
+  {
+    "id": 28,
+    "clock": 29,
+    "kind": "publish_confirmed",
+    "task_id": null,
+    "detail": {
+      "task_id": "31f503c5-f110-4651-a185-f1bcac1ab5b9",
+      "attempt_id": "b3644e98-d48d-4048-bf4a-60b90dc913a7"
+    },
+    "timestamp": 1797264735.6312506
+  },
+  {
+    "id": 29,
+    "clock": 30,
+    "kind": "publish_confirmed",
+    "task_id": null,
+    "detail": {
+      "task_id": "44687644-d309-4b4e-a2e1-612cae3605c2",
+      "attempt_id": "f0d8451f-5c74-4407-aada-254c74e8a8e9"
+    },
+    "timestamp": 1797264735.6393225
+  },
+  {
+    "id": 30,
+    "clock": 31,
+    "kind": "claimed",
+    "task_id": "c9530ce3-58de-4682-8191-f735dca52b4c",
+    "detail": {
+      "worker_id": "1d4e524a694a",
+      "attempt_id": "4c732ac3-d816-4b51-b9e7-726f3bc17086",
+      "remote_clock": 25
+    },
+    "timestamp": 1797264735.6465824
+  },
+  {
+    "id": 31,
+    "clock": 32,
+    "kind": "claimed",
+    "task_id": "31f503c5-f110-4651-a185-f1bcac1ab5b9",
+    "detail": {
+      "worker_id": "e408e8c87f60",
+      "attempt_id": "b3644e98-d48d-4048-bf4a-60b90dc913a7",
+      "remote_clock": 26
+    },
+    "timestamp": 1797264735.6732736
+  },
+  {
+    "id": 32,
+    "clock": 33,
+    "kind": "publish_confirmed",
+    "task_id": null,
+    "detail": {
+      "task_id": "6829d59c-7d5c-4b54-b15a-aeb52723c484",
+      "attempt_id": "62c8c216-923b-4076-be35-4e352305f415"
+    },
+    "timestamp": 1797264735.6805518
+  },
+  {
+    "id": 33,
+    "clock": 35,
+    "kind": "claimed",
+    "task_id": "44687644-d309-4b4e-a2e1-612cae3605c2",
+    "detail": {
+      "worker_id": "1d4e524a694a",
+      "attempt_id": "f0d8451f-5c74-4407-aada-254c74e8a8e9",
+      "remote_clock": 34
+    },
+    "timestamp": 1797264735.7025208
+  },
+  {
+    "id": 34,
+    "clock": 36,
+    "kind": "result_committed",
+    "task_id": "c9530ce3-58de-4682-8191-f735dca52b4c",
+    "detail": {
+      "attempt_id": "4c732ac3-d816-4b51-b9e7-726f3bc17086",
+      "status": "completed",
+      "remote_clock": 33
+    },
+    "timestamp": 1797264735.7182553
+  },
+  {
+    "id": 35,
+    "clock": 38,
+    "kind": "result_committed",
+    "task_id": "44687644-d309-4b4e-a2e1-612cae3605c2",
+    "detail": {
+      "attempt_id": "f0d8451f-5c74-4407-aada-254c74e8a8e9",
+      "status": "completed",
+      "remote_clock": 37
+    },
+    "timestamp": 1797264735.7232618
+  },
+  {
+    "id": 36,
+    "clock": 39,
+    "kind": "claimed",
+    "task_id": "6829d59c-7d5c-4b54-b15a-aeb52723c484",
+    "detail": {
+      "worker_id": "e408e8c87f60",
+      "attempt_id": "62c8c216-923b-4076-be35-4e352305f415",
+      "remote_clock": 35
+    },
+    "timestamp": 1797264735.7604785
+  },
+  {
+    "id": 37,
+    "clock": 40,
+    "kind": "result_committed",
+    "task_id": "31f503c5-f110-4651-a185-f1bcac1ab5b9",
+    "detail": {
+      "attempt_id": "b3644e98-d48d-4048-bf4a-60b90dc913a7",
+      "status": "completed",
+      "remote_clock": 34
+    },
+    "timestamp": 1797264735.7707367
+  },
+  {
+    "id": 38,
+    "clock": 42,
+    "kind": "result_committed",
+    "task_id": "6829d59c-7d5c-4b54-b15a-aeb52723c484",
+    "detail": {
+      "attempt_id": "62c8c216-923b-4076-be35-4e352305f415",
+      "status": "completed",
+      "remote_clock": 41
+    },
+    "timestamp": 1797264735.8447378
+  },
+  {
+    "id": 39,
+    "clock": 43,
+    "kind": "submitted",
+    "task_id": "5ad18928-2e42-4802-bf1d-ff1fee058859",
+    "detail": {},
+    "timestamp": 1797264736.0817883
+  },
+  {
+    "id": 40,
+    "clock": 44,
+    "kind": "dispatched",
+    "task_id": "5ad18928-2e42-4802-bf1d-ff1fee058859",
+    "detail": {
+      "worker_id": "1d4e524a694a",
+      "attempt_id": "30bff969-f1b6-4024-b3cf-ceb6c37883c2"
+    },
+    "timestamp": 1797264736.1031559
+  },
+  {
+    "id": 41,
+    "clock": 45,
+    "kind": "submitted",
+    "task_id": "f87ff2e2-ef8f-4dbf-aeb2-cadd307e5ea0",
+    "detail": {},
+    "timestamp": 1797264736.1153092
+  },
+  {
+    "id": 42,
+    "clock": 46,
+    "kind": "submitted",
+    "task_id": "f163be45-9283-4eb1-a7fe-db3853238d4c",
+    "detail": {},
+    "timestamp": 1797264736.1199417
+  },
+  {
+    "id": 43,
+    "clock": 47,
+    "kind": "submitted",
+    "task_id": "bda36a90-de8d-4e8c-a6e1-65dacbd7c398",
+    "detail": {},
+    "timestamp": 1797264736.1245744
+  },
+  {
+    "id": 44,
+    "clock": 48,
+    "kind": "publish_confirmed",
+    "task_id": null,
+    "detail": {
+      "task_id": "5ad18928-2e42-4802-bf1d-ff1fee058859",
+      "attempt_id": "30bff969-f1b6-4024-b3cf-ceb6c37883c2"
+    },
+    "timestamp": 1797264736.1280277
+  },
+  {
+    "id": 45,
+    "clock": 49,
+    "kind": "claimed",
+    "task_id": "5ad18928-2e42-4802-bf1d-ff1fee058859",
+    "detail": {
+      "worker_id": "1d4e524a694a",
+      "attempt_id": "30bff969-f1b6-4024-b3cf-ceb6c37883c2",
+      "remote_clock": 45
+    },
+    "timestamp": 1797264736.14777
+  },
+  {
+    "id": 46,
+    "clock": 50,
+    "kind": "dispatched",
+    "task_id": "f87ff2e2-ef8f-4dbf-aeb2-cadd307e5ea0",
+    "detail": {
+      "worker_id": "e408e8c87f60",
+      "attempt_id": "977adcd1-aa2f-4511-a4b4-dae63134e949"
+    },
+    "timestamp": 1797264736.1745086
+  },
+  {
+    "id": 47,
+    "clock": 51,
+    "kind": "dispatched",
+    "task_id": "f163be45-9283-4eb1-a7fe-db3853238d4c",
+    "detail": {
+      "worker_id": "1d4e524a694a",
+      "attempt_id": "576711b5-3acc-486b-aaf2-965ceec398f9"
+    },
+    "timestamp": 1797264736.1794372
+  },
+  {
+    "id": 48,
+    "clock": 52,
+    "kind": "dispatched",
+    "task_id": "bda36a90-de8d-4e8c-a6e1-65dacbd7c398",
+    "detail": {
+      "worker_id": "1d4e524a694a",
+      "attempt_id": "046321f1-73ab-4b49-ba75-4a71d992c69d"
+    },
+    "timestamp": 1797264736.1842606
+  },
+  {
+    "id": 49,
+    "clock": 53,
+    "kind": "publish_confirmed",
+    "task_id": null,
+    "detail": {
+      "task_id": "f87ff2e2-ef8f-4dbf-aeb2-cadd307e5ea0",
+      "attempt_id": "977adcd1-aa2f-4511-a4b4-dae63134e949"
+    },
+    "timestamp": 1797264736.1915412
+  },
+  {
+    "id": 50,
+    "clock": 54,
+    "kind": "publish_confirmed",
+    "task_id": null,
+    "detail": {
+      "task_id": "f163be45-9283-4eb1-a7fe-db3853238d4c",
+      "attempt_id": "576711b5-3acc-486b-aaf2-965ceec398f9"
+    },
+    "timestamp": 1797264736.1987753
+  },
+  {
+    "id": 51,
+    "clock": 55,
+    "kind": "claimed",
+    "task_id": "f163be45-9283-4eb1-a7fe-db3853238d4c",
+    "detail": {
+      "worker_id": "1d4e524a694a",
+      "attempt_id": "576711b5-3acc-486b-aaf2-965ceec398f9",
+      "remote_clock": 52
+    },
+    "timestamp": 1797264736.2116864
+  },
+  {
+    "id": 52,
+    "clock": 56,
+    "kind": "publish_confirmed",
+    "task_id": null,
+    "detail": {
+      "task_id": "bda36a90-de8d-4e8c-a6e1-65dacbd7c398",
+      "attempt_id": "046321f1-73ab-4b49-ba75-4a71d992c69d"
+    },
+    "timestamp": 1797264736.2181747
+  },
+  {
+    "id": 53,
+    "clock": 57,
+    "kind": "result_committed",
+    "task_id": "5ad18928-2e42-4802-bf1d-ff1fee058859",
+    "detail": {
+      "attempt_id": "30bff969-f1b6-4024-b3cf-ceb6c37883c2",
+      "status": "completed",
+      "remote_clock": 51
+    },
+    "timestamp": 1797264736.2252147
+  },
+  {
+    "id": 54,
+    "clock": 58,
+    "kind": "claimed",
+    "task_id": "f87ff2e2-ef8f-4dbf-aeb2-cadd307e5ea0",
+    "detail": {
+      "worker_id": "e408e8c87f60",
+      "attempt_id": "977adcd1-aa2f-4511-a4b4-dae63134e949",
+      "remote_clock": 51
+    },
+    "timestamp": 1797264736.2330995
+  },
+  {
+    "id": 55,
+    "clock": 59,
+    "kind": "result_committed",
+    "task_id": "f163be45-9283-4eb1-a7fe-db3853238d4c",
+    "detail": {
+      "attempt_id": "576711b5-3acc-486b-aaf2-965ceec398f9",
+      "status": "completed",
+      "remote_clock": 57
+    },
+    "timestamp": 1797264736.2391398
+  },
+  {
+    "id": 56,
+    "clock": 60,
+    "kind": "claimed",
+    "task_id": "bda36a90-de8d-4e8c-a6e1-65dacbd7c398",
+    "detail": {
+      "worker_id": "1d4e524a694a",
+      "attempt_id": "046321f1-73ab-4b49-ba75-4a71d992c69d",
+      "remote_clock": 58
+    },
+    "timestamp": 1797264736.244035
+  },
+  {
+    "id": 57,
+    "clock": 61,
+    "kind": "result_committed",
+    "task_id": "f87ff2e2-ef8f-4dbf-aeb2-cadd307e5ea0",
+    "detail": {
+      "attempt_id": "977adcd1-aa2f-4511-a4b4-dae63134e949",
+      "status": "completed",
+      "remote_clock": 60
+    },
+    "timestamp": 1797264736.2763603
+  },
+  {
+    "id": 58,
+    "clock": 63,
+    "kind": "result_committed",
+    "task_id": "bda36a90-de8d-4e8c-a6e1-65dacbd7c398",
+    "detail": {
+      "attempt_id": "046321f1-73ab-4b49-ba75-4a71d992c69d",
+      "status": "completed",
+      "remote_clock": 62
+    },
+    "timestamp": 1797264736.2837467
+  },
+  {
+    "id": 59,
+    "clock": 64,
+    "kind": "submitted",
+    "task_id": "25e14d1d-4a3e-4954-9286-f1257a5fa702",
+    "detail": {},
+    "timestamp": 1797264736.5136712
+  },
+  {
+    "id": 60,
+    "clock": 65,
+    "kind": "submitted",
+    "task_id": "760ecbec-be9e-42c9-8f72-5679bf411159",
+    "detail": {},
+    "timestamp": 1797264736.5375772
+  },
+  {
+    "id": 61,
+    "clock": 66,
+    "kind": "dispatched",
+    "task_id": "25e14d1d-4a3e-4954-9286-f1257a5fa702",
+    "detail": {
+      "worker_id": "1d4e524a694a",
+      "attempt_id": "a76341ff-47a8-4005-bbc6-4b464b03e5a2"
+    },
+    "timestamp": 1797264736.5443714
+  },
+  {
+    "id": 62,
+    "clock": 67,
+    "kind": "dispatched",
+    "task_id": "760ecbec-be9e-42c9-8f72-5679bf411159",
+    "detail": {
+      "worker_id": "e408e8c87f60",
+      "attempt_id": "82d7be0d-6573-455e-99f9-909f40daa50e"
+    },
+    "timestamp": 1797264736.554848
+  },
+  {
+    "id": 63,
+    "clock": 68,
+    "kind": "publish_confirmed",
+    "task_id": null,
+    "detail": {
+      "task_id": "25e14d1d-4a3e-4954-9286-f1257a5fa702",
+      "attempt_id": "a76341ff-47a8-4005-bbc6-4b464b03e5a2"
+    },
+    "timestamp": 1797264736.5785456
+  },
+  {
+    "id": 64,
+    "clock": 69,
+    "kind": "submitted",
+    "task_id": "88855eaa-2efb-4e7d-8377-d34611c091b0",
+    "detail": {},
+    "timestamp": 1797264736.5890505
+  },
+  {
+    "id": 65,
+    "clock": 70,
+    "kind": "publish_confirmed",
+    "task_id": null,
+    "detail": {
+      "task_id": "760ecbec-be9e-42c9-8f72-5679bf411159",
+      "attempt_id": "82d7be0d-6573-455e-99f9-909f40daa50e"
+    },
+    "timestamp": 1797264736.592588
+  },
+  {
+    "id": 66,
+    "clock": 71,
+    "kind": "submitted",
+    "task_id": "3b59336e-8b62-4fbd-8d31-7cc4ae74b7da",
+    "detail": {},
+    "timestamp": 1797264736.5987637
+  },
+  {
+    "id": 67,
+    "clock": 72,
+    "kind": "claimed",
+    "task_id": "760ecbec-be9e-42c9-8f72-5679bf411159",
+    "detail": {
+      "worker_id": "e408e8c87f60",
+      "attempt_id": "82d7be0d-6573-455e-99f9-909f40daa50e",
+      "remote_clock": 68
+    },
+    "timestamp": 1797264736.6131642
+  },
+  {
+    "id": 68,
+    "clock": 73,
+    "kind": "claimed",
+    "task_id": "25e14d1d-4a3e-4954-9286-f1257a5fa702",
+    "detail": {
+      "worker_id": "1d4e524a694a",
+      "attempt_id": "a76341ff-47a8-4005-bbc6-4b464b03e5a2",
+      "remote_clock": 67
+    },
+    "timestamp": 1797264736.626233
+  },
+  {
+    "id": 69,
+    "clock": 74,
+    "kind": "dispatched",
+    "task_id": "88855eaa-2efb-4e7d-8377-d34611c091b0",
+    "detail": {
+      "worker_id": "1d4e524a694a",
+      "attempt_id": "59fef0b0-871a-4a24-96cb-d2225ceeae40"
+    },
+    "timestamp": 1797264736.6454241
+  },
+  {
+    "id": 70,
+    "clock": 75,
+    "kind": "dispatched",
+    "task_id": "3b59336e-8b62-4fbd-8d31-7cc4ae74b7da",
+    "detail": {
+      "worker_id": "e408e8c87f60",
+      "attempt_id": "d449a79f-69d4-4f18-879b-67e0351d476e"
+    },
+    "timestamp": 1797264736.6528642
+  },
+  {
+    "id": 71,
+    "clock": 76,
+    "kind": "publish_confirmed",
+    "task_id": null,
+    "detail": {
+      "task_id": "88855eaa-2efb-4e7d-8377-d34611c091b0",
+      "attempt_id": "59fef0b0-871a-4a24-96cb-d2225ceeae40"
+    },
+    "timestamp": 1797264736.660778
+  },
+  {
+    "id": 72,
+    "clock": 77,
+    "kind": "publish_confirmed",
+    "task_id": null,
+    "detail": {
+      "task_id": "3b59336e-8b62-4fbd-8d31-7cc4ae74b7da",
+      "attempt_id": "d449a79f-69d4-4f18-879b-67e0351d476e"
+    },
+    "timestamp": 1797264736.6669521
+  },
+  {
+    "id": 73,
+    "clock": 78,
+    "kind": "result_committed",
+    "task_id": "25e14d1d-4a3e-4954-9286-f1257a5fa702",
+    "detail": {
+      "attempt_id": "a76341ff-47a8-4005-bbc6-4b464b03e5a2",
+      "status": "completed",
+      "remote_clock": 75
+    },
+    "timestamp": 1797264736.6719441
+  },
+  {
+    "id": 74,
+    "clock": 79,
+    "kind": "result_committed",
+    "task_id": "760ecbec-be9e-42c9-8f72-5679bf411159",
+    "detail": {
+      "attempt_id": "82d7be0d-6573-455e-99f9-909f40daa50e",
+      "status": "completed",
+      "remote_clock": 74
+    },
+    "timestamp": 1797264736.6802034
+  },
+  {
+    "id": 75,
+    "clock": 80,
+    "kind": "claimed",
+    "task_id": "88855eaa-2efb-4e7d-8377-d34611c091b0",
+    "detail": {
+      "worker_id": "1d4e524a694a",
+      "attempt_id": "59fef0b0-871a-4a24-96cb-d2225ceeae40",
+      "remote_clock": 76
+    },
+    "timestamp": 1797264736.709124
+  },
+  {
+    "id": 76,
+    "clock": 81,
+    "kind": "claimed",
+    "task_id": "3b59336e-8b62-4fbd-8d31-7cc4ae74b7da",
+    "detail": {
+      "worker_id": "e408e8c87f60",
+      "attempt_id": "d449a79f-69d4-4f18-879b-67e0351d476e",
+      "remote_clock": 76
+    },
+    "timestamp": 1797264736.717589
+  },
+  {
+    "id": 77,
+    "clock": 83,
+    "kind": "result_committed",
+    "task_id": "88855eaa-2efb-4e7d-8377-d34611c091b0",
+    "detail": {
+      "attempt_id": "59fef0b0-871a-4a24-96cb-d2225ceeae40",
+      "status": "completed",
+      "remote_clock": 82
+    },
+    "timestamp": 1797264736.728918
+  },
+  {
+    "id": 78,
+    "clock": 84,
+    "kind": "result_committed",
+    "task_id": "3b59336e-8b62-4fbd-8d31-7cc4ae74b7da",
+    "detail": {
+      "attempt_id": "d449a79f-69d4-4f18-879b-67e0351d476e",
+      "status": "completed",
+      "remote_clock": 83
+    },
+    "timestamp": 1797264736.7652943
+  }
+]

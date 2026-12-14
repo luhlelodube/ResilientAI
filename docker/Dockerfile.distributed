@@ -5,5 +5,6 @@ COPY requirements-linux.lock.txt requirements-distributed.txt ./
 RUN python -m pip install --only-binary=:all: -r requirements-linux.lock.txt -r requirements-distributed.txt && python -m pip check
 RUN groupadd -g 10001 resilientai && useradd -u 10001 -g 10001 --no-create-home resilientai
 COPY --chown=10001:10001 src/ /app/src/
+RUN mkdir -p /app/state && chown 10001:10001 /app/state
 USER 10001:10001
 CMD ["python", "-m", "src.worker.main"]
