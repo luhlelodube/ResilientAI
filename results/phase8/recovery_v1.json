@@ -1,0 +1,296 @@
+{
+  "task_id": "cc05ec48-7f0a-4d3b-848c-79142fb3b7d8",
+  "first": {
+    "task_id": "cc05ec48-7f0a-4d3b-848c-79142fb3b7d8",
+    "request_id": "6610387c-d928-4995-99ab-e91f511090bc",
+    "attempt": 1,
+    "attempt_id": "2f76472f-4e07-4f5a-9fa2-5e1081bcda92",
+    "worker_id": "4bb877424912",
+    "session_id": "58fe9389-fffc-4b03-91e6-337aeaa598f4",
+    "model_sha256": "9d3c03b8334c9de3a09c30ea03162e0c116e7c3e2af00aa9e73709d5888de85d",
+    "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+    "top_k": 5,
+    "status": "running",
+    "submitted_at": 1797264684.0300024,
+    "lease_until": 1797264714.147827,
+    "error": null
+  },
+  "final": {
+    "task_id": "cc05ec48-7f0a-4d3b-848c-79142fb3b7d8",
+    "request_id": "6610387c-d928-4995-99ab-e91f511090bc",
+    "attempt": 2,
+    "attempt_id": "84ce430c-27ff-464f-b322-7c7bc7aa16c7",
+    "worker_id": "d72626cc8956",
+    "session_id": "2a83b82c-9ca2-4f3b-a86a-cd4a9b20f383",
+    "model_sha256": "9d3c03b8334c9de3a09c30ea03162e0c116e7c3e2af00aa9e73709d5888de85d",
+    "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+    "top_k": 5,
+    "status": "completed",
+    "submitted_at": 1797264684.0300024,
+    "lease_until": 1797264728.629254,
+    "error": null,
+    "result": {
+      "model_id": "mobilenetv3_small_075",
+      "model_version": "1.0.0",
+      "model_sha256": "9d3c03b8334c9de3a09c30ea03162e0c116e7c3e2af00aa9e73709d5888de85d",
+      "provider": "CPUExecutionProvider",
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "input_size_bytes": 661378,
+      "input_shape": [
+        1,
+        3,
+        224,
+        224
+      ],
+      "probability_sum": 0.9999998807907104,
+      "predictions": [
+        {
+          "rank": 1,
+          "class_id": 258,
+          "label": "Samoyed",
+          "probability": 0.43275171518325806
+        },
+        {
+          "rank": 2,
+          "class_id": 259,
+          "label": "Pomeranian",
+          "probability": 0.08199111372232437
+        },
+        {
+          "rank": 3,
+          "class_id": 104,
+          "label": "wallaby",
+          "probability": 0.0651477724313736
+        },
+        {
+          "rank": 4,
+          "class_id": 279,
+          "label": "Arctic fox",
+          "probability": 0.0354449637234211
+        },
+        {
+          "rank": 5,
+          "class_id": 270,
+          "label": "white wolf",
+          "probability": 0.019908038899302483
+        }
+      ],
+      "timing_ms": {
+        "preprocessing": 66.73119699985364,
+        "inference": 4.875537000089025,
+        "postprocessing": 0.3141919999052334,
+        "total": 72.6207349998731
+      }
+    },
+    "finished_at": 1797264698.935659
+  },
+  "recovery_ms": 13703.999999999724,
+  "stale": {
+    "id": 14,
+    "clock": 15,
+    "kind": "result_rejected",
+    "task_id": null,
+    "detail": {
+      "task_id": "cc05ec48-7f0a-4d3b-848c-79142fb3b7d8",
+      "attempt_id": "2f76472f-4e07-4f5a-9fa2-5e1081bcda92"
+    },
+    "timestamp": 1797264699.113089
+  },
+  "events": [
+    {
+      "id": 3,
+      "clock": 4,
+      "kind": "submitted",
+      "task_id": "cc05ec48-7f0a-4d3b-848c-79142fb3b7d8",
+      "detail": {},
+      "timestamp": 1797264684.035429
+    },
+    {
+      "id": 4,
+      "clock": 5,
+      "kind": "dispatched",
+      "task_id": "cc05ec48-7f0a-4d3b-848c-79142fb3b7d8",
+      "detail": {
+        "worker_id": "4bb877424912",
+        "attempt_id": "2f76472f-4e07-4f5a-9fa2-5e1081bcda92"
+      },
+      "timestamp": 1797264684.0683298
+    },
+    {
+      "id": 5,
+      "clock": 6,
+      "kind": "publish_confirmed",
+      "task_id": null,
+      "detail": {
+        "task_id": "cc05ec48-7f0a-4d3b-848c-79142fb3b7d8",
+        "attempt_id": "2f76472f-4e07-4f5a-9fa2-5e1081bcda92"
+      },
+      "timestamp": 1797264684.100946
+    },
+    {
+      "id": 6,
+      "clock": 7,
+      "kind": "claimed",
+      "task_id": "cc05ec48-7f0a-4d3b-848c-79142fb3b7d8",
+      "detail": {
+        "worker_id": "4bb877424912",
+        "attempt_id": "2f76472f-4e07-4f5a-9fa2-5e1081bcda92",
+        "remote_clock": 6
+      },
+      "timestamp": 1797264684.1537127
+    },
+    {
+      "id": 7,
+      "clock": 8,
+      "kind": "attempt_lost",
+      "task_id": "cc05ec48-7f0a-4d3b-848c-79142fb3b7d8",
+      "detail": {
+        "reason": "worker unavailable or lease expired",
+        "attempt_id": "2f76472f-4e07-4f5a-9fa2-5e1081bcda92"
+      },
+      "timestamp": 1797264694.7623768
+    },
+    {
+      "id": 8,
+      "clock": 9,
+      "kind": "dispatched",
+      "task_id": "cc05ec48-7f0a-4d3b-848c-79142fb3b7d8",
+      "detail": {
+        "worker_id": "d72626cc8956",
+        "attempt_id": "84ce430c-27ff-464f-b322-7c7bc7aa16c7"
+      },
+      "timestamp": 1797264694.7794366
+    },
+    {
+      "id": 9,
+      "clock": 10,
+      "kind": "publish_confirmed",
+      "task_id": null,
+      "detail": {
+        "task_id": "cc05ec48-7f0a-4d3b-848c-79142fb3b7d8",
+        "attempt_id": "84ce430c-27ff-464f-b322-7c7bc7aa16c7"
+      },
+      "timestamp": 1797264694.794559
+    },
+    {
+      "id": 10,
+      "clock": 11,
+      "kind": "claimed",
+      "task_id": "cc05ec48-7f0a-4d3b-848c-79142fb3b7d8",
+      "detail": {
+        "worker_id": "d72626cc8956",
+        "attempt_id": "84ce430c-27ff-464f-b322-7c7bc7aa16c7",
+        "remote_clock": 10
+      },
+      "timestamp": 1797264694.8410182
+    },
+    {
+      "id": 11,
+      "clock": 12,
+      "kind": "lease_renewed",
+      "task_id": "cc05ec48-7f0a-4d3b-848c-79142fb3b7d8",
+      "detail": {},
+      "timestamp": 1797264696.6197274
+    },
+    {
+      "id": 12,
+      "clock": 13,
+      "kind": "lease_renewed",
+      "task_id": "cc05ec48-7f0a-4d3b-848c-79142fb3b7d8",
+      "detail": {},
+      "timestamp": 1797264698.6323185
+    },
+    {
+      "id": 13,
+      "clock": 14,
+      "kind": "result_committed",
+      "task_id": "cc05ec48-7f0a-4d3b-848c-79142fb3b7d8",
+      "detail": {
+        "attempt_id": "84ce430c-27ff-464f-b322-7c7bc7aa16c7",
+        "status": "completed",
+        "remote_clock": 13
+      },
+      "timestamp": 1797264698.9388258
+    },
+    {
+      "id": 14,
+      "clock": 15,
+      "kind": "result_rejected",
+      "task_id": null,
+      "detail": {
+        "task_id": "cc05ec48-7f0a-4d3b-848c-79142fb3b7d8",
+        "attempt_id": "2f76472f-4e07-4f5a-9fa2-5e1081bcda92"
+      },
+      "timestamp": 1797264699.113089
+    }
+  ],
+  "persisted": {
+    "task_id": "cc05ec48-7f0a-4d3b-848c-79142fb3b7d8",
+    "request_id": "6610387c-d928-4995-99ab-e91f511090bc",
+    "attempt": 2,
+    "attempt_id": "84ce430c-27ff-464f-b322-7c7bc7aa16c7",
+    "worker_id": "d72626cc8956",
+    "session_id": "2a83b82c-9ca2-4f3b-a86a-cd4a9b20f383",
+    "model_sha256": "9d3c03b8334c9de3a09c30ea03162e0c116e7c3e2af00aa9e73709d5888de85d",
+    "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+    "top_k": 5,
+    "status": "completed",
+    "submitted_at": 1797264684.0300024,
+    "lease_until": 1797264728.629254,
+    "error": null,
+    "result": {
+      "model_id": "mobilenetv3_small_075",
+      "model_version": "1.0.0",
+      "model_sha256": "9d3c03b8334c9de3a09c30ea03162e0c116e7c3e2af00aa9e73709d5888de85d",
+      "provider": "CPUExecutionProvider",
+      "input_sha256": "f3f87bb8ab3c26c7ecfd3ac60421d7f32b0503d1d6c5baf8bac42ed93d86351a",
+      "input_size_bytes": 661378,
+      "input_shape": [
+        1,
+        3,
+        224,
+        224
+      ],
+      "probability_sum": 0.9999998807907104,
+      "predictions": [
+        {
+          "rank": 1,
+          "class_id": 258,
+          "label": "Samoyed",
+          "probability": 0.43275171518325806
+        },
+        {
+          "rank": 2,
+          "class_id": 259,
+          "label": "Pomeranian",
+          "probability": 0.08199111372232437
+        },
+        {
+          "rank": 3,
+          "class_id": 104,
+          "label": "wallaby",
+          "probability": 0.0651477724313736
+        },
+        {
+          "rank": 4,
+          "class_id": 279,
+          "label": "Arctic fox",
+          "probability": 0.0354449637234211
+        },
+        {
+          "rank": 5,
+          "class_id": 270,
+          "label": "white wolf",
+          "probability": 0.019908038899302483
+        }
+      ],
+      "timing_ms": {
+        "preprocessing": 66.73119699985364,
+        "inference": 4.875537000089025,
+        "postprocessing": 0.3141919999052334,
+        "total": 72.6207349998731
+      }
+    },
+    "finished_at": 1797264698.935659
+  }
+}
