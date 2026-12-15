@@ -9,7 +9,7 @@ from src.common.messaging import connect, setup, publish, EXCHANGE, RESULT_QUEUE
 from src.common.clock import LamportClock
 from src.coordinator.store import Store
 
-lock=threading.RLock(); workers={}; tasks={}; requests={}; rr=0
+lock=threading.RLock(); workers={}; rr=0
 stop=threading.Event(); ready=threading.Event(); store=None; clock=None
 OFFLINE=float(os.getenv('WORKER_OFFLINE_SECONDS','10'))
 CAPACITY=int(os.getenv('WORKER_MAX_OUTSTANDING','8'))
@@ -52,17 +52,17 @@ def matches(t,worker_id,session_id,attempt_id):
 
 def claim(task_id,worker_id,session_id,attempt_id,remote):
     with lock:
-        t=tasks.get(task_id)
+        t=store.get(task_id)
         if not matches(t,worker_id,session_id,attempt_id) or t['status']!='dispatched': return {'accepted':False,'clock':clock.tick(remote)}
         t=dict(t,status='running',lease_until=time.time()+LEASE)
-        c=event('claimed',t,remote,detail={'worker_id':worker_id,'attempt_id':attempt_id,'remote_clock':remote}); tasks[task_id]=t
+        c=event('claimed',t,remote,detail={'worker_id':worker_id,'attempt_id':attempt_id,'remote_clock':remote})
         return {'accepted':True,'clock':c}
 
 def renew(task_id,worker_id,session_id,attempt_id):
     with lock:
-        t=tasks.get(task_id)
+        t=store.get(task_id)
         if not matches(t,worker_id,session_id,attempt_id) or t['status']!='running': return False
-        t=dict(t,lease_until=time.time()+LEASE); event('lease_renewed',t); tasks[task_id]=t; return True
+        t=dict(t,lease_until=time.time()+LEASE); event('lease_renewed',t); return True
 
 def release(t, success=False, sample=None):
     w=workers.get(t.get('worker_id'))
@@ -76,17 +76,19 @@ def release(t, success=False, sample=None):
 def retry(t,reason):
     new=dict(t,status='retry_pending' if t['attempt']<MAX_ATTEMPTS else 'failed',error=reason)
     if new['status']=='failed': new['finished_at']=time.time()
-    event('attempt_lost',new,clear=t['attempt_id'],detail={'reason':reason,'attempt_id':t['attempt_id']}); tasks[t['task_id']]=new; release(t)
+    event('attempt_lost',new,clear=t['attempt_id'],detail={'reason':reason,'attempt_id':t['attempt_id']}); release(t)
 
 def recover_and_schedule():
     global rr
-    for t in list(tasks.values()):
+    for tid in store.ids(ACTIVE):
+        t=store.get(tid)
         if t['status'] in ACTIVE:
             w=workers.get(t['worker_id'])
             if not w or not online(w) or w['session_id']!=t['session_id'] or time.time()>t['lease_until']:
                 retry(t,'worker unavailable or lease expired')
-    for t in list(tasks.values()):
-        if t['status'] not in ('queued','retry_pending'): continue
+    for tid in store.ids(('queued','retry_pending')):
+        if not any(online(w) and w['outstanding']<CAPACITY for w in workers.values()): break
+        t=store.get(tid)
         eligible=sorted((w for w in workers.values() if online(w) and w['outstanding']<CAPACITY and (not t.get('model_sha256') or w['model_sha256']==t['model_sha256'])),key=lambda w:w['worker_id'])
         if not eligible: continue
         w=choose(eligible,POLICY,rr); rr+=1
@@ -94,17 +96,17 @@ def recover_and_schedule():
         # Reserve task and publish intent in one SQLite transaction.
         payload={k:new[k] for k in ('task_id','attempt_id','worker_id','session_id','model_sha256','input_sha256','top_k','image_b64')}
         payload['clock']=clock.value+1
-        event('dispatched',new,outbox=payload,detail={'worker_id':w['worker_id'],'attempt_id':new['attempt_id']}); tasks[t['task_id']]=new; w['outstanding']+=1
+        event('dispatched',new,outbox=payload,detail={'worker_id':w['worker_id'],'attempt_id':new['attempt_id']}); w['outstanding']+=1
 
 def accept_result(r):
     with lock:
-        t=tasks.get(r['task_id']); remote=int(r.get('clock',0))
+        t=store.get(r['task_id']); remote=int(r.get('clock',0))
         if not matches(t,r['worker_id'],r['session_id'],r['attempt_id']) or t['status']!='running':
             event('result_rejected',remote=remote,detail={'task_id':r['task_id'],'attempt_id':r['attempt_id']}); return
         if r['input_sha256']!=t['input_sha256'] or r['status'] not in ('completed','failed'): raise ValueError('invalid result')
         if r['status']=='completed' and (r['result']['input_sha256']!=t['input_sha256'] or r['result']['model_sha256']!=t['model_sha256']): raise ValueError('result identity mismatch')
         new=dict(t,status=r['status'],result=r.get('result'),error=r.get('error'),finished_at=time.time())
-        event('result_committed',new,remote,clear=t['attempt_id'],detail={'attempt_id':t['attempt_id'],'status':r['status'],'remote_clock':remote}); tasks[t['task_id']]=new; release(t,r['status']=='completed',r.get('service_ms'))
+        event('result_committed',new,remote,clear=t['attempt_id'],detail={'attempt_id':t['attempt_id'],'status':r['status'],'remote_clock':remote}); release(t,r['status']=='completed',r.get('service_ms'))
 
 def broker_loop():
     while not stop.is_set():
@@ -118,7 +120,7 @@ def broker_loop():
                     try: publish(ch,EXCHANGE,payload['session_id'],payload)
                     except Exception:
                         with lock:
-                            t=tasks.get(payload['task_id'])
+                            t=store.get(payload['task_id'])
                             if t and t['attempt_id']==aid and t['status'] in ACTIVE: retry(t,'publish failed or uncertain')
                         raise
                     with lock: event('publish_confirmed',clear=aid,detail={'task_id':payload['task_id'],'attempt_id':aid})
@@ -137,12 +139,12 @@ def broker_loop():
 
 @asynccontextmanager
 async def lifespan(app):
-    global store,clock,tasks,requests
-    stop.clear(); store=Store(os.getenv('STATE_DB','state/resilientai.sqlite')); tasks=store.load(); clock=LamportClock(store.clock()); workers.clear()
-    requests={t['request_id']:k for k,t in tasks.items() if t.get('request_id')}
+    global store,clock,rr
+    stop.clear(); store=Store(os.getenv('STATE_DB','state/resilientai.sqlite')); clock=LamportClock(store.clock()); workers.clear()
+    rr=0
     with lock:
-        for t in list(tasks.values()):
-            if t['status'] in ACTIVE: retry(t,'coordinator restarted')
+        for tid in store.ids(ACTIVE):
+            retry(store.get(tid),'coordinator restarted')
     rpc=RPCServer(('0.0.0.0',9000),allow_none=True,logRequests=False)
     for f in (register,heartbeat,claim,renew): rpc.register_function(f)
     threading.Thread(target=rpc.serve_forever,daemon=True).start(); thread=threading.Thread(target=broker_loop,daemon=True); thread.start()
@@ -172,20 +174,20 @@ async def submit(request:Request,top_k:int=5,request_id:str|None=None):
     def persist():
         digest=hashlib.sha256(data).hexdigest()
         with lock:
-            if request_id and request_id in requests:
-                t=tasks[requests[request_id]]
+            t=store.by_request(request_id) if request_id else None
+            if t is not None:
                 if (t['input_sha256'],t['top_k'])!=(digest,top_k): raise HTTPException(409,'request_id reused with different input')
             else:
                 t=dict(task_id=str(uuid.uuid4()),request_id=request_id,attempt=0,attempt_id=None,worker_id=None,session_id=None,model_sha256=None,input_sha256=digest,top_k=top_k,status='queued',submitted_at=time.time(),image_b64=base64.b64encode(data).decode('ascii'))
-                event('submitted',t); tasks[t['task_id']]=t
-                if request_id: requests[request_id]=t['task_id']
+                event('submitted',t)
             return {k:t[k] for k in ('task_id','worker_id','status')}
     return await run_in_threadpool(persist)
 @app.get('/tasks/{task_id}')
 def get_task(task_id:str):
     with lock:
-        if task_id not in tasks: raise HTTPException(404,'unknown task')
-        return {k:v for k,v in tasks[task_id].items() if k!='image_b64'}
+        t=store.get_public(task_id)
+        if t is None: raise HTTPException(404,'unknown task')
+        return t
 
 @app.get('/dashboard', include_in_schema=False)
 def dashboard():
@@ -195,15 +197,9 @@ def dashboard():
 
 @app.get('/metrics')
 def metrics():
-    from collections import Counter
-    import statistics
     with lock:
-        counts = Counter(t['status'] for t in tasks.values())
-        finished = [t for t in tasks.values() if t['status']=='completed' and 'finished_at' in t]
-        durations = [(t['finished_at']-t['submitted_at'])*1000 for t in finished]
-        recent = sum(t['finished_at'] >= time.time()-60 for t in finished)
+        counts,mean,recent=store.metrics(time.time())
         kinds = dict(store.db.execute('SELECT kind,COUNT(*) FROM events GROUP BY kind'))
-        return dict(tasks=dict(counts), total=len(tasks), completed_last_60s=recent,
-                    mean_completion_ms=statistics.mean(durations) if durations else None,
-                    event_counts=kinds, online_workers=sum(online(w) for w in workers.values()),
-                    clock=clock.value)
+        return dict(tasks=counts, total=sum(counts.values()), completed_last_60s=recent,
+                    mean_completion_ms=mean, event_counts=kinds,
+                    online_workers=sum(online(w) for w in workers.values()),clock=clock.value)

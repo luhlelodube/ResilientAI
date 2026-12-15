@@ -1,0 +1,6 @@
+CONTAINER ID   NAME                     CPU %     MEM USAGE / LIMIT   MEM %     NET I/O           BLOCK I/O        PIDS
+ceb07ad9d8c9   resilientai-worker-5     0.28%     64.97MiB / 512MiB   12.69%    40.8MB / 325kB    0B / 0B          18
+5eea92c9c8a4   resilientai-worker-6     1.11%     64.92MiB / 512MiB   12.68%    25.9MB / 1.15MB   0B / 0B          18
+79ed9793ed0e   resilientai-worker-7     1.09%     67.14MiB / 512MiB   13.11%    24.2MB / 1.15MB   0B / 0B          18
+6e6789a23157   resilientai-worker-8     1.05%     64.59MiB / 512MiB   12.61%    29.4MB / 1.14MB   0B / 0B          18
+e4194de15de4   resilientai-rabbitmq-1   66.78%    247MiB / 1GiB       24.12%    770MB / 775MB     72.5MB / 251MB   103
