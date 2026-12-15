@@ -84,6 +84,7 @@
     "layout": "NCHW",
     "dtype": "float32",
     "max_image_bytes": 20971520,
-    "max_image_pixels": 20000000
+    "max_image_pixels": 20000000,
+    "max_resized_pixels": 20000000
   }
 }

@@ -30,6 +30,7 @@ services:
       interval: 3s
       timeout: 5s
       retries: 20
+      start_period: 180s
     cpus: 1.0
     mem_limit: 512m
   worker:

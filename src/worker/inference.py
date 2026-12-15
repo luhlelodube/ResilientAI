@@ -35,6 +35,7 @@ RESIZE_SIZE = 256
 
 MAX_IMAGE_BYTES = 20 * 1024 * 1024
 MAX_IMAGE_PIXELS = 20_000_000
+MAX_RESIZED_PIXELS = 20_000_000
 
 MEAN = np.array(
     [0.485, 0.456, 0.406],
@@ -78,8 +79,6 @@ def preprocess_image(image_bytes: bytes) -> np.ndarray:
             raise ValueError("Image exceeds the pixel limit.")
 
         image = ImageOps.exif_transpose(image)
-        image = image.convert("RGB")
-
         width, height = image.size
 
         if width <= height:
@@ -89,6 +88,10 @@ def preprocess_image(image_bytes: bytes) -> np.ndarray:
             new_height = RESIZE_SIZE
             new_width = int(width * RESIZE_SIZE / height)
 
+        if new_width * new_height > MAX_RESIZED_PIXELS:
+            raise ValueError("Image exceeds the resized pixel limit.")
+
+        image = image.convert("RGB")
         image = image.resize(
             (new_width, new_height),
             Image.Resampling.BICUBIC,

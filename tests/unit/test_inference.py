@@ -187,6 +187,16 @@ def test_excessive_pixels_rejected(monkeypatch):
         preprocess_image(payload)
 
 
+@pytest.mark.parametrize("size", [(10000, 1), (1, 10000)])
+def test_excessive_resize_rejected(size, monkeypatch):
+    payload = make_image(size=size)
+    def forbidden_resize(*args, **kwargs):
+        pytest.fail("resize must not allocate an oversized image")
+    monkeypatch.setattr(Image.Image, "resize", forbidden_resize)
+    with pytest.raises(ValueError, match="resized pixel limit"):
+        preprocess_image(payload)
+
+
 # Real image classification
 
 
