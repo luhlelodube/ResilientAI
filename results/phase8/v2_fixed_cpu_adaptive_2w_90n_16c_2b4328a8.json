@@ -1,0 +1,1712 @@
+{
+  "config": {
+    "workers": 2,
+    "policy": "adaptive",
+    "requests": 90,
+    "concurrency": 16,
+    "repeat": 3,
+    "label": "v2_fixed_cpu"
+  },
+  "scheduler": {
+    "policy": "adaptive",
+    "capacity": 8,
+    "initial_service_ms": 18.46,
+    "ewma_alpha": 0.25
+  },
+  "repeat_index": 2,
+  "workers_before": [
+    {
+      "worker_id": "4d9243f99577",
+      "session_id": "214ddeeb-346f-46fe-b3ce-820f2ea75d40",
+      "model_sha256": "9d3c03b8334c9de3a09c30ea03162e0c116e7c3e2af00aa9e73709d5888de85d",
+      "outstanding": 0,
+      "completed": 0,
+      "service_ms": 18.46,
+      "service_samples": 0,
+      "online": true
+    },
+    {
+      "worker_id": "05ea9e6f3b6b",
+      "session_id": "2c3d52eb-df60-4f4a-beb8-83d3e9adf31f",
+      "model_sha256": "9d3c03b8334c9de3a09c30ea03162e0c116e7c3e2af00aa9e73709d5888de85d",
+      "outstanding": 0,
+      "completed": 0,
+      "service_ms": 18.46,
+      "service_samples": 0,
+      "online": true
+    }
+  ],
+  "workers_after": [
+    {
+      "worker_id": "4d9243f99577",
+      "session_id": "214ddeeb-346f-46fe-b3ce-820f2ea75d40",
+      "model_sha256": "9d3c03b8334c9de3a09c30ea03162e0c116e7c3e2af00aa9e73709d5888de85d",
+      "outstanding": 0,
+      "completed": 91,
+      "service_ms": 20.319524447727993,
+      "service_samples": 91,
+      "online": true
+    },
+    {
+      "worker_id": "05ea9e6f3b6b",
+      "session_id": "2c3d52eb-df60-4f4a-beb8-83d3e9adf31f",
+      "model_sha256": "9d3c03b8334c9de3a09c30ea03162e0c116e7c3e2af00aa9e73709d5888de85d",
+      "outstanding": 0,
+      "completed": 95,
+      "service_ms": 17.149482656570935,
+      "service_samples": 95,
+      "online": true
+    }
+  ],
+  "summary": {
+    "completed": 90,
+    "elapsed_s": 7.898399400000926,
+    "throughput_tasks_s": 11.394713718831369,
+    "client_latency_ms": {
+      "mean": 1350.9632455558556,
+      "p50": 1301.8697500010603,
+      "p95": 1873.169485001562,
+      "p99": 2103.2692029961618
+    },
+    "coordinator_completion_ms": {
+      "mean": 893.2918813493517,
+      "p50": 885.7431411743164,
+      "p95": 1258.4333419799805,
+      "p99": 1343.2576394081116
+    },
+    "mean_worker_pipeline_ms": 21.04207240000101,
+    "http_request_body_bytes": 31261860,
+    "http_response_body_bytes": 747653,
+    "distribution": {
+      "4d9243f99577": 45,
+      "05ea9e6f3b6b": 45
+    }
+  },
+  "records": [
+    {
+      "task_id": "e0807140-1966-4cd2-96cf-48085f2f26d9",
+      "worker_id": "4d9243f99577",
+      "image": "dog.jpg",
+      "attempt": 1,
+      "client_latency_ms": 2092.545599996811,
+      "submit_ms": 826.3622999947984,
+      "coordinator_completion_ms": 1338.2065296173096,
+      "timing_ms": {
+        "preprocessing": 63.77001000009841,
+        "inference": 3.14999500005797,
+        "postprocessing": 0.09749599985298119,
+        "total": 67.19123799985027
+      },
+      "http_request_body_bytes": 661378,
+      "http_response_body_bytes": 11915,
+      "poll_count": 22
+    },
+    {
+      "task_id": "e7451ab0-54e1-49a7-abd3-f84970ba9fcb",
+      "worker_id": "4d9243f99577",
+      "image": "cat.jpg",
+      "attempt": 1,
+      "client_latency_ms": 1693.447899990133,
+      "submit_ms": 767.4828000017442,
+      "coordinator_completion_ms": 999.9268054962158,
+      "timing_ms": {
+        "preprocessing": 5.810768000173994,
+        "inference": 1.9137479998789786,
+        "postprocessing": 0.074138999934803,
+        "total": 7.9120739997051714
+      },
+      "http_request_body_bytes": 173131,
+      "http_response_body_bytes": 8074,
+      "poll_count": 15
+    },
+    {
+      "task_id": "59fbcde1-d5d5-44d1-a695-b228e9789ff2",
+      "worker_id": "4d9243f99577",
+      "image": "parrots.png",
+      "attempt": 1,
+      "client_latency_ms": 1634.3000000051688,
+      "submit_ms": 756.0464999987744,
+      "coordinator_completion_ms": 936.0620975494385,
+      "timing_ms": {
+        "preprocessing": 6.650794000051974,
+        "inference": 2.079791000141995,
+        "postprocessing": 0.08832899993649335,
+        "total": 8.945956000388833
+      },
+      "http_request_body_bytes": 207553,
+      "http_response_body_bytes": 7020,
+      "poll_count": 13
+    },
+    {
+      "task_id": "fd4ee9c0-3cef-4242-83b5-31da359335e2",
+      "worker_id": "05ea9e6f3b6b",
+      "image": "dog.jpg",
+      "attempt": 1,
+      "client_latency_ms": 2190.0328999909107,
+      "submit_ms": 840.3646999940975,
+      "coordinator_completion_ms": 1384.1257095336914,
+      "timing_ms": {
+        "preprocessing": 46.928974999900674,
+        "inference": 3.091574999871227,
+        "postprocessing": 0.09254899987354293,
+        "total": 50.28764000007868
+      },
+      "http_request_body_bytes": 661378,
+      "http_response_body_bytes": 12436,
+      "poll_count": 23
+    },
+    {
+      "task_id": "3afa38dc-3111-4fbe-9dff-63a833621607",
+      "worker_id": "05ea9e6f3b6b",
+      "image": "cat.jpg",
+      "attempt": 1,
+      "client_latency_ms": 1665.7840999978362,
+      "submit_ms": 759.1351000010036,
+      "coordinator_completion_ms": 984.264612197876,
+      "timing_ms": {
+        "preprocessing": 6.190777000028902,
+        "inference": 2.2936079999453796,
+        "postprocessing": 0.07794500015734229,
+        "total": 8.700431999841385
+      },
+      "http_request_body_bytes": 173131,
+      "http_response_body_bytes": 7542,
+      "poll_count": 14
+    },
+    {
+      "task_id": "5d580c1a-1493-4711-988f-e5a6bb62740d",
+      "worker_id": "4d9243f99577",
+      "image": "parrots.png",
+      "attempt": 1,
+      "client_latency_ms": 1704.0990999958012,
+      "submit_ms": 772.8143999993335,
+      "coordinator_completion_ms": 1005.4676532745361,
+      "timing_ms": {
+        "preprocessing": 6.658726000296156,
+        "inference": 2.3412890000145126,
+        "postprocessing": 0.07804400001987233,
+        "total": 9.218863000114652
+      },
+      "http_request_body_bytes": 207553,
+      "http_response_body_bytes": 8030,
+      "poll_count": 15
+    },
+    {
+      "task_id": "2ab914fe-4041-4346-bd84-3947155bb144",
+      "worker_id": "05ea9e6f3b6b",
+      "image": "dog.jpg",
+      "attempt": 1,
+      "client_latency_ms": 1658.572300002561,
+      "submit_ms": 749.0294000017457,
+      "coordinator_completion_ms": 965.8374786376953,
+      "timing_ms": {
+        "preprocessing": 33.537548999902356,
+        "inference": 1.9318640001984022,
+        "postprocessing": 0.0955330001488619,
+        "total": 35.687223999957496
+      },
+      "http_request_body_bytes": 661378,
+      "http_response_body_bytes": 7028,
+      "poll_count": 13
+    },
+    {
+      "task_id": "4b42a397-c477-4a3e-8cec-29809bfdf1f9",
+      "worker_id": "4d9243f99577",
+      "image": "cat.jpg",
+      "attempt": 1,
+      "client_latency_ms": 2047.7422999974806,
+      "submit_ms": 805.9394999872893,
+      "coordinator_completion_ms": 1310.5416297912598,
+      "timing_ms": {
+        "preprocessing": 8.087354000053892,
+        "inference": 6.098108000060165,
+        "postprocessing": 0.09774499994819053,
+        "total": 14.458439999998518
+      },
+      "http_request_body_bytes": 173131,
+      "http_response_body_bytes": 11712,
+      "poll_count": 22
+    },
+    {
+      "task_id": "70ee1ac4-b343-41ae-b267-d31b084f9033",
+      "worker_id": "05ea9e6f3b6b",
+      "image": "parrots.png",
+      "attempt": 1,
+      "client_latency_ms": 979.8858000140171,
+      "submit_ms": 623.7201000039931,
+      "coordinator_completion_ms": 390.20276069641113,
+      "timing_ms": {
+        "preprocessing": 6.763837000107742,
+        "inference": 2.0428949997040036,
+        "postprocessing": 0.0810370002000127,
+        "total": 9.043532000305277
+      },
+      "http_request_body_bytes": 207553,
+      "http_response_body_bytes": 3100,
+      "poll_count": 4
+    },
+    {
+      "task_id": "57c2b9aa-b161-4757-9f35-5ed7d2f0349d",
+      "worker_id": "4d9243f99577",
+      "image": "dog.jpg",
+      "attempt": 1,
+      "client_latency_ms": 1586.490000001504,
+      "submit_ms": 742.8759999893373,
+      "coordinator_completion_ms": 932.701587677002,
+      "timing_ms": {
+        "preprocessing": 34.05146600016451,
+        "inference": 2.0412580001902825,
+        "postprocessing": 0.07836299982955097,
+        "total": 36.29582700023093
+      },
+      "http_request_body_bytes": 661378,
+      "http_response_body_bytes": 6487,
+      "poll_count": 12
+    },
+    {
+      "task_id": "095661dc-b39b-4ba8-9715-ca380719dccd",
+      "worker_id": "05ea9e6f3b6b",
+      "image": "cat.jpg",
+      "attempt": 1,
+      "client_latency_ms": 1680.5732999928296,
+      "submit_ms": 767.5631000020076,
+      "coordinator_completion_ms": 988.1904125213623,
+      "timing_ms": {
+        "preprocessing": 5.842823999955726,
+        "inference": 2.2033059999557736,
+        "postprocessing": 0.0776159999986703,
+        "total": 8.247379999829718
+      },
+      "http_request_body_bytes": 173131,
+      "http_response_body_bytes": 7543,
+      "poll_count": 14
+    },
+    {
+      "task_id": "1ae53dd7-9acd-425d-9c4f-8a801d3e23a3",
+      "worker_id": "4d9243f99577",
+      "image": "parrots.png",
+      "attempt": 1,
+      "client_latency_ms": 1008.2076999970013,
+      "submit_ms": 607.8368000016781,
+      "coordinator_completion_ms": 389.10913467407227,
+      "timing_ms": {
+        "preprocessing": 7.03742100040472,
+        "inference": 2.2335379999276483,
+        "postprocessing": 0.08114599995678873,
+        "total": 9.487850999903458
+      },
+      "http_request_body_bytes": 207553,
+      "http_response_body_bytes": 3619,
+      "poll_count": 5
+    },
+    {
+      "task_id": "bf578f66-c9b7-412b-9b66-837fce7029b5",
+      "worker_id": "4d9243f99577",
+      "image": "dog.jpg",
+      "attempt": 1,
+      "client_latency_ms": 1546.466200001305,
+      "submit_ms": 629.0876999992179,
+      "coordinator_completion_ms": 968.1499004364014,
+      "timing_ms": {
+        "preprocessing": 64.97010800012504,
+        "inference": 2.286362999711855,
+        "postprocessing": 0.08599100010542315,
+        "total": 67.48199500043484
+      },
+      "http_request_body_bytes": 661378,
+      "http_response_body_bytes": 6729,
+      "poll_count": 11
+    },
+    {
+      "task_id": "c7c45d2e-7368-4613-bd8e-7e04743c6791",
+      "worker_id": "05ea9e6f3b6b",
+      "image": "cat.jpg",
+      "attempt": 1,
+      "client_latency_ms": 1590.5954000045313,
+      "submit_ms": 727.5571999925887,
+      "coordinator_completion_ms": 928.4713268280029,
+      "timing_ms": {
+        "preprocessing": 5.978793999929621,
+        "inference": 2.3070600000210106,
+        "postprocessing": 0.09738700009620516,
+        "total": 8.522269999957643
+      },
+      "http_request_body_bytes": 173131,
+      "http_response_body_bytes": 6518,
+      "poll_count": 12
+    },
+    {
+      "task_id": "e46eda76-e290-4464-b342-1bafec7165e6",
+      "worker_id": "05ea9e6f3b6b",
+      "image": "parrots.png",
+      "attempt": 1,
+      "client_latency_ms": 2011.499800006277,
+      "submit_ms": 779.3076999951154,
+      "coordinator_completion_ms": 1271.8830108642578,
+      "timing_ms": {
+        "preprocessing": 7.7754860003551585,
+        "inference": 2.9906180002399196,
+        "postprocessing": 0.09870200028672116,
+        "total": 11.05926999980511
+      },
+      "http_request_body_bytes": 207553,
+      "http_response_body_bytes": 11196,
+      "poll_count": 21
+    },
+    {
+      "task_id": "f0fd6a06-f394-430d-bf22-f96a26735e54",
+      "worker_id": "05ea9e6f3b6b",
+      "image": "dog.jpg",
+      "attempt": 1,
+      "client_latency_ms": 2090.9223000053316,
+      "submit_ms": 817.9247999942163,
+      "coordinator_completion_ms": 1324.2413997650146,
+      "timing_ms": {
+        "preprocessing": 58.363965000353346,
+        "inference": 3.2123060000230907,
+        "postprocessing": 0.10629500002323766,
+        "total": 61.869366999872
+      },
+      "http_request_body_bytes": 661378,
+      "http_response_body_bytes": 11896,
+      "poll_count": 22
+    },
+    {
+      "task_id": "17edc3e7-4724-4251-b176-b48022598ff8",
+      "worker_id": "05ea9e6f3b6b",
+      "image": "cat.jpg",
+      "attempt": 1,
+      "client_latency_ms": 1231.9635000021663,
+      "submit_ms": 364.5188000082271,
+      "coordinator_completion_ms": 857.7942848205566,
+      "timing_ms": {
+        "preprocessing": 6.437932000153523,
+        "inference": 2.3733020002509875,
+        "postprocessing": 0.11960199981331243,
+        "total": 9.076320000076521
+      },
+      "http_request_body_bytes": 173131,
+      "http_response_body_bytes": 8892,
+      "poll_count": 18
+    },
+    {
+      "task_id": "e544a986-8ebf-4986-9621-9430d0ffa63c",
+      "worker_id": "4d9243f99577",
+      "image": "parrots.png",
+      "attempt": 1,
+      "client_latency_ms": 1181.1646999994991,
+      "submit_ms": 332.43840000068303,
+      "coordinator_completion_ms": 837.9232883453369,
+      "timing_ms": {
+        "preprocessing": 9.37106399987897,
+        "inference": 2.6164450000578654,
+        "postprocessing": 0.0969269999586686,
+        "total": 12.24130199989304
+      },
+      "http_request_body_bytes": 207553,
+      "http_response_body_bytes": 8682,
+      "poll_count": 18
+    },
+    {
+      "task_id": "a18a2d38-68f4-4dba-aaf2-30289d1650a4",
+      "worker_id": "4d9243f99577",
+      "image": "dog.jpg",
+      "attempt": 1,
+      "client_latency_ms": 1137.3490999976639,
+      "submit_ms": 385.9188000060385,
+      "coordinator_completion_ms": 753.7350654602051,
+      "timing_ms": {
+        "preprocessing": 38.33867499997723,
+        "inference": 2.627329999995709,
+        "postprocessing": 0.09849500020209234,
+        "total": 41.27122599993527
+      },
+      "http_request_body_bytes": 661378,
+      "http_response_body_bytes": 6636,
+      "poll_count": 13
+    },
+    {
+      "task_id": "402e4180-5a4d-41a8-9de9-f828e1192b53",
+      "worker_id": "05ea9e6f3b6b",
+      "image": "cat.jpg",
+      "attempt": 1,
+      "client_latency_ms": 1142.3527000006288,
+      "submit_ms": 434.0639000001829,
+      "coordinator_completion_ms": 692.1133995056152,
+      "timing_ms": {
+        "preprocessing": 7.053688000269176,
+        "inference": 2.353977999973722,
+        "postprocessing": 0.1021299999592884,
+        "total": 9.697878999759268
+      },
+      "http_request_body_bytes": 173131,
+      "http_response_body_bytes": 6821,
+      "poll_count": 13
+    },
+    {
+      "task_id": "34b07602-1b70-405c-a4c4-2400eb274cd8",
+      "worker_id": "4d9243f99577",
+      "image": "parrots.png",
+      "attempt": 1,
+      "client_latency_ms": 1129.2436000076123,
+      "submit_ms": 445.9779000026174,
+      "coordinator_completion_ms": 690.7382011413574,
+      "timing_ms": {
+        "preprocessing": 7.798626000294462,
+        "inference": 2.2452089997386793,
+        "postprocessing": 0.08099299975583563,
+        "total": 10.262766999858286
+      },
+      "http_request_body_bytes": 207553,
+      "http_response_body_bytes": 6835,
+      "poll_count": 13
+    },
+    {
+      "task_id": "5251a863-b5ac-4156-821f-584a46091adf",
+      "worker_id": "05ea9e6f3b6b",
+      "image": "dog.jpg",
+      "attempt": 1,
+      "client_latency_ms": 1131.247199999052,
+      "submit_ms": 481.3417999976082,
+      "coordinator_completion_ms": 637.2864246368408,
+      "timing_ms": {
+        "preprocessing": 34.08221500012587,
+        "inference": 2.083445999687683,
+        "postprocessing": 0.08129899970299448,
+        "total": 36.618583999825205
+      },
+      "http_request_body_bytes": 661378,
+      "http_response_body_bytes": 6692,
+      "poll_count": 12
+    },
+    {
+      "task_id": "7279c0f4-09b8-4ea3-8de1-ced63d139f33",
+      "worker_id": "4d9243f99577",
+      "image": "cat.jpg",
+      "attempt": 1,
+      "client_latency_ms": 1134.7062999993796,
+      "submit_ms": 479.2390999937197,
+      "coordinator_completion_ms": 635.0734233856201,
+      "timing_ms": {
+        "preprocessing": 5.905868999889208,
+        "inference": 2.113676000135456,
+        "postprocessing": 0.08099299975583563,
+        "total": 8.249767000052088
+      },
+      "http_request_body_bytes": 173131,
+      "http_response_body_bytes": 7228,
+      "poll_count": 13
+    },
+    {
+      "task_id": "2bf1a1d6-b533-4ad1-b433-74d9d1c8591b",
+      "worker_id": "05ea9e6f3b6b",
+      "image": "parrots.png",
+      "attempt": 1,
+      "client_latency_ms": 1126.9751000072574,
+      "submit_ms": 475.1401000103215,
+      "coordinator_completion_ms": 642.6167488098145,
+      "timing_ms": {
+        "preprocessing": 6.97080999998434,
+        "inference": 1.9910089999939373,
+        "postprocessing": 0.07747100016786135,
+        "total": 9.159920000001875
+      },
+      "http_request_body_bytes": 207553,
+      "http_response_body_bytes": 7212,
+      "poll_count": 13
+    },
+    {
+      "task_id": "de4cedda-6448-4835-a7ef-a87293e531c9",
+      "worker_id": "4d9243f99577",
+      "image": "dog.jpg",
+      "attempt": 1,
+      "client_latency_ms": 1109.8382000054698,
+      "submit_ms": 485.5429000017466,
+      "coordinator_completion_ms": 640.6817436218262,
+      "timing_ms": {
+        "preprocessing": 35.42335900010585,
+        "inference": 2.071789000183344,
+        "postprocessing": 0.07868300008340157,
+        "total": 37.699948999943445
+      },
+      "http_request_body_bytes": 661378,
+      "http_response_body_bytes": 6891,
+      "poll_count": 12
+    },
+    {
+      "task_id": "bd369fa2-ffdf-417d-ae7c-e8e870afbb97",
+      "worker_id": "4d9243f99577",
+      "image": "cat.jpg",
+      "attempt": 1,
+      "client_latency_ms": 1479.0568000025814,
+      "submit_ms": 491.81310000130907,
+      "coordinator_completion_ms": 973.8538265228271,
+      "timing_ms": {
+        "preprocessing": 7.657899000150792,
+        "inference": 2.2903450003468606,
+        "postprocessing": 0.09542099996906472,
+        "total": 10.237503000098513
+      },
+      "http_request_body_bytes": 173131,
+      "http_response_body_bytes": 10540,
+      "poll_count": 19
+    },
+    {
+      "task_id": "dbe41951-1f30-475c-90bc-481ccf71e464",
+      "worker_id": "05ea9e6f3b6b",
+      "image": "parrots.png",
+      "attempt": 1,
+      "client_latency_ms": 1111.9937999901595,
+      "submit_ms": 470.48499999800697,
+      "coordinator_completion_ms": 639.1294002532959,
+      "timing_ms": {
+        "preprocessing": 6.832332000158203,
+        "inference": 2.3800929998287756,
+        "postprocessing": 0.08319300013681641,
+        "total": 9.48036099998717
+      },
+      "http_request_body_bytes": 207553,
+      "http_response_body_bytes": 7406,
+      "poll_count": 13
+    },
+    {
+      "task_id": "c9f59ffd-01e3-42fc-8deb-e1288793d6a2",
+      "worker_id": "05ea9e6f3b6b",
+      "image": "dog.jpg",
+      "attempt": 1,
+      "client_latency_ms": 1169.202300006873,
+      "submit_ms": 361.82499999995343,
+      "coordinator_completion_ms": 814.7268295288086,
+      "timing_ms": {
+        "preprocessing": 41.974569000103656,
+        "inference": 2.911605999997846,
+        "postprocessing": 0.09704600006443798,
+        "total": 45.1540499998373
+      },
+      "http_request_body_bytes": 661378,
+      "http_response_body_bytes": 7442,
+      "poll_count": 16
+    },
+    {
+      "task_id": "4e4839f7-6c9c-45e8-9332-590625111991",
+      "worker_id": "05ea9e6f3b6b",
+      "image": "cat.jpg",
+      "attempt": 1,
+      "client_latency_ms": 1218.570400000317,
+      "submit_ms": 343.5602000099607,
+      "coordinator_completion_ms": 856.9939136505127,
+      "timing_ms": {
+        "preprocessing": 8.081007999862777,
+        "inference": 2.1184510001148738,
+        "postprocessing": 0.08146900017891312,
+        "total": 10.4083759997593
+      },
+      "http_request_body_bytes": 173131,
+      "http_response_body_bytes": 7991,
+      "poll_count": 17
+    },
+    {
+      "task_id": "b7e853ab-dfbc-4a07-bd34-37fcee68efcc",
+      "worker_id": "05ea9e6f3b6b",
+      "image": "parrots.png",
+      "attempt": 1,
+      "client_latency_ms": 1235.1388999959454,
+      "submit_ms": 368.0218000081368,
+      "coordinator_completion_ms": 863.2321357727051,
+      "timing_ms": {
+        "preprocessing": 7.7849710000919,
+        "inference": 2.0018680002067413,
+        "postprocessing": 0.07945800007291837,
+        "total": 9.992568000143365
+      },
+      "http_request_body_bytes": 207553,
+      "http_response_body_bytes": 8680,
+      "poll_count": 18
+    },
+    {
+      "task_id": "a1d5c661-8226-4390-bf3b-09cb522fcb41",
+      "worker_id": "4d9243f99577",
+      "image": "dog.jpg",
+      "attempt": 1,
+      "client_latency_ms": 1206.373299995903,
+      "submit_ms": 357.77089999464806,
+      "coordinator_completion_ms": 844.4738388061523,
+      "timing_ms": {
+        "preprocessing": 56.05008300017289,
+        "inference": 2.4903260000428418,
+        "postprocessing": 0.0837530001263076,
+        "total": 58.75763199992434
+      },
+      "http_request_body_bytes": 661378,
+      "http_response_body_bytes": 8163,
+      "poll_count": 17
+    },
+    {
+      "task_id": "966cd036-01ad-43e4-8c97-5ff374c09924",
+      "worker_id": "05ea9e6f3b6b",
+      "image": "cat.jpg",
+      "attempt": 1,
+      "client_latency_ms": 1167.1336999861524,
+      "submit_ms": 373.1592999974964,
+      "coordinator_completion_ms": 787.851095199585,
+      "timing_ms": {
+        "preprocessing": 6.2113540002428635,
+        "inference": 2.995069999997213,
+        "postprocessing": 0.08645399975648616,
+        "total": 9.43869699995048
+      },
+      "http_request_body_bytes": 173131,
+      "http_response_body_bytes": 8557,
+      "poll_count": 17
+    },
+    {
+      "task_id": "23119df7-06f5-43dd-b148-7c78e68272d3",
+      "worker_id": "4d9243f99577",
+      "image": "parrots.png",
+      "attempt": 1,
+      "client_latency_ms": 1135.448200002429,
+      "submit_ms": 363.05230000289157,
+      "coordinator_completion_ms": 778.3117294311523,
+      "timing_ms": {
+        "preprocessing": 7.330348999857961,
+        "inference": 2.017445000092266,
+        "postprocessing": 0.07774200003041187,
+        "total": 9.53927599994131
+      },
+      "http_request_body_bytes": 207553,
+      "http_response_body_bytes": 8014,
+      "poll_count": 16
+    },
+    {
+      "task_id": "7674d59d-05d3-48a9-ac62-7e7f64443885",
+      "worker_id": "05ea9e6f3b6b",
+      "image": "dog.jpg",
+      "attempt": 1,
+      "client_latency_ms": 1142.3000000067987,
+      "submit_ms": 357.5619000039296,
+      "coordinator_completion_ms": 790.7288074493408,
+      "timing_ms": {
+        "preprocessing": 35.80615700002454,
+        "inference": 2.2330130000227655,
+        "postprocessing": 0.08237300016844529,
+        "total": 38.25985599996784
+      },
+      "http_request_body_bytes": 661378,
+      "http_response_body_bytes": 7999,
+      "poll_count": 16
+    },
+    {
+      "task_id": "0e9a38b9-9b5f-4917-86c0-3e58db0f4b17",
+      "worker_id": "05ea9e6f3b6b",
+      "image": "cat.jpg",
+      "attempt": 1,
+      "client_latency_ms": 1034.2453999910504,
+      "submit_ms": 351.70189999917056,
+      "coordinator_completion_ms": 689.5852088928223,
+      "timing_ms": {
+        "preprocessing": 6.759662999684224,
+        "inference": 2.3519709998254257,
+        "postprocessing": 0.09649399999034358,
+        "total": 9.369934000005742
+      },
+      "http_request_body_bytes": 173131,
+      "http_response_body_bytes": 6802,
+      "poll_count": 14
+    },
+    {
+      "task_id": "45cf8091-c09e-43ba-94b0-502c9f686a48",
+      "worker_id": "05ea9e6f3b6b",
+      "image": "parrots.png",
+      "attempt": 1,
+      "client_latency_ms": 1177.2491000010632,
+      "submit_ms": 395.49779999651946,
+      "coordinator_completion_ms": 707.6678276062012,
+      "timing_ms": {
+        "preprocessing": 8.31325499984814,
+        "inference": 2.7835920000143233,
+        "postprocessing": 0.09652499966250616,
+        "total": 11.366268000074342
+      },
+      "http_request_body_bytes": 207553,
+      "http_response_body_bytes": 7160,
+      "poll_count": 14
+    },
+    {
+      "task_id": "93d95d20-918a-4797-94e8-2e86997afb2c",
+      "worker_id": "4d9243f99577",
+      "image": "dog.jpg",
+      "attempt": 1,
+      "client_latency_ms": 1171.1034000036307,
+      "submit_ms": 381.22110000404064,
+      "coordinator_completion_ms": 737.5950813293457,
+      "timing_ms": {
+        "preprocessing": 38.18912399992769,
+        "inference": 2.1520340001188742,
+        "postprocessing": 0.09019500021167914,
+        "total": 40.555485999902885
+      },
+      "http_request_body_bytes": 661378,
+      "http_response_body_bytes": 7172,
+      "poll_count": 14
+    },
+    {
+      "task_id": "997a2cea-2cff-4808-86c0-7b560afc11ae",
+      "worker_id": "4d9243f99577",
+      "image": "cat.jpg",
+      "attempt": 1,
+      "client_latency_ms": 1225.0902999949176,
+      "submit_ms": 432.06500000087544,
+      "coordinator_completion_ms": 735.5153560638428,
+      "timing_ms": {
+        "preprocessing": 6.72590800013495,
+        "inference": 2.414133000002039,
+        "postprocessing": 0.08381499992538011,
+        "total": 9.359422000216
+      },
+      "http_request_body_bytes": 173131,
+      "http_response_body_bytes": 6847,
+      "poll_count": 13
+    },
+    {
+      "task_id": "c439fc49-ee63-4391-b17d-77f3559ac5af",
+      "worker_id": "4d9243f99577",
+      "image": "parrots.png",
+      "attempt": 1,
+      "client_latency_ms": 1299.0341999975499,
+      "submit_ms": 417.6164999953471,
+      "coordinator_completion_ms": 797.7805137634277,
+      "timing_ms": {
+        "preprocessing": 7.473799999843322,
+        "inference": 2.4593920002189407,
+        "postprocessing": 0.09027600026456639,
+        "total": 10.22355700024491
+      },
+      "http_request_body_bytes": 207553,
+      "http_response_body_bytes": 7545,
+      "poll_count": 14
+    },
+    {
+      "task_id": "4346aa26-c417-4c74-b592-a5bd89b7ab9b",
+      "worker_id": "05ea9e6f3b6b",
+      "image": "dog.jpg",
+      "attempt": 1,
+      "client_latency_ms": 1314.6294999896782,
+      "submit_ms": 438.9156999968691,
+      "coordinator_completion_ms": 820.9991455078125,
+      "timing_ms": {
+        "preprocessing": 38.1766069999685,
+        "inference": 2.5177269999403507,
+        "postprocessing": 0.08105999995677848,
+        "total": 40.90699000016684
+      },
+      "http_request_body_bytes": 661378,
+      "http_response_body_bytes": 7546,
+      "poll_count": 14
+    },
+    {
+      "task_id": "803e4f5c-446f-4ab5-a173-df43071f381a",
+      "worker_id": "4d9243f99577",
+      "image": "cat.jpg",
+      "attempt": 1,
+      "client_latency_ms": 1306.6217000014149,
+      "submit_ms": 451.8133000092348,
+      "coordinator_completion_ms": 859.8883152008057,
+      "timing_ms": {
+        "preprocessing": 6.4654190000510425,
+        "inference": 2.082468000025983,
+        "postprocessing": 0.07891299992479617,
+        "total": 8.781021000231704
+      },
+      "http_request_body_bytes": 173131,
+      "http_response_body_bytes": 7560,
+      "poll_count": 14
+    },
+    {
+      "task_id": "f0e9069d-f3a2-4464-9360-53ccd1c3a455",
+      "worker_id": "05ea9e6f3b6b",
+      "image": "parrots.png",
+      "attempt": 1,
+      "client_latency_ms": 1114.0137000038521,
+      "submit_ms": 389.58000000275206,
+      "coordinator_completion_ms": 718.2114124298096,
+      "timing_ms": {
+        "preprocessing": 8.815345000130037,
+        "inference": 2.2739280002497253,
+        "postprocessing": 0.1177829999505775,
+        "total": 11.341963000177202
+      },
+      "http_request_body_bytes": 207553,
+      "http_response_body_bytes": 6834,
+      "poll_count": 13
+    },
+    {
+      "task_id": "1d68ee1f-086e-4091-bef6-cf0c0c4fa531",
+      "worker_id": "4d9243f99577",
+      "image": "dog.jpg",
+      "attempt": 1,
+      "client_latency_ms": 1480.6087000033585,
+      "submit_ms": 327.7391000010539,
+      "coordinator_completion_ms": 1147.4828720092773,
+      "timing_ms": {
+        "preprocessing": 37.73883300027592,
+        "inference": 1.9992550001006748,
+        "postprocessing": 0.08086700017884141,
+        "total": 39.9421719998827
+      },
+      "http_request_body_bytes": 661378,
+      "http_response_body_bytes": 7949,
+      "poll_count": 17
+    },
+    {
+      "task_id": "b5ad6a18-cb2f-4147-a0ee-cb6157c057de",
+      "worker_id": "05ea9e6f3b6b",
+      "image": "cat.jpg",
+      "attempt": 1,
+      "client_latency_ms": 1437.5276000064332,
+      "submit_ms": 326.7774999985704,
+      "coordinator_completion_ms": 1099.3027687072754,
+      "timing_ms": {
+        "preprocessing": 6.172140000217041,
+        "inference": 2.1939309999652323,
+        "postprocessing": 0.0795639998614206,
+        "total": 8.57582300022841
+      },
+      "http_request_body_bytes": 173131,
+      "http_response_body_bytes": 7652,
+      "poll_count": 16
+    },
+    {
+      "task_id": "c3e2d113-4ea6-4980-83f5-b50787d6479d",
+      "worker_id": "4d9243f99577",
+      "image": "parrots.png",
+      "attempt": 1,
+      "client_latency_ms": 1421.1874000029638,
+      "submit_ms": 368.54029999813065,
+      "coordinator_completion_ms": 1039.660930633545,
+      "timing_ms": {
+        "preprocessing": 7.085135999659542,
+        "inference": 2.5221450000572077,
+        "postprocessing": 0.07617899973411113,
+        "total": 9.808495000015682
+      },
+      "http_request_body_bytes": 207553,
+      "http_response_body_bytes": 8008,
+      "poll_count": 16
+    },
+    {
+      "task_id": "9477406c-7525-43af-8fae-349a65110dbd",
+      "worker_id": "05ea9e6f3b6b",
+      "image": "dog.jpg",
+      "attempt": 1,
+      "client_latency_ms": 1426.0885000112467,
+      "submit_ms": 412.3816000064835,
+      "coordinator_completion_ms": 1017.5397396087646,
+      "timing_ms": {
+        "preprocessing": 34.01516100029767,
+        "inference": 2.0342259999779344,
+        "postprocessing": 0.07883599982960732,
+        "total": 36.25061100001403
+      },
+      "http_request_body_bytes": 661378,
+      "http_response_body_bytes": 7860,
+      "poll_count": 15
+    },
+    {
+      "task_id": "59ce6f67-916c-4163-9fa6-6d187c9bc6cb",
+      "worker_id": "05ea9e6f3b6b",
+      "image": "cat.jpg",
+      "attempt": 1,
+      "client_latency_ms": 1401.963700001943,
+      "submit_ms": 367.1996000048239,
+      "coordinator_completion_ms": 1016.9861316680908,
+      "timing_ms": {
+        "preprocessing": 6.208830000105081,
+        "inference": 2.0686430002569978,
+        "postprocessing": 0.08007999986148207,
+        "total": 8.487356999921758
+      },
+      "http_request_body_bytes": 173131,
+      "http_response_body_bytes": 7891,
+      "poll_count": 15
+    },
+    {
+      "task_id": "1dcdb04f-5737-4e72-919e-0d22586043b6",
+      "worker_id": "4d9243f99577",
+      "image": "parrots.png",
+      "attempt": 1,
+      "client_latency_ms": 1383.3725000004051,
+      "submit_ms": 377.2245000000112,
+      "coordinator_completion_ms": 988.194465637207,
+      "timing_ms": {
+        "preprocessing": 6.948156999897037,
+        "inference": 2.101170999594615,
+        "postprocessing": 0.08047299979807576,
+        "total": 9.261685999717884
+      },
+      "http_request_body_bytes": 207553,
+      "http_response_body_bytes": 8012,
+      "poll_count": 16
+    },
+    {
+      "task_id": "eb6324fa-f585-43b6-946b-cbe3f6c24681",
+      "worker_id": "05ea9e6f3b6b",
+      "image": "dog.jpg",
+      "attempt": 1,
+      "client_latency_ms": 1425.1593000080902,
+      "submit_ms": 450.0795000058133,
+      "coordinator_completion_ms": 1017.0350074768066,
+      "timing_ms": {
+        "preprocessing": 35.592748999988544,
+        "inference": 2.1864629998162854,
+        "postprocessing": 0.08151499969244469,
+        "total": 38.00811299970519
+      },
+      "http_request_body_bytes": 661378,
+      "http_response_body_bytes": 8361,
+      "poll_count": 16
+    },
+    {
+      "task_id": "3ccbddb2-2b7b-4492-86a7-9125006d01e9",
+      "worker_id": "4d9243f99577",
+      "image": "cat.jpg",
+      "attempt": 1,
+      "client_latency_ms": 1405.4054000007454,
+      "submit_ms": 373.42370000260416,
+      "coordinator_completion_ms": 1017.3168182373047,
+      "timing_ms": {
+        "preprocessing": 6.277319000218995,
+        "inference": 2.15424099997108,
+        "postprocessing": 0.08966899986262433,
+        "total": 8.665462999942974
+      },
+      "http_request_body_bytes": 173131,
+      "http_response_body_bytes": 7895,
+      "poll_count": 15
+    },
+    {
+      "task_id": "b54661f9-a0ef-4f33-bc11-96410ca523c7",
+      "worker_id": "4d9243f99577",
+      "image": "parrots.png",
+      "attempt": 1,
+      "client_latency_ms": 1479.4944000022952,
+      "submit_ms": 198.93150001007598,
+      "coordinator_completion_ms": 1241.994857788086,
+      "timing_ms": {
+        "preprocessing": 7.754062999993039,
+        "inference": 2.2876620000715775,
+        "postprocessing": 0.08954700024332851,
+        "total": 10.266633999890473
+      },
+      "http_request_body_bytes": 207553,
+      "http_response_body_bytes": 11378,
+      "poll_count": 21
+    },
+    {
+      "task_id": "7eeb4e54-0336-43e3-916c-43323d14f9b3",
+      "worker_id": "4d9243f99577",
+      "image": "dog.jpg",
+      "attempt": 1,
+      "client_latency_ms": 1336.9671999971615,
+      "submit_ms": 420.74240000511054,
+      "coordinator_completion_ms": 907.1745872497559,
+      "timing_ms": {
+        "preprocessing": 43.13614199963922,
+        "inference": 2.6322239996261487,
+        "postprocessing": 0.100567000117735,
+        "total": 46.02358100009951
+      },
+      "http_request_body_bytes": 661378,
+      "http_response_body_bytes": 8473,
+      "poll_count": 18
+    },
+    {
+      "task_id": "e2370e60-5a24-4705-9517-de41c8b2e6fe",
+      "worker_id": "05ea9e6f3b6b",
+      "image": "cat.jpg",
+      "attempt": 1,
+      "client_latency_ms": 1304.7053000045707,
+      "submit_ms": 411.39039999688976,
+      "coordinator_completion_ms": 892.296552658081,
+      "timing_ms": {
+        "preprocessing": 8.395971000027203,
+        "inference": 3.380938999725913,
+        "postprocessing": 0.08517200012647663,
+        "total": 12.008427000182564
+      },
+      "http_request_body_bytes": 173131,
+      "http_response_body_bytes": 8317,
+      "poll_count": 18
+    },
+    {
+      "task_id": "b1631277-f828-42fc-a670-989afa13235d",
+      "worker_id": "4d9243f99577",
+      "image": "parrots.png",
+      "attempt": 1,
+      "client_latency_ms": 1340.8291999949142,
+      "submit_ms": 396.52519999071956,
+      "coordinator_completion_ms": 931.8771362304688,
+      "timing_ms": {
+        "preprocessing": 8.749086000079842,
+        "inference": 2.1903460001340136,
+        "postprocessing": 0.08753900010560756,
+        "total": 11.17605099989305
+      },
+      "http_request_body_bytes": 207553,
+      "http_response_body_bytes": 9010,
+      "poll_count": 19
+    },
+    {
+      "task_id": "ac7983f0-af29-4751-a5b6-39009a1cf9ad",
+      "worker_id": "05ea9e6f3b6b",
+      "image": "dog.jpg",
+      "attempt": 1,
+      "client_latency_ms": 1293.7326000101166,
+      "submit_ms": 344.25710000505205,
+      "coordinator_completion_ms": 937.7822875976562,
+      "timing_ms": {
+        "preprocessing": 43.73807699994359,
+        "inference": 2.780003000225406,
+        "postprocessing": 0.1492729998062714,
+        "total": 46.89684300001318
+      },
+      "http_request_body_bytes": 661378,
+      "http_response_body_bytes": 9014,
+      "poll_count": 19
+    },
+    {
+      "task_id": "b1f76ad7-1f38-4339-af86-da18794b640f",
+      "worker_id": "4d9243f99577",
+      "image": "cat.jpg",
+      "attempt": 1,
+      "client_latency_ms": 1226.3674999994691,
+      "submit_ms": 312.0714999968186,
+      "coordinator_completion_ms": 886.4936828613281,
+      "timing_ms": {
+        "preprocessing": 6.236225000066042,
+        "inference": 2.0887320001747867,
+        "postprocessing": 0.08217399999921327,
+        "total": 8.54412999979104
+      },
+      "http_request_body_bytes": 173131,
+      "http_response_body_bytes": 9217,
+      "poll_count": 19
+    },
+    {
+      "task_id": "dbbbeea9-548a-415a-8ca8-36663173a8ed",
+      "worker_id": "05ea9e6f3b6b",
+      "image": "parrots.png",
+      "attempt": 1,
+      "client_latency_ms": 1218.0447000137065,
+      "submit_ms": 312.3117000068305,
+      "coordinator_completion_ms": 884.9925994873047,
+      "timing_ms": {
+        "preprocessing": 6.764228000065486,
+        "inference": 2.116704999934882,
+        "postprocessing": 0.07795900000928668,
+        "total": 9.12362300005043
+      },
+      "http_request_body_bytes": 207553,
+      "http_response_body_bytes": 9193,
+      "poll_count": 19
+    },
+    {
+      "task_id": "ddf71bc0-c1d9-4ea8-92aa-1db97521744f",
+      "worker_id": "4d9243f99577",
+      "image": "dog.jpg",
+      "attempt": 1,
+      "client_latency_ms": 1213.2778000086546,
+      "submit_ms": 346.1931000056211,
+      "coordinator_completion_ms": 859.9705696105957,
+      "timing_ms": {
+        "preprocessing": 33.777647000079014,
+        "inference": 2.0070209998266364,
+        "postprocessing": 0.08638899998913985,
+        "total": 35.99893099999463
+      },
+      "http_request_body_bytes": 661378,
+      "http_response_body_bytes": 8876,
+      "poll_count": 18
+    },
+    {
+      "task_id": "4b1fc58f-06e4-4fac-b212-c2f59cfbfb30",
+      "worker_id": "4d9243f99577",
+      "image": "cat.jpg",
+      "attempt": 1,
+      "client_latency_ms": 1063.4543000051053,
+      "submit_ms": 329.9012000061339,
+      "coordinator_completion_ms": 711.437463760376,
+      "timing_ms": {
+        "preprocessing": 7.062430000132736,
+        "inference": 2.033170000231621,
+        "postprocessing": 0.08393899997827248,
+        "total": 9.302027000103408
+      },
+      "http_request_body_bytes": 173131,
+      "http_response_body_bytes": 6803,
+      "poll_count": 14
+    },
+    {
+      "task_id": "fbcd1ce4-20f1-413b-83dc-86d8fceadc7e",
+      "worker_id": "05ea9e6f3b6b",
+      "image": "parrots.png",
+      "attempt": 1,
+      "client_latency_ms": 1035.8484000025783,
+      "submit_ms": 361.3422000053106,
+      "coordinator_completion_ms": 624.4509220123291,
+      "timing_ms": {
+        "preprocessing": 7.720747999883315,
+        "inference": 2.131739000105881,
+        "postprocessing": 0.08439200018983684,
+        "total": 10.065409000162617
+      },
+      "http_request_body_bytes": 207553,
+      "http_response_body_bytes": 6785,
+      "poll_count": 14
+    },
+    {
+      "task_id": "9976ad97-703e-4238-bd6e-f00b7318581c",
+      "worker_id": "4d9243f99577",
+      "image": "dog.jpg",
+      "attempt": 1,
+      "client_latency_ms": 1099.3383000022732,
+      "submit_ms": 394.3565000081435,
+      "coordinator_completion_ms": 706.9048881530762,
+      "timing_ms": {
+        "preprocessing": 42.72854800001369,
+        "inference": 2.7154259996677865,
+        "postprocessing": 0.0842209997244936,
+        "total": 45.66070700002456
+      },
+      "http_request_body_bytes": 661378,
+      "http_response_body_bytes": 6655,
+      "poll_count": 13
+    },
+    {
+      "task_id": "3dc6703c-fb8b-467a-b135-62f1acafacbe",
+      "worker_id": "05ea9e6f3b6b",
+      "image": "cat.jpg",
+      "attempt": 1,
+      "client_latency_ms": 1032.2110999986762,
+      "submit_ms": 390.32249999581836,
+      "coordinator_completion_ms": 610.0270748138428,
+      "timing_ms": {
+        "preprocessing": 6.840030000148545,
+        "inference": 2.259894999951939,
+        "postprocessing": 0.09993100002247957,
+        "total": 9.377686999869184
+      },
+      "http_request_body_bytes": 173131,
+      "http_response_body_bytes": 6661,
+      "poll_count": 13
+    },
+    {
+      "task_id": "17194996-333e-4d56-9d4e-134692405cd6",
+      "worker_id": "05ea9e6f3b6b",
+      "image": "parrots.png",
+      "attempt": 1,
+      "client_latency_ms": 1016.0168000002159,
+      "submit_ms": 404.37599999131635,
+      "coordinator_completion_ms": 616.5354251861572,
+      "timing_ms": {
+        "preprocessing": 8.32687199999782,
+        "inference": 3.215437000108068,
+        "postprocessing": 0.09715800024423515,
+        "total": 11.821452000276622
+      },
+      "http_request_body_bytes": 207553,
+      "http_response_body_bytes": 6315,
+      "poll_count": 12
+    },
+    {
+      "task_id": "38479595-db94-442e-8abd-85819162a6ca",
+      "worker_id": "4d9243f99577",
+      "image": "dog.jpg",
+      "attempt": 1,
+      "client_latency_ms": 1117.6825000002282,
+      "submit_ms": 396.3292999978876,
+      "coordinator_completion_ms": 703.9093971252441,
+      "timing_ms": {
+        "preprocessing": 42.13673300000664,
+        "inference": 2.2762820003663364,
+        "postprocessing": 0.08399899979849579,
+        "total": 44.62948599984884
+      },
+      "http_request_body_bytes": 661378,
+      "http_response_body_bytes": 7348,
+      "poll_count": 14
+    },
+    {
+      "task_id": "7f0ddcf3-4fd2-4d4f-9070-68b7a46ab953",
+      "worker_id": "4d9243f99577",
+      "image": "cat.jpg",
+      "attempt": 1,
+      "client_latency_ms": 1098.734200000763,
+      "submit_ms": 404.806099992129,
+      "coordinator_completion_ms": 689.6369457244873,
+      "timing_ms": {
+        "preprocessing": 7.955794000281458,
+        "inference": 2.7284950001558173,
+        "postprocessing": 0.08565200005250517,
+        "total": 10.900378000314959
+      },
+      "http_request_body_bytes": 173131,
+      "http_response_body_bytes": 7882,
+      "poll_count": 15
+    },
+    {
+      "task_id": "696d86fb-b147-44d7-a498-c83adfd363a8",
+      "worker_id": "05ea9e6f3b6b",
+      "image": "parrots.png",
+      "attempt": 1,
+      "client_latency_ms": 1043.9297999982955,
+      "submit_ms": 407.48310000344645,
+      "coordinator_completion_ms": 622.8914260864258,
+      "timing_ms": {
+        "preprocessing": 7.463526999799797,
+        "inference": 2.207944000019779,
+        "postprocessing": 0.09596900008546072,
+        "total": 9.903925000344316
+      },
+      "http_request_body_bytes": 207553,
+      "http_response_body_bytes": 7016,
+      "poll_count": 13
+    },
+    {
+      "task_id": "38406854-23ca-4f1e-9888-ac0fc412d060",
+      "worker_id": "05ea9e6f3b6b",
+      "image": "dog.jpg",
+      "attempt": 1,
+      "client_latency_ms": 1190.102399996249,
+      "submit_ms": 350.1988999923924,
+      "coordinator_completion_ms": 829.3299674987793,
+      "timing_ms": {
+        "preprocessing": 44.09248599995408,
+        "inference": 2.020985999934055,
+        "postprocessing": 0.0863039999785542,
+        "total": 46.388679000301636
+      },
+      "http_request_body_bytes": 661378,
+      "http_response_body_bytes": 7830,
+      "poll_count": 16
+    },
+    {
+      "task_id": "562804bd-bbf5-4234-92ba-5f78384aeeee",
+      "worker_id": "4d9243f99577",
+      "image": "cat.jpg",
+      "attempt": 1,
+      "client_latency_ms": 1155.7601999957114,
+      "submit_ms": 351.63160000229254,
+      "coordinator_completion_ms": 791.367769241333,
+      "timing_ms": {
+        "preprocessing": 8.52537700029643,
+        "inference": 2.7073399996879743,
+        "postprocessing": 0.10800600011862116,
+        "total": 11.545511999884184
+      },
+      "http_request_body_bytes": 173131,
+      "http_response_body_bytes": 7841,
+      "poll_count": 16
+    },
+    {
+      "task_id": "ee1a22ff-e6b8-44a5-ba76-13b68bf06c02",
+      "worker_id": "05ea9e6f3b6b",
+      "image": "parrots.png",
+      "attempt": 1,
+      "client_latency_ms": 1240.554100004374,
+      "submit_ms": 373.96219999936875,
+      "coordinator_completion_ms": 836.1697196960449,
+      "timing_ms": {
+        "preprocessing": 7.590316999994684,
+        "inference": 2.0113519999540586,
+        "postprocessing": 0.07690199981880141,
+        "total": 9.801314000014827
+      },
+      "http_request_body_bytes": 207553,
+      "http_response_body_bytes": 8860,
+      "poll_count": 18
+    },
+    {
+      "task_id": "76f95c5a-ab5a-4655-bd06-75dd3686c7a5",
+      "worker_id": "05ea9e6f3b6b",
+      "image": "dog.jpg",
+      "attempt": 1,
+      "client_latency_ms": 1202.8985999932047,
+      "submit_ms": 367.40079999435693,
+      "coordinator_completion_ms": 821.2883472442627,
+      "timing_ms": {
+        "preprocessing": 35.61906300001283,
+        "inference": 2.007778999995935,
+        "postprocessing": 0.08021499979804503,
+        "total": 37.83450899982199
+      },
+      "http_request_body_bytes": 661378,
+      "http_response_body_bytes": 8218,
+      "poll_count": 16
+    },
+    {
+      "task_id": "d0f17d27-bd46-4fee-b6a3-5e76e8cacd21",
+      "worker_id": "4d9243f99577",
+      "image": "cat.jpg",
+      "attempt": 1,
+      "client_latency_ms": 1147.9230999975698,
+      "submit_ms": 367.51209999783896,
+      "coordinator_completion_ms": 767.2548294067383,
+      "timing_ms": {
+        "preprocessing": 6.639292999807367,
+        "inference": 2.2482909998871037,
+        "postprocessing": 0.0942249998843181,
+        "total": 9.139347999735037
+      },
+      "http_request_body_bytes": 173131,
+      "http_response_body_bytes": 8034,
+      "poll_count": 16
+    },
+    {
+      "task_id": "0d1d658a-2981-4574-bd89-abed324482ed",
+      "worker_id": "05ea9e6f3b6b",
+      "image": "parrots.png",
+      "attempt": 1,
+      "client_latency_ms": 1237.1870999922976,
+      "submit_ms": 414.305999991484,
+      "coordinator_completion_ms": 809.2441558837891,
+      "timing_ms": {
+        "preprocessing": 8.351451000180532,
+        "inference": 2.412706000086473,
+        "postprocessing": 0.08301199977722717,
+        "total": 11.00102300006256
+      },
+      "http_request_body_bytes": 207553,
+      "http_response_body_bytes": 8926,
+      "poll_count": 17
+    },
+    {
+      "task_id": "77bb19d1-bdf5-4d20-bdcf-211da3433f58",
+      "worker_id": "05ea9e6f3b6b",
+      "image": "dog.jpg",
+      "attempt": 1,
+      "client_latency_ms": 1211.1674000043422,
+      "submit_ms": 404.6061999979429,
+      "coordinator_completion_ms": 786.4768505096436,
+      "timing_ms": {
+        "preprocessing": 35.21969400026137,
+        "inference": 2.0523810003396648,
+        "postprocessing": 0.07978200028446736,
+        "total": 37.47745600003327
+      },
+      "http_request_body_bytes": 661378,
+      "http_response_body_bytes": 8405,
+      "poll_count": 16
+    },
+    {
+      "task_id": "f7981582-c9fd-4f54-b89e-9657d1cf0fb5",
+      "worker_id": "4d9243f99577",
+      "image": "cat.jpg",
+      "attempt": 1,
+      "client_latency_ms": 1202.4520999984816,
+      "submit_ms": 414.96559999359306,
+      "coordinator_completion_ms": 749.7513294219971,
+      "timing_ms": {
+        "preprocessing": 5.857525000010355,
+        "inference": 2.1635970001625537,
+        "postprocessing": 0.08101899993562256,
+        "total": 8.251749000010022
+      },
+      "http_request_body_bytes": 173131,
+      "http_response_body_bytes": 8411,
+      "poll_count": 16
+    },
+    {
+      "task_id": "46fc8602-16bf-4f8c-a356-5b6ad78d1d7a",
+      "worker_id": "4d9243f99577",
+      "image": "parrots.png",
+      "attempt": 1,
+      "client_latency_ms": 1459.7483999968972,
+      "submit_ms": 369.22389999381267,
+      "coordinator_completion_ms": 1087.0163440704346,
+      "timing_ms": {
+        "preprocessing": 9.026661999996577,
+        "inference": 2.643916000124591,
+        "postprocessing": 0.10011399990617065,
+        "total": 11.984127999767225
+      },
+      "http_request_body_bytes": 207553,
+      "http_response_body_bytes": 10976,
+      "poll_count": 24
+    },
+    {
+      "task_id": "1475768b-0d6b-4502-9e60-0f84f5977c21",
+      "worker_id": "05ea9e6f3b6b",
+      "image": "dog.jpg",
+      "attempt": 1,
+      "client_latency_ms": 1595.6822000007378,
+      "submit_ms": 372.77099999482743,
+      "coordinator_completion_ms": 1162.2917652130127,
+      "timing_ms": {
+        "preprocessing": 39.22256599980756,
+        "inference": 2.3804449997442134,
+        "postprocessing": 0.10822699960044702,
+        "total": 41.92694699986532
+      },
+      "http_request_body_bytes": 661378,
+      "http_response_body_bytes": 11214,
+      "poll_count": 24
+    },
+    {
+      "task_id": "76f6fb6e-a512-4abe-ace5-f25147931662",
+      "worker_id": "05ea9e6f3b6b",
+      "image": "cat.jpg",
+      "attempt": 1,
+      "client_latency_ms": 1624.2197999963537,
+      "submit_ms": 422.9317999997875,
+      "coordinator_completion_ms": 1138.1452083587646,
+      "timing_ms": {
+        "preprocessing": 6.7206789999545435,
+        "inference": 2.0796259996131994,
+        "postprocessing": 0.12467899978219066,
+        "total": 9.116463999816915
+      },
+      "http_request_body_bytes": 173131,
+      "http_response_body_bytes": 11604,
+      "poll_count": 24
+    },
+    {
+      "task_id": "41c4d621-d102-4ac4-9ce3-2f3092644ebb",
+      "worker_id": "4d9243f99577",
+      "image": "parrots.png",
+      "attempt": 1,
+      "client_latency_ms": 1440.2106999914395,
+      "submit_ms": 417.639399995096,
+      "coordinator_completion_ms": 1017.0865058898926,
+      "timing_ms": {
+        "preprocessing": 7.904772000074445,
+        "inference": 2.2021089998816024,
+        "postprocessing": 0.1558579997436027,
+        "total": 10.453575999690656
+      },
+      "http_request_body_bytes": 207553,
+      "http_response_body_bytes": 10898,
+      "poll_count": 23
+    },
+    {
+      "task_id": "99f7c23a-aab4-4b8a-87e4-451dcc8c3399",
+      "worker_id": "4d9243f99577",
+      "image": "dog.jpg",
+      "attempt": 1,
+      "client_latency_ms": 1585.621500009438,
+      "submit_ms": 399.89620000415016,
+      "coordinator_completion_ms": 1141.0698890686035,
+      "timing_ms": {
+        "preprocessing": 40.10846099981791,
+        "inference": 2.3929969997880107,
+        "postprocessing": 0.08741400006329059,
+        "total": 42.73170999977083
+      },
+      "http_request_body_bytes": 661378,
+      "http_response_body_bytes": 10736,
+      "poll_count": 22
+    },
+    {
+      "task_id": "003284f7-5d07-454e-ba45-ff05727ae8a0",
+      "worker_id": "4d9243f99577",
+      "image": "cat.jpg",
+      "attempt": 1,
+      "client_latency_ms": 1647.3274000018137,
+      "submit_ms": 420.3926999907708,
+      "coordinator_completion_ms": 1149.4951248168945,
+      "timing_ms": {
+        "preprocessing": 6.619697000132874,
+        "inference": 2.5131400002464943,
+        "postprocessing": 0.12869900001533097,
+        "total": 9.408475000327599
+      },
+      "http_request_body_bytes": 173131,
+      "http_response_body_bytes": 11814,
+      "poll_count": 24
+    },
+    {
+      "task_id": "2be05af5-4d81-47f2-a221-b57e0789d615",
+      "worker_id": "05ea9e6f3b6b",
+      "image": "parrots.png",
+      "attempt": 1,
+      "client_latency_ms": 1619.3716999987373,
+      "submit_ms": 404.84299999661744,
+      "coordinator_completion_ms": 1132.3459148406982,
+      "timing_ms": {
+        "preprocessing": 6.669433999832108,
+        "inference": 2.078813000025548,
+        "postprocessing": 0.07826899991414393,
+        "total": 8.967486000074132
+      },
+      "http_request_body_bytes": 207553,
+      "http_response_body_bytes": 11443,
+      "poll_count": 23
+    },
+    {
+      "task_id": "256211fc-e0a7-430a-ad3d-690ef957c72e",
+      "worker_id": "4d9243f99577",
+      "image": "dog.jpg",
+      "attempt": 1,
+      "client_latency_ms": 1606.3469999935478,
+      "submit_ms": 407.3496999917552,
+      "coordinator_completion_ms": 1141.6611671447754,
+      "timing_ms": {
+        "preprocessing": 34.55435600017154,
+        "inference": 1.842809999743622,
+        "postprocessing": 0.07447999996657018,
+        "total": 36.57294799995725
+      },
+      "http_request_body_bytes": 661378,
+      "http_response_body_bytes": 11485,
+      "poll_count": 23
+    },
+    {
+      "task_id": "a1ee12c5-3b41-4ece-be85-1ac86257486b",
+      "worker_id": "05ea9e6f3b6b",
+      "image": "cat.jpg",
+      "attempt": 1,
+      "client_latency_ms": 1441.48259999929,
+      "submit_ms": 379.31570000364445,
+      "coordinator_completion_ms": 1063.093662261963,
+      "timing_ms": {
+        "preprocessing": 6.4216440000564035,
+        "inference": 2.0067539999217843,
+        "postprocessing": 0.08241899968197686,
+        "total": 8.622581000054197
+      },
+      "http_request_body_bytes": 173131,
+      "http_response_body_bytes": 8789,
+      "poll_count": 20
+    },
+    {
+      "task_id": "47285883-9cd3-43a3-8766-398ece22d925",
+      "worker_id": "4d9243f99577",
+      "image": "parrots.png",
+      "attempt": 1,
+      "client_latency_ms": 1447.8591999941273,
+      "submit_ms": 354.45250000339,
+      "coordinator_completion_ms": 1071.3176727294922,
+      "timing_ms": {
+        "preprocessing": 6.990568000219355,
+        "inference": 2.0256369998605805,
+        "postprocessing": 0.08567499980927096,
+        "total": 9.222227999998722
+      },
+      "http_request_body_bytes": 207553,
+      "http_response_body_bytes": 9622,
+      "poll_count": 22
+    },
+    {
+      "task_id": "aa598037-e97a-4a7d-a9c8-4c57842eda1c",
+      "worker_id": "05ea9e6f3b6b",
+      "image": "dog.jpg",
+      "attempt": 1,
+      "client_latency_ms": 1403.9587999868672,
+      "submit_ms": 380.1662999903783,
+      "coordinator_completion_ms": 1023.4518051147461,
+      "timing_ms": {
+        "preprocessing": 34.34007099986047,
+        "inference": 2.215741000327398,
+        "postprocessing": 0.0774649997765664,
+        "total": 36.76223899992692
+      },
+      "http_request_body_bytes": 661378,
+      "http_response_body_bytes": 8305,
+      "poll_count": 18
+    },
+    {
+      "task_id": "4221a9b5-8cac-4d7d-a8f3-7b34e1408857",
+      "worker_id": "05ea9e6f3b6b",
+      "image": "cat.jpg",
+      "attempt": 1,
+      "client_latency_ms": 1396.2963000085438,
+      "submit_ms": 377.28380000044126,
+      "coordinator_completion_ms": 1010.2255344390869,
+      "timing_ms": {
+        "preprocessing": 5.977840000014112,
+        "inference": 2.047474999926635,
+        "postprocessing": 0.0803289999566914,
+        "total": 8.237771000040084
+      },
+      "http_request_body_bytes": 173131,
+      "http_response_body_bytes": 8835,
+      "poll_count": 19
+    },
+    {
+      "task_id": "c398c29e-b99a-4ee6-a60f-1b436b887364",
+      "worker_id": "4d9243f99577",
+      "image": "parrots.png",
+      "attempt": 1,
+      "client_latency_ms": 1359.929700003704,
+      "submit_ms": 358.9972000045236,
+      "coordinator_completion_ms": 991.7588233947754,
+      "timing_ms": {
+        "preprocessing": 6.667574999937642,
+        "inference": 2.1450300000651623,
+        "postprocessing": 0.0770729998293973,
+        "total": 9.032024000134697
+      },
+      "http_request_body_bytes": 207553,
+      "http_response_body_bytes": 8297,
+      "poll_count": 18
+    },
+    {
+      "task_id": "592e7f65-07f7-4cfb-a068-2ae858a0ea8d",
+      "worker_id": "4d9243f99577",
+      "image": "dog.jpg",
+      "attempt": 1,
+      "client_latency_ms": 1347.9025999986334,
+      "submit_ms": 407.7562000020407,
+      "coordinator_completion_ms": 938.3773803710938,
+      "timing_ms": {
+        "preprocessing": 37.05841800001508,
+        "inference": 2.0911530000375933,
+        "postprocessing": 0.07781700014675152,
+        "total": 39.35085000011895
+      },
+      "http_request_body_bytes": 661378,
+      "http_response_body_bytes": 8166,
+      "poll_count": 17
+    },
+    {
+      "task_id": "d54dc288-16db-4ce0-b6ed-dab2fa40091e",
+      "worker_id": "05ea9e6f3b6b",
+      "image": "cat.jpg",
+      "attempt": 1,
+      "client_latency_ms": 1366.4119000022765,
+      "submit_ms": 430.29060000844765,
+      "coordinator_completion_ms": 923.7964153289795,
+      "timing_ms": {
+        "preprocessing": 5.971549000150844,
+        "inference": 2.4606970000604633,
+        "postprocessing": 0.09208700021190452,
+        "total": 8.646189000046434
+      },
+      "http_request_body_bytes": 173131,
+      "http_response_body_bytes": 8700,
+      "poll_count": 18
+    },
+    {
+      "task_id": "00b0bc39-af96-40bd-b704-e798659b456c",
+      "worker_id": "4d9243f99577",
+      "image": "parrots.png",
+      "attempt": 1,
+      "client_latency_ms": 1341.1202999996021,
+      "submit_ms": 412.2276999987662,
+      "coordinator_completion_ms": 920.4695224761963,
+      "timing_ms": {
+        "preprocessing": 6.393624999873282,
+        "inference": 2.1387699998740572,
+        "postprocessing": 0.07899199999883422,
+        "total": 8.752266000101372
+      },
+      "http_request_body_bytes": 207553,
+      "http_response_body_bytes": 8681,
+      "poll_count": 18
+    }
+  ],
+  "limitations": [
+    "HTTP body bytes exclude headers, AMQP, RPC and transport overhead",
+    "Client latency includes polling",
+    "Worker pipeline is not full distributed service time"
+  ]
+}
