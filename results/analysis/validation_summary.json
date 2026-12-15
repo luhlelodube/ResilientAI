@@ -1,0 +1,42 @@
+{
+  "runs": 36,
+  "tasks": 3240,
+  "upload_bytes": 1125426960,
+  "response_bytes": 27789944,
+  "base64_bytes": 1500577920,
+  "polls_mean": 17.0820987654321,
+  "all_formal_runs": 71,
+  "all_formal_tasks": 5310,
+  "unique_benchmark_tasks_including_smoke": 5340,
+  "healthy_v2_snapshots": 12,
+  "recent_events_checked": 1000,
+  "remote_clock_events_checked": 392,
+  "recovery_v1_ms": 13703.999999999724,
+  "recovery_v2_ms": 13500.0,
+  "allocation": [
+    {
+      "label": "heterogeneous_cpu",
+      "policy": "round_robin",
+      "restricted": 135,
+      "full": 135
+    },
+    {
+      "label": "heterogeneous_cpu",
+      "policy": "adaptive",
+      "restricted": 80,
+      "full": 190
+    },
+    {
+      "label": "v2_heterogeneous",
+      "policy": "round_robin",
+      "restricted": 135,
+      "full": 135
+    },
+    {
+      "label": "v2_heterogeneous",
+      "policy": "adaptive",
+      "restricted": 87,
+      "full": 183
+    }
+  ]
+}

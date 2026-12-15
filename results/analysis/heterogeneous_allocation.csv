@@ -1,0 +1,5 @@
+label,policy,restricted,full
+heterogeneous_cpu,round_robin,135,135
+heterogeneous_cpu,adaptive,80,190
+v2_heterogeneous,round_robin,135,135
+v2_heterogeneous,adaptive,87,183
