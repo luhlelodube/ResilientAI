@@ -1,0 +1,22 @@
+[
+  {
+    "worker_id": "34f92d2f3b4e",
+    "session_id": "7bdadf24-5b8a-40e9-ae04-32bfde4cdb50",
+    "model_sha256": "9d3c03b8334c9de3a09c30ea03162e0c116e7c3e2af00aa9e73709d5888de85d",
+    "outstanding": 0,
+    "completed": 138,
+    "service_ms": 21.722145137493666,
+    "service_samples": 138,
+    "online": true
+  },
+  {
+    "worker_id": "2f7a2dc9f7fb",
+    "session_id": "3d444a4d-84e8-4e5d-8b56-aaaebaff471e",
+    "model_sha256": "9d3c03b8334c9de3a09c30ea03162e0c116e7c3e2af00aa9e73709d5888de85d",
+    "outstanding": 0,
+    "completed": 138,
+    "service_ms": 45.63054960311304,
+    "service_samples": 138,
+    "online": true
+  }
+]
