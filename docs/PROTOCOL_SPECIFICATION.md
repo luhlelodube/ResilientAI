@@ -1,25 +1,38 @@
-# Protocol specification V1.0
+# Implemented protocol - V2.1
 
-Proposed interfaces; exact schemas will be frozen before implementation.
+## HTTP
 
-## REST
+POST `/tasks?request_id=...&top_k=5` accepts raw image bytes (nonempty, max 10 MiB, top_k 1-1000, request ID max 128 characters). Returns HTTP 202 with task_id, worker_id and status after persistence. Identical ID/input SHA-256/top_k returns existing task; conflict 409; unknown task 404; oversized input 413; invalid parameters 422. Image decode occurs on worker. GET `/tasks/{task_id}` returns task and result without image_b64. GET `/health`, `/scheduler`, `/workers`, `/events` (1-1000 records), `/metrics`, `/dashboard` provide monitoring.
 
-POST /api/tasks accepts bounded validated image and client request ID, returns task ID only after persistence. Repeated request ID with identical input returns existing task; conflicting input is rejected. GET /api/tasks/{task_id}, /api/tasks/{task_id}/result, /api/workers, /api/metrics, /api/events, /api/system, /health and / expose status, result and monitoring.
+## XML-RPC (internal 9000)
 
-## XML-RPC
+- `register(worker_id, session_id, model_sha256, remote=0)` registers or refreshes matching session; conflicting online session refused.
+- `heartbeat(worker_id, session_id)` refreshes monotonic last-seen.
+- `claim(task_id, worker_id, session_id, attempt_id, remote)` changes matching dispatched attempt to running and returns accepted/clock.
+- `renew(task_id, worker_id, session_id, attempt_id)` extends matching running lease.
 
-register_worker(worker_id, session_id, capabilities), heartbeat(session_id, metrics), claim_task(task_id, attempt_id, session_id), renew_lease(task_id, attempt_id, session_id), deregister_worker(worker_id, session_id). All carry request identity and logical clock metadata. Use bounded timeouts and retries; registration and claims must be idempotent for a retried request. Separate sessions from logical worker IDs. Reject stale sessions. A transient RPC failure must not be interpreted as definitive claim rejection.
+Worker RPC transport timeout 5 s; heartbeat loop every 2 s. No explicit deregistration. Not all RPC operations carry clocks. A lost claim response is not guaranteed to replay the same acceptance; recovery can invalidate the attempt later.
 
 ## AMQP
 
-Direct task exchange resilientai.tasks, session-specific queues tasks.worker.<session_id>, result exchange resilientai.results and results.coordinator queue, dead-letter exchange resilientai.deadletter. Session-specific routing avoids old worker incarnations competing for new assignments. Queue lifecycle and orphan cleanup must be tested. Durable queues, persistent messages, publisher confirms, mandatory routing and manual acknowledgments. Limit message sizes and retry count.
+Durable direct exchange `resilientai.tasks.v1`, routing key session UUID, durable queue `resilientai.worker.<session_id>` with x-expires 3600000 ms. Durable `resilientai.results.v1` receives results through default exchange. JSON UTF-8, delivery_mode 2, mandatory routing, publisher confirms, message_id=task_id, correlation_id=attempt_id. Task fields: task_id, attempt_id, worker_id, session_id, model_sha256, input_sha256, top_k, image_b64, clock. Result fields: task_id, attempt_id, worker_id, session_id, input_sha256, status, result or error, service_ms, clock. Successful result embeds model/input hashes and predictions. Worker ACK follows confirmed result publication; failed claim RPC is NACK/requeued; rejected claim is ACKed. Coordinator commits or safely rejects before ACK, malformed messages rejected without requeue. No dedicated dead-letter exchange implemented.
 
-Task and result envelopes carry schema version, message ID, task ID, attempt ID, worker ID, session ID, model version, input checksum and Lamport timestamp. Tasks carry input; results carry prediction or typed error and execution duration. Define canonical encoding and validation before coding.
+## Lifecycle
 
-## Sequence
+```mermaid
+stateDiagram-v2
+ [*] --> queued
+ queued --> dispatched
+ dispatched --> running
+ running --> completed
+ running --> failed: inference failure
+ dispatched --> retry_pending: lost attempt
+ running --> retry_pending: lost attempt
+ retry_pending --> dispatched
+ dispatched --> failed: budget exhausted
+ running --> failed: budget exhausted
+```
 
-Persist task, reserve attempt and outbox, publish, deliver, claim via RPC, infer, publish result, receive broker confirmation, ACK task. Coordinator validates current attempt and session, commits result atomically, then ACKs result. If persistence fails, do not ACK as successful. Invalid messages are safely rejected or dead-lettered. Repeated execution is possible; duplicate successful commits are not intended.
+Queued tasks have attempt 0; each dispatch creates new attempt UUID and increments attempt count. Maximum three attempts. Waiting for capacity does not consume attempts. Recovery scan checks worker membership/session and lease. Matching running attempt is required for result commit; successful hashes checked. Terminal results cannot reopen. At most one accepted successful result is the intended invariant, not exactly-once execution. No strict lease check on every RPC/result arrival.
 
-## Clocks
-
-Increment on local/send events; on receive set C = max(C, received) + 1. Protect clock increments across threads. Include process incarnation and correlated send/receive IDs. Record actual send events separately from outbox creation; retries retain logical message identity but have traceable transmission events. Use monotonic timing for local durations, not logical timestamps.
+Lamport clock local/send increment, receive max(local, remote)+1. Persisted coordinator event maximum restored on restart; rejected claims can advance an unjournaled counter. Logical order is not wall-clock time or proof of causality in the converse direction.

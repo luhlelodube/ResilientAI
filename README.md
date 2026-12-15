@@ -1,207 +1,102 @@
-
 # ResilientAI
 
 An Adaptive, Fault-Tolerant Distributed AI Task Scheduling and Execution Framework
 
-Distributed Systems term project, National Dong Hwa University, Fall 2026.
+National Dong Hwa University | Distributed Systems | Fall 2026
 
-**Author:** Luhlelo Bonkhe Dube
+Author: Luhlelo Bonkhe Dube | Instructor: Prof. Shiow-yang Wu
 
-**Instructor:** Prof. Shiow-yang Wu
+## Status
 
-## Project overview
+Final audited implementation V2.1, source checkpoint `d9c49c2` (2026-12-15). Application and experimental evaluation complete; report, video and submission remain pending. V1/V2 benchmark evidence is preserved separately from V2.1 smoke verification.
 
-ResilientAI investigates distributed execution of AI inference workloads across independent worker processes. The proposed framework combines asynchronous task communication, adaptive scheduling, persistent task state, failure recovery and distributed event tracing.
+ResilientAI executes real MobileNetV3-Small-075 CPU inference using independent Docker workers, a FastAPI coordinator, XML-RPC control operations, RabbitMQ task/result messages, indexed SQLite persistence and a read-only dashboard. It supports round-robin and adaptive EWMA scheduling, session/attempt fencing, bounded recovery and Lamport event tracing.
 
-The project uses genuine pretrained image classification rather than simulated AI computation.
-
-## Development status
-
-Updated December 11, 2026.
-
-| Phase | Description | Status |
-|---|---|---|
-| P0 | Proposal and architecture | Complete |
-| P1 | Environment verification | Complete |
-| P2 | AI model and workload verification | Complete |
-| P3 | Distributed execution baseline | Pending |
-| P4 | Scheduling and dynamic membership | Pending |
-| P5 | Persistence and failure recovery | Pending |
-| P6 | Logical clocks and event tracing | Pending |
-| P7 | Monitoring dashboard | Pending |
-| P8 | Experimental evaluation | Pending |
-| P9 | Final report and documentation | Pending |
-| P10 | Demonstration and submission | Pending |
-
-## Verified AI implementation
-
-- MobileNetV3-Small-075 pretrained on ImageNet-1K.
-- FP32 ONNX model with 1,000 output categories.
-- ONNX Runtime CPU execution.
-- SHA-256 model and classification label verification.
-- Reusable inference session.
-- RGB, grayscale and RGBA preprocessing.
-- Top-k classification probabilities.
-- Input size validation.
-- Structured JSON results and processing measurements.
-- Windows and Linux Docker execution.
-- Non-root container execution.
-- Cross-platform prediction consistency.
-
-## Preliminary benchmark
-
-Measured on a Razer Blade 14 with an AMD Ryzen 9 6900HX, using one sequential inference engine.
-
-| Metric | Result |
+| Verified result | Value |
 |---|---:|
-| Unique images | 3 |
-| Warm-up requests | 30 |
-| Measured requests | 300 |
-| Completed requests | 300 |
-| Throughput | 53.17 tasks/s |
-| Mean processing time | 18.46 ms |
-| Median processing time | 12.61 ms |
-| P95 processing time | 39.59 ms |
-| P99 processing time | 41.56 ms |
-| Mean neural network inference | 2.45 ms |
-| Automated correctness tests | 44/44 passed |
+| Unit regression tests (V2.1) | 65 passed |
+| Final live smoke test | 12/12 |
+| Formal distributed runs (V1/V2) | 71 |
+| Formal measured tasks | 5,310 |
+| Final controlled V2 runs/tasks | 36 / 3,240 |
+| Persistent runtime records at final screenshot | 5,603 |
+| Completed / deliberately failed | 5,602 / 1 |
+| Highest V2 mean throughput | 11.38 tasks/s (2 adaptive workers, aggregate 1 CPU) |
+| V2 heterogeneous allocation to 1 CPU worker | 183/270 adaptive vs 135/270 RR |
 
-These are preliminary standalone CPU measurements, not distributed scalability results or representative classification accuracy measurements.
+## Setup (Windows PowerShell)
 
-## Proposed architecture
-
-A coordinator owns persistent task state and schedules replicated MobileNetV3 inference across independent Docker workers.
-
-XML-RPC handles control operations. RabbitMQ handles asynchronous tasks and results.
-
-Round-robin and adaptive policies will be compared. Attempt fencing, a transactional outbox and Lamport timestamps support reliability and tracing.
-
-A read-only dashboard will expose runtime information.
-
-The distributed components remain under development.
-
-## Requirements
-
-- Python 3.12
-- Git
-- Docker Desktop or compatible Docker Engine
-- Internet access for initial dependency and asset acquisition
-
-GPU acceleration is not required.
-
-## Windows setup
-
-Create and activate a virtual environment:
+Use Python 3.12, Git, running Docker Desktop with Linux containers, and internet for initial dependency and asset acquisition. GPU is not required. From repository root:
 
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
-```
-
-Install the verified Windows dependencies:
-
-```powershell
-python -m pip install -r requirements-windows.lock.txt
+python -m pip install -r requirements-windows.lock.txt -r requirements-distributed.txt
 python -m pip check
-```
-
-Acquire and verify the required assets:
-
-```powershell
 python scripts/acquire_assets.py
+python -m pytest tests/unit -q
 ```
 
-Third-party model weights, classification labels and raw images are acquired separately rather than redistributed through this repository.
-
-## Standalone inference
+The asset script acquires and verifies model weights, labels and three sample images using committed manifests. Do not redistribute assets without reviewing their rights. For a fresh deployment only, create `.env` from `.env.example` and replace the password placeholder with a strong local password (e.g. generated by Python secrets). Preserve existing credentials when using an existing broker volume. Never commit `.env`.
 
 ```powershell
-python -m src.worker.inference data/raw/dog.jpg data/raw/cat.jpg data/raw/parrots.png --top-k 5
+# Fresh deployment only: skip this block if .env already exists.
+if (!(Test-Path .env)) {
+    $password = python -c "import secrets; print(secrets.token_hex(24))"
+    (Get-Content .env.example -Raw).Replace('replace_with_local_password', $password) | Set-Content -Encoding ascii .env
+}
+$env:SCHEDULING_POLICY = 'adaptive'
+$env:TEST_TASK_DELAY_SECONDS = '0'
+docker compose -f compose.yaml -f compose.distributed.yaml config --quiet
+docker compose -f compose.yaml -f compose.distributed.yaml build coordinator
+docker compose -f compose.yaml -f compose.distributed.yaml up -d --scale worker=2 --wait
+Invoke-RestMethod http://localhost:8080/health
+Invoke-RestMethod http://localhost:8080/workers
 ```
 
-The inference module returns classification labels, probabilities, model identity, input fingerprints and timing measurements.
+Wait for two registered online workers before submitting. Compose readiness alone is not proof of worker registration. Dashboard: http://localhost:8080/dashboard ; Swagger: http://localhost:8080/docs ; RabbitMQ: http://localhost:15672/ (local `.env` credentials).
 
-## CPU benchmark
+## Submit and inspect a task
 
 ```powershell
-python -m experiments.benchmark_inference --iterations 100 --warmup 10
+$requestId = [guid]::NewGuid().ToString()
+$r = Invoke-RestMethod -Uri "http://localhost:8080/tasks?request_id=$requestId&top_k=5" -Method Post -ContentType 'application/octet-stream' -InFile data/raw/dog.jpg
+Invoke-RestMethod "http://localhost:8080/tasks/$($r.task_id)" | ConvertTo-Json -Depth 10
 ```
 
-Benchmark statistics and individual request records are written to:
+Poll until completed or failed. The task may initially be queued. Identical request ID and payload/top_k returns the existing task; conflicting reuse returns 409. `GET /tasks/{task_id}` omits the stored image bytes. Other read endpoints: `/health`, `/scheduler`, `/workers`, `/events?limit=100`, `/metrics`.
 
-`results/phase2/cpu_benchmark.json`
+## Reproduce tests and analysis
 
-## Docker inference
+`python -m src.worker.inference data/raw/dog.jpg data/raw/cat.jpg data/raw/parrots.png --top-k 5` executes standalone inference. `python -m experiments.benchmark_inference --iterations 100 --warmup 10` writes Phase 2 evidence. Smoke and recovery scripts can overwrite historical output files: run in a separate evaluation copy or preserve originals first. Recovery script deliberately interrupts workers and restarts coordinator; see test plan.
 
-Build the verified Linux image:
+Example new benchmark (two online idle adaptive workers):
 
 ```powershell
-docker build -f docker/Dockerfile.inference -t resilientai-inference:phase2 .
+python scripts/benchmark_distributed.py --workers 2 --policy adaptive --requests 90 --concurrency 16 --repeat 3 --label reproduction
 ```
 
-Resolve local asset directories:
+To reproduce archived statistics, use the original experimental evidence ZIP, not a fresh mixed-version run set:
 
 ```powershell
-$ModelsPath = (Resolve-Path ".\models").Path
-$DataPath = (Resolve-Path ".\data").Path
+python -m pip install matplotlib==3.11.2
+python scripts/analyze_evidence.py "$HOME\Downloads\ResilientAI_Experimental_Evidence.zip" --output results
 ```
 
-Execute offline containerized inference:
+See [analysis](results/analysis/ANALYSIS.md), [figures](results/figures), [test plan](docs/TEST_PLAN.md) and [experiment design](docs/EXPERIMENT_PLAN.md). The analysis archive is not required for basic operation. Raw benchmark records are tracked under `results/phase8`.
+
+## Stop safely
 
 ```powershell
-docker run --rm `
-    --network none `
-    --cpus 1 `
-    --memory 512m `
-    --mount "type=bind,source=$ModelsPath,target=/app/models,readonly" `
-    --mount "type=bind,source=$DataPath,target=/app/data,readonly" `
-    resilientai-inference:phase2 `
-    data/raw/dog.jpg `
-    data/raw/cat.jpg `
-    data/raw/parrots.png `
-    --top-k 5
+docker compose -f compose.yaml -f compose.distributed.yaml stop
 ```
 
-The container uses a pinned Python base image, locked Linux dependencies and a non-root application user.
-
-## Automated tests
-
-After acquiring the required assets:
-
-```powershell
-python -m pytest tests/unit/test_inference.py -v
-```
-
-The inference test suite verifies model integrity, preprocessing, runtime contracts, real predictions, invalid input handling, corrupted artifact rejection and saved cross-platform prediction consistency.
-
-The cross-platform test compares previously captured Windows and Docker execution evidence.
+Do not use `down -v`, volume removal or global prune unless deliberately discarding state. Named coordinator and broker volumes preserve history.
 
 ## Documentation
 
-- [Formal proposal PDF](proposal/ResilientAI_Project_Proposal_V1.0.pdf)
-- [Proposal LaTeX source](proposal/ResilientAI_Project_Proposal_V1.0.tex)
-- [Requirements](docs/REQUIREMENTS.md)
-- [Architecture](docs/ARCHITECTURE.md)
-- [Protocol specification](docs/PROTOCOL_SPECIFICATION.md)
-- [Failure model](docs/FAILURE_MODEL.md)
-- [Course alignment](docs/COURSE_ALIGNMENT.md)
-- [Test plan](docs/TEST_PLAN.md)
-- [Experiment plan](docs/EXPERIMENT_PLAN.md)
-- [Progress](docs/PROGRESS.md)
-- [Decisions](docs/DECISIONS.md)
-- [Environment](docs/ENVIRONMENT.md)
-- [Phase 2 verification](docs/PHASE2_VERIFICATION.md)
-- [Model manifest](models/model_manifest.json)
-- [Workload manifest](data/workload_manifest.json)
+[Architecture](docs/ARCHITECTURE.md) | [Protocol](docs/PROTOCOL_SPECIFICATION.md) | [Failure model](docs/FAILURE_MODEL.md) | [Requirements](docs/REQUIREMENTS.md) | [Course alignment](docs/COURSE_ALIGNMENT.md) | [Environment](docs/ENVIRONMENT.md) | [Decisions](docs/DECISIONS.md) | [Final audit](docs/FINAL_AUDIT.md) | [Progress](docs/PROGRESS.md) | [Screenshot index](results/screenshots/README.md) | [Original proposal](proposal/ResilientAI_Project_Proposal_V1.0.pdf)
 
-## Limitations
+## Boundaries
 
-- Experiments currently use one physical host.
-- The planned coordinator and broker are centralized.
-- Worker failure recovery remains an implementation target.
-- At most one accepted successful result is a design target, not exactly-once execution.
-- Three sample images do not establish general model accuracy.
-- Distributed throughput, communication overhead and fault recovery have not yet been measured.
-- Third-party asset redistribution requires separate review.
-
-Do not commit credentials or private academic materials to a public repository.
+Single physical host; central coordinator and broker; no HA, consensus, Byzantine fault protection or exactly-once physical execution. Heartbeat timeouts can temporarily misclassify workers; recovery observed, cause unresolved. Worker AMQP reconnection is not automatic. No database retention policy. Three images do not establish classification accuracy. Application-level bytes and timing are measured, not exact wire overhead. Local trusted demonstration only; do not expose HTTP/RPC publicly. Historical Swagger title and image tag are not implementation version identifiers.

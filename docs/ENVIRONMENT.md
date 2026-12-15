@@ -67,6 +67,10 @@ All 44 Windows automated regression tests passed, including comparison against s
 
 A non-fatal ONNX Runtime telemetry identifier persistence warning occurred during Linux execution. Inference remained successful.
 
-GPU container execution and RabbitMQ integration have not been verified.
+At Phase 2, GPU container execution and RabbitMQ integration were not yet verified. RabbitMQ integration was subsequently verified; GPU execution remains outside scope.
 
 Dependency version locking improves reproducibility but does not pin individual package artifact hashes.
+
+## Final environment - December 15, 2026
+
+Distributed direct dependencies: FastAPI 0.115.12, Uvicorn 0.34.2, Pika 1.3.2, HTTPX 0.28.1. RabbitMQ 4.4.1-management, Erlang 29.2. Host analysis Matplotlib 3.11.2. Core inference dependencies locked; distributed transitive dependencies are not fully locked. Final pip check and 65 unit tests passed. Docker V2.1 manifest list digest `sha256:450cd2e7ed713f7b5c69703acaaef7bf87c26ee564d072f47077045c9d981630`; historical image tag phase3 retained. Coordinator/worker default 1 CPU and 512 MiB each, broker 1 CPU and 1 GiB. Final sampled coordinator memory 64.37 MiB after recreation and smoke; not peak usage. Telemetry warning nonfatal in tested runs.

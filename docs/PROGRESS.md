@@ -1,73 +1,21 @@
+# Project progress - 2026-12-15
 
-# Project Progress
+Final audited application checkpoint `d9c49c2`. Documentation package prepared for local verification and commit. Original proposal retained unchanged.
 
-Last updated: December 11, 2026.
-
-## Phase 0 - Proposal and architecture
-
-Status: COMPLETE
-
-Formal project proposal, requirements, architecture, protocol specification, failure model, course alignment, test plan and experiment plan established.
-
-## Phase 1 - Initialization and environment verification
-
-Status: COMPLETE
-
-| Step | Status | Evidence |
+| Phase | Status | Evidence |
 |---|---|---|
-| 1.0-1.4 | PASS | Hardware, development tools, WSL2 and Docker verified |
-| 1.5 | PASS | Required host ports checked before and after Docker startup |
-| 1.6 | PASS | Docker hello-world, Python, SQLite and XML-RPC imports |
-| 1.7 | PASS | Independent container HTTP request returned HTTP 200 |
-| 1.8 | PASS | Local Git repository initialized |
-| 1.9 | PASS | Proposal and baseline documentation created |
-| 1.10 | PASS | Initial commit and GitHub push |
-| 1.11 | PASS | Local and remote repository synchronization verified |
+| P0 Proposal | Complete | proposal/ |
+| P1 Environment | Complete | ENVIRONMENT.md, 6d49f85 |
+| P2 Inference | Complete | phase2, 7fb1fd8 |
+| P3 Distributed baseline | Complete | phase3, 7fa7f7c |
+| P4 Scheduling/membership | Complete | phase4, 3216eaf |
+| P5 Persistence/recovery | Complete | phase56, 94f97e0 |
+| P6 Logical clocks | Complete | phase56, 94f97e0 |
+| P7 Dashboard | Complete | 5f44b70, screenshots |
+| P8 Evaluation | Complete subject to documentation checkpoint | 104aff7 analysis, d9c49c2 audit |
+| P9 Report | Pending | LaTeX, diagrams and PDF review |
+| P10 Demo/submission | Pending | recording and delivery verification |
 
-Initial commit: `6d49f85`.
+V1 OOM discovered during fixed CPU tests. V2 memory fix 8dd35e7, final performance commits a76a0a8 and 82c4b1e, recovery commits 332bfb8 and 78cbede. V2.1 final regression 65/65, smoke 12/12, 5,603 records (5,602 completed and one intentional failed), both workers online in final screenshot. Formal benchmark totals 71 runs/5,310 tasks, final V2 controlled 36/3,240. No more large performance batches planned. P8 closure requires verifying documentation and committing it. Then 9/11 milestones (81.8%); not an effort estimate.
 
-Temporary environment test resources were removed without modifying unrelated Docker containers.
-
-## Phase 2 - AI model and workload verification
-
-Status: COMPLETE - GIT SYNCHRONIZATION PENDING
-
-| Step | Status | Evidence |
-|---|---|---|
-| 2.0 | PASS | Clean starting repository and Python verification |
-| 2.1 | PASS | Isolated Python 3.12 virtual environment |
-| 2.2 | PASS | AI dependencies installed and verified |
-| 2.3 | PASS | MobileNetV3-Small-075 selected |
-| 2.4 | PASS | Model source and published license recorded |
-| 2.5 | PASS | Model acquisition, integrity and execution |
-| 2.6 | PASS | Image and label acquisition and verification |
-| 2.7 | PASS | Reusable inference engine |
-| 2.8 | PASS | Three real image classification smoke tests |
-| 2.9 | PASS | 300 measured CPU inference requests |
-| 2.10 | PASS | Linux Docker inference and prediction consistency |
-| 2.11 | PASS | 44 automated correctness tests |
-| 2.12 | VERIFIED | Acquisition script and documentation finalized; Git synchronization pending |
-
-## Verified measurements
-
-- 300 completed measured inference requests.
-- 53.17 tasks per second standalone throughput.
-- 18.46 ms mean total processing time.
-- 39.59 ms P95 processing time.
-- 41.56 ms P99 processing time.
-- 2.45 ms mean neural network inference time.
-- 44 automated tests passed.
-- Zero failed tests.
-- Windows and Linux top-five prediction consistency verified.
-
-## Current limitations
-
-The benchmark uses three unique images and one sequential CPU inference engine. Results are preliminary and do not establish general classification accuracy or distributed scalability.
-
-Third-party asset redistribution conditions remain under review.
-
-## Next phase
-
-Phase 3 - Distributed execution baseline.
-
-Planned components include RabbitMQ, coordinator services, XML-RPC control operations, independent workers and end-to-end asynchronous task execution.
+Remaining limitations: heartbeat timeout, manual worker recovery after broker disconnect, unbounded disk history, single physical host and single coordinator/broker, limited workload and no exact wire measurement. See FINAL_AUDIT.md and FAILURE_MODEL.md.

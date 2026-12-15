@@ -36,3 +36,7 @@ In the audit environment: Python syntax compilation succeeded; all 19 persistenc
 ## Remaining documentation work
 
 README and original design documents predate much of the implementation. Synchronize actual behavior, run instructions, evidence paths, dependency versions and limitations before release. Keep the proposal as a historical design document. Third-party assets remain separately acquired using checksums; redistribution rights require review. No new scheduling benchmark is required for this narrow patch if local prediction regression and live smoke checks pass.
+
+## Local acceptance - December 15, 2026
+
+Committed and pushed as `d9c49c2`. Compileall, pip check, Docker Compose config and image build passed; 65 tests passed in 1.36 s; adaptive smoke 12/12 with worker distribution 5/7. Final snapshot 5,603 records, 5,602 completed, one intentionally failed, no unfinished tasks. Coordinator sampled 64.37 MiB/512 MiB after recreation. One worker temporarily offline in immediate metrics; later both online, same sessions, both logs show heartbeat timeout. Cause unresolved. Final screenshot captures both online. No new V2.1 performance benchmark claimed. Source freeze applies to application files; documentation/report preparation continues.

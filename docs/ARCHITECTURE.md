@@ -1,44 +1,27 @@
-# Architecture V1.0
+# Implemented architecture - V2.1
 
-Proposed, not implemented. One coordinator, one RabbitMQ broker, three default workers on a private Docker network. Scale to one, two and four workers in experiments.
-
-## Logical model
+Source checkpoint: `d9c49c2`. One coordinator, one RabbitMQ broker, normally two workers; experiments use one, two and four. All run on one physical Razer host under Docker Desktop/WSL2.
 
 ```mermaid
-flowchart TD
- C[Client / dashboard] --> A[Coordinator REST API]
- A --> S[Scheduler and task manager]
- S --> D[(SQLite state and outbox)]
- D --> P[Outbox publisher]
- P --> B[RabbitMQ task exchange]
- B --> W1[Worker 1]
- B --> W2[Worker 2]
- B --> W3[Worker 3]
- W1 --> R[Result queue]
+flowchart LR
+ C[HTTP client / dashboard] --> A[FastAPI coordinator]
+ A --> D[(SQLite tasks, outbox, events)]
+ A --> B[Durable direct exchange]
+ B --> Q1[Session queue 1]
+ B --> Q2[Session queue 2]
+ Q1 --> W1[CPU inference worker 1]
+ Q2 --> W2[CPU inference worker 2]
+ W1 --> R[Durable result queue]
  W2 --> R
- W3 --> R
- R --> S
- W1 -. XML-RPC .-> S
- W2 -. XML-RPC .-> S
- W3 -. XML-RPC .-> S
+ R --> A
+ W1 -. XML-RPC .-> A
+ W2 -. XML-RPC .-> A
 ```
 
-## Responsibilities
+Coordinator is sole SQLite owner; a shared reentrant lock protects state operations. HTTP admission persists raw input encoded in Base64. Scheduler reserves worker capacity and writes dispatch intent and event atomically. A broker thread performs recovery, scheduling, confirmed publication and result consumption. Registry is in memory, rebuilt by worker registration after restart. SQLite uses WAL and FULL synchronous mode; V2 indexes status and finish time, retrieves individual task bodies and bounds outbox reads to eight. Tables are tasks, outbox and events, not separate worker or attempt tables.
 
-Coordinator is the sole database owner. Its REST API accepts and retrieves tasks; XML-RPC handles membership and claims; scheduler reserves capacity atomically; recovery invalidates attempts; result consumer validates and commits; outbox publisher checks routing and confirmation. Workers own local model replicas, one execution slot each, independent heartbeat activity and logical clocks. Broker routes to dedicated worker queues. Dashboard polls read-only endpoints.
+Workers have one sequential inference loop, local ONNX CPU model and separate heartbeat thread. Model/input hashes and session identity are checked. They use basic_get with manual acknowledgement; configured prefetch does not itself enforce concurrency for basic_get. Coordinator tracks up to eight outstanding reservations per worker. Dashboard polls authoritative read endpoints.
 
-## Physical model
+Eligibility: online, available reservation capacity, matching pinned model hash for retries. Round-robin uses sorted worker IDs and rotating cursor. Adaptive chooses minimum `(outstanding + 1) * service_ms`, tie-break by worker ID; EWMA alpha 0.25, initial 18.46 ms. Service sample includes decoding, verification and pipeline (including injected delay), excludes result publication. No explicit CPU quota or network cost input.
 
-Single Razer host, WSL2 and Linux containers. Host API bind 127.0.0.1:8080 to internal 8000; RPC 9000 and AMQP 5672 internal only; management 15672 loopback if needed. Ports require final check. Persistent coordinator and broker volumes are project-scoped.
-
-## Scheduling
-
-Round-robin rotates among healthy eligible sessions. Adaptive score = (outstanding + 1) * estimated service time + estimated communication cost. Lowest score wins; deterministic tie-breaking. Update service estimates with EWMA. Define cold-start values and alpha in configuration before benchmarks. Both policies share eligibility and atomic reservations. Proposed outstanding limit 8, prefetch 1, one inference slot. If no worker is eligible, keep task queued until deadline.
-
-## State and data
-
-Tasks, attempts, worker sessions, outbox and events are separate tables. Persist accepted input or an immutable durable input reference so retries can reconstruct it. Task transitions: QUEUED -> DISPATCHED -> RUNNING -> COMPLETED; dispatch or execution failure -> RETRY_PENDING -> QUEUED or FAILED. Terminal states cannot reopen. Use transactionally conditional updates and unique constraints. A task state update and its outgoing message are recorded in one transaction. Publisher confirmation and mandatory routing checks precede marking outbox sent.
-
-## Model and resources
-
-CPU ONNX Runtime and pretrained MobileNetV3 proposed. Exact variant, artifact checksum, label map, preprocessing and licenses pending. One inference thread initially; control inter-op threads and CPU quotas consistently. Docker currently reports 16 CPUs and 7.39 GiB memory; no resource changes required before measurement.
+Host ports: HTTP 127.0.0.1:8080 -> 8000, AMQP 127.0.0.1:5672, management 127.0.0.1:15672. XML-RPC 9000 internal. Project bridge network, named coordinator and broker volumes, read-only models mount. Coordinator and each worker 512 MiB, default 1 CPU; broker 1 GiB, 1 CPU. V2.1 adds 180 s startup grace period. See failure model for limits.
