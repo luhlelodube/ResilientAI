@@ -1,0 +1,878 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{float,lmodern,microtype,amsmath,booktabs,tabularx,array,enumitem,xcolor,graphicx,caption,tikz,hyperref,fancyhdr,listings,titlesec}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\definecolor{navy}{HTML}{17324D}
+\definecolor{teal}{HTML}{176B70}
+\definecolor{muted}{HTML}{526373}
+\definecolor{light}{HTML}{F1F5F6}
+\hypersetup{colorlinks=true,linkcolor=navy,citecolor=teal,urlcolor=teal,pdftitle={ResilientAI - Final Technical Report},pdfauthor={Luhlelo Bonkhe Dube}}
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{teal}}{\thesubsection}{0.6em}{}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+\titlespacing*{\subsection}{0pt}{9pt}{4pt}
+\setlength{\intextsep}{9pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{10pt}
+\setlength{\abovecaptionskip}{4pt}
+\displaywidowpenalty=10000
+\brokenpenalty=10000
+\setlength{\emergencystretch}{1em}
+\setlist{nosep,leftmargin=*}
+\renewcommand{\arraystretch}{1.16}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\widowpenalty=10000\clubpenalty=10000\raggedbottom\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\captionsetup{font=small,labelfont={bf,color=navy},justification=raggedright,singlelinecheck=false}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted} ResilientAI}
+\fancyhead[R]{\small\color{muted} Distributed Systems | Fall 2026}
+\fancyfoot[L]{\footnotesize\color{muted} Final technical report}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,backgroundcolor=\color{light},frame=single,rulecolor=\color{light},showstringspaces=false}
+\newcommand{\fig}[4]{\begin{figure}[!htbp]\centering\includegraphics[width=#2\linewidth]{#1}\caption{#3}\label{#4}\end{figure}}
+\begin{document}
+\begin{titlepage}
+\centering
+{\large\bfseries National Dong Hwa University}\\[2mm]
+Department of Computer Science and Information Engineering\\[29mm]
+{\color{teal}\large\bfseries DISTRIBUTED SYSTEMS TERM PROJECT}\\[7mm]
+{\fontsize{40}{46}\selectfont\bfseries\color{navy} ResilientAI}\\[5mm]
+{\LARGE An Adaptive, Fault-Tolerant Distributed AI Task Scheduling and Execution Framework}\\[10mm]
+{\color{teal}\rule{0.85\linewidth}{0.8pt}}\\[13mm]
+\begin{tabular}{rl}
+Student & Luhlelo Bonkhe Dube\\
+Student ID & 411221323\\
+Course & Distributed Systems\\
+Instructor & Prof. Shiow-yang Wu\\
+Semester & Fall 2026\\
+Report date & December 20, 2026\\
+\end{tabular}
+\vfill
+{\small Source repository: \url{https://github.com/luhlelodube/ResilientAI}}\\[2mm]
+{\small Implementation frozen December 15, 2026}
+\end{titlepage}
+\pagenumbering{roman}
+\section*{Abstract}\addcontentsline{toc}{section}{Abstract}
+When a worker stops responding, the coordinator must decide when to reassign its task and which result to accept if the first worker returns. ResilientAI addresses this problem for image classification. A FastAPI coordinator records each task in SQLite, assigns it through RabbitMQ and checks the worker's identity and attempt number before accepting a result. Workers use XML-RPC to claim tasks and renew leases.
+
+On a single Windows host running Linux containers, 71 benchmark runs covered 5,310 requests. The main comparison used 3,240 requests across 36 V2 runs. Two adaptive workers sharing one CPU achieved the highest mean throughput, 11.38 tasks/s. With unequal CPU quotas, the adaptive scheduler sent 183 of 270 requests to the faster worker, compared with 135 under round-robin. Throughput rose by 1.5\%, while P95 client latency rose by 6.8\%.
+
+The recovery tests showed how a replacement worker could finish a task while the coordinator rejected the original attempt's late result. A separate memory failure led to a change in how the coordinator loads task history. The revised system retained 1,964 records and recovered five unfinished tasks.
+
+\textbf{Keywords:} Distributed inference, scheduling, fault recovery, RabbitMQ, Lamport clocks.
+
+\setcounter{tocdepth}{1}\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\section{Introduction}
+\subsection{Background and problem}
+A worker can finish classifying an image and lose contact before the coordinator receives its result. Waiting indefinitely delays the client. Reassigning the image risks receiving two predictions for the same request. ResilientAI separates the identity of a task from the identity of each attempt so that the coordinator can resolve this ambiguity.
+
+The project applies communication, coordination and recovery concepts from the course \cite{course}. MobileNetV3 runs on each worker. Its short inference time makes the cost of coordinating requests especially visible.
+
+\subsection{Aim and objectives}
+The aim is to design, implement and evaluate a distributed AI execution framework:
+\begin{enumerate}
+\item Establish independent network-connected coordinator, broker and worker processes.
+\item Combine remote procedure calls with asynchronous message-oriented middleware.
+\item Execute real AI inference and compare round-robin with adaptive scheduling.
+\item Support dynamic membership, durable task state, retries and stale-result protection.
+\item Trace distributed events using logical clocks and expose live runtime state.
+\item Evaluate correctness, resource allocation, end-to-end performance and selected fault scenarios.
+\end{enumerate}
+
+\subsection{Research questions}
+The questions follow the original proposal \cite{proposal}; answers are synthesized in Section~\ref{sec:discussion}.
+\begin{enumerate}[label=RQ\arabic*.]
+\item How does distributed inference compare with standalone local inference?
+\item How does worker count affect performance and resource utilization?
+\item Does adaptive scheduling improve allocation or performance relative to round-robin under homogeneous and heterogeneous resources?
+\item To what extent can unfinished tasks recover after worker failures?
+\item How do communication, serialization and reliability mechanisms contribute to execution cost?
+\item Can logical clocks, attempt identifiers and atomic transitions support consistent, traceable task management?
+\end{enumerate}
+
+\subsection{Contribution and scope}
+Each worker holds a complete model replica and processes a separate request. All containers share one physical machine. The experiments therefore cover process failures and resource limits within a host.
+
+\clearpage
+\section{Theoretical foundations}
+\subsection{Architecture and concurrency}
+Clients submit tasks to a central coordinator. Workers run in separate address spaces and exchange messages over a Docker network. Stopping one container interrupts its work while the other processes can continue.
+
+Several tasks can be outstanding even when only one CPU is available. To distinguish concurrency from extra processing capacity, one experiment splits a fixed CPU quota among workers and another gives each worker a full CPU.
+
+\subsection{Direct and indirect communication}
+RPC provides synchronous request-reply semantics resembling a local operation, but a timeout can leave its outcome uncertain. ResilientAI uses XML-RPC for membership and ownership. RabbitMQ provides asynchronous assignment and result queues, so clients need not hold a connection open throughout computation. Publisher confirms establish broker acceptance of publication; consumer acknowledgements confirm delivery processing. They cover distinct links and neither alone establishes exactly-once application execution \cite{rabbit}.
+
+\subsection{Failure model and logical clocks}
+Timeouts indicate suspected unavailability, not proof of a crash; retries may overlap a previous physical execution. The prototype assumes crash/omission failures and delays, not malicious or Byzantine nodes.
+
+Lamport's happened-before relation defines a partial causal order of local events, sends and receives \cite{lamport}. A counter increments locally and on send; on receiving a message with value $c_m$, the receiver updates
+\[
+C \gets \max(C,c_m)+1.
+\]
+If event $a$ happened before event $b$, a correctly instrumented clock gives $C(a)<C(b)$; the converse is not guaranteed. Logical timestamps are not elapsed time.
+
+\subsection{AI workload}
+MobileNetV3 was designed for efficient inference \cite{mobilenet}. Each worker runs the same FP32 MobileNetV3-Small-075 model on the CPU. Keeping the model and images fixed makes it possible to compare scheduling policies against the same classification task.
+
+\clearpage
+\section{Implemented system architecture}
+The coordinator maintains the authoritative task state in a local SQLite database.
+Clients submit images and poll for results over HTTP. Workers use XML-RPC to
+register, send heartbeats, claim tasks and renew leases. RabbitMQ carries
+task assignments and inference results.
+
+\begin{figure}[H]
+\centering
+\resizebox{.97\linewidth}{!}{%
+\begin{tikzpicture}[
+  font=\small, >=Latex,
+  box/.style={draw=navy, rounded corners=2pt, fill=navy!5,
+    align=center, minimum height=10mm, inner sep=5pt},
+  wk/.style={box, draw=teal, fill=teal!7, minimum width=32mm},
+  data/.style={->, thick, navy},
+  rpc/.style={<->, thick, dashed, teal},
+  tag/.style={font=\footnotesize, text=navy, fill=white, inner sep=2pt}
+]
+\node[box,minimum width=55mm] (client) at (0,0) {HTTP client / dashboard};
+\node[box,minimum width=80mm] (coord) at (0,-2)
+  {FastAPI coordinator\\Scheduler, registry, recovery and RPC};
+\node[box,minimum width=43mm] (db) at (7,-2)
+  {SQLite (WAL)\\Persistent storage\\Tasks, outbox and events};
+
+% Broker boundary and session-specific routing
+\draw[navy!55,rounded corners=5pt,fill=navy!2]
+  (-4.3,-3.8) rectangle (9.4,-7.4);
+\node[anchor=west,font=\small\bfseries,text=navy,fill=white]
+  at (-4,-3.8) {RabbitMQ};
+\node[box,minimum width=72mm] (ex) at (0,-4.85)
+  {Durable direct exchange};
+\node[box,minimum width=32mm] (qa) at (-2,-6.55) {Session queue A};
+\node[box,minimum width=32mm] (qb) at (2,-6.55) {Session queue B};
+\node[box,minimum width=37mm] (res) at (7,-6.55) {Durable result queue};
+
+% One shared control path represents each worker's independent RPC calls.
+\draw[teal!65,rounded corners=5pt,fill=teal!2]
+  (-4.3,-8.05) rectangle (4.3,-10);
+\node[anchor=center,font=\small\bfseries,text=teal,fill=white]
+  at (0,-8.05) {Workers};
+\node[wk] (wa) at (-2,-9.1) {Worker A\\ONNX CPU};
+\node[wk] (wb) at (2,-9.1) {Worker B\\ONNX CPU};
+
+\draw[<->,thick,navy] (client) -- node[tag,right]{HTTP} (coord);
+\draw[<->,thick,navy] (coord) -- (db);
+\draw[data] (coord.south) -- node[tag,pos=.35,left]{AMQP assignments} (ex.north);
+\draw[data] (ex.south) -- ++(0,-.32) -| (qa.north);
+\draw[data] (ex.south) -- ++(0,-.32) -| (qb.north);
+\draw[data] (qa) -- (wa);
+\draw[data] (qb) -- (wb);
+\draw[data] (wb.east) -| (res.south);
+\draw[data] (wa.south) -- (-2,-10.5) -| ([xshift=9mm]res.south);
+\draw[data] (res.north) -- (7,-3.32)
+  -- node[tag,above]{AMQP results} (3,-3.32) -- ([xshift=30mm]coord.south);
+\draw[rpc] (-4.3,-9.1) -- (-5.1,-9.1)
+  -- node[tag,rotate=90,text=teal]{XML-RPC control} (-5.1,-2) -- (coord.west);
+\end{tikzpicture}%
+}
+\caption{RabbitMQ routes each assignment to a queue bound to the selected
+worker session. Both workers publish to the same result queue. The dashed
+line represents independent XML-RPC calls from each worker. The deployment
+can scale beyond the two workers shown.}
+\label{fig:arch}
+\end{figure}
+\begin{tabularx}{\linewidth}{@{}p{32mm}Y@{}}\toprule
+Component & Responsibility\\\midrule
+Coordinator & Admission, membership, scheduling, recovery, validation and metrics.\\
+RabbitMQ & Direct routing, durable per-session assignment and result queues.\\
+Workers & Independent model replica and sequential inference loop; heartbeat thread.\\
+SQLite & Persistent tasks, transactional outbox and event journal.\\
+Dashboard & Read-only polling of scheduler, metrics, workers and recent events.\\
+Benchmark client & Concurrent submission, polling, correctness validation and timing.\\\bottomrule
+\end{tabularx}
+\clearpage
+\section{System implementation}
+\subsection{Inference pipeline and verified assets}
+The Renesas ONNX distribution of the timm MobileNetV3-Small-075 checkpoint (revision 156f668) contains an 8,192,596-byte FP32 model, ONNX opset 11, input shape $1\times3\times224\times224$ and output shape $1\times1000$ \cite{model,repo}. The graph already includes Softmax, so a second activation is not applied.
+
+\begin{tabularx}{\linewidth}{@{}p{39mm}Y@{}}\toprule
+Stage & Actual operation\\\midrule
+Integrity & SHA-256 validation of weights and 1,000 class labels; workload hashes.\\
+Input limits & Nonempty bytes; HTTP 10 MiB, standalone 20 MiB; original and resized 20-million-pixel limits in V2.1.0.\\
+Preprocessing & RGB conversion (including grayscale and RGBA), bicubic short edge 256, center crop $224\times224$, scale and ImageNet normalize, float32 NCHW.\\
+Inference & Reusable CPUExecutionProvider session; one intra-op and one inter-op thread.\\
+Output & Ranked top-$k$, probabilities, hashes and processing-stage times.\\\bottomrule
+\end{tabularx}
+
+Three fixed images were checked against the workload manifest: dog.jpg (Samoyed), cat.jpg (Egyptian cat), and parrots.png (macaw). Windows/Linux inference agreed on top-five class IDs and probabilities within relative tolerance $10^{-6}$ and absolute tolerance $10^{-7}$. This is regression evidence, not a representative accuracy benchmark. Assets and labels are acquired separately using pinned hashes; redistribution rights remain under review \cite{assets}.
+
+\subsection{Admission and worker control}
+\texttt{POST /tasks} accepts raw image bytes, request ID and top-$k$ (1-1000). HTTP 202 returns a task ID after persistence; an identical request ID, payload hash and top-$k$ maps to the existing task, while conflicting reuse returns 409. Image decoding occurs at the worker. Polling \texttt{GET /tasks/\{task\_id\}} returns state and results without stored image bytes.
+\begin{table}[!htbp]\caption{Internal XML-RPC operations, port 9000.}
+\begin{tabularx}{\linewidth}{@{}p{31mm}Y@{}}\toprule
+Operation & Meaning\\\midrule
+\texttt{register} & Register or refresh worker session and model hash; conflicting online session refused.\\
+\texttt{heartbeat} & Refresh monotonic last-seen time.\\
+\texttt{claim} & Match task, worker, session and attempt; move dispatched to running.\\
+\texttt{renew} & Extend matching running attempt's lease.\\\bottomrule
+\end{tabularx}\end{table}
+
+\paragraph{Uncertain claim outcomes.}
+If the coordinator accepts a claim but the reply is lost, the worker requeues the message. A second claim fails because the attempt is already running. The worker acknowledges the redelivery and the task can wait for lease expiry before another attempt begins.
+\clearpage
+\subsection{Asynchronous messaging and transactional outbox}
+RabbitMQ uses the session UUID to route each assignment through \texttt{resilientai.tasks.v1}. Each worker fetches tasks from its own queue. It sends predictions to the shared queue \texttt{resilientai.results.v1}. Messages carry task, attempt, worker and session IDs, hashes and a logical clock.
+
+\begin{figure}[H]
+\centering
+\resizebox{.98\linewidth}{!}{%
+\begin{tikzpicture}[
+    font=\small,
+    >=Latex,
+    actor/.style={
+        draw=navy,
+        fill=light,
+        rounded corners=2pt,
+        minimum width=26mm,
+        minimum height=8mm,
+        font=\small\bfseries,
+        align=center
+    },
+    msg/.style={
+        ->,
+        thick,
+        navy
+    },
+    reply/.style={
+        ->,
+        thick,
+        dashed,
+        teal
+    },
+    lab/.style={
+        above=1pt,
+        font=\footnotesize,
+        fill=white,
+        inner sep=1.5pt
+    },
+    phase/.style={
+        fill=navy!7,
+        text=navy,
+        anchor=west,
+        minimum width=17.6cm,
+        minimum height=5.5mm,
+        text width=17.1cm,
+        align=left,
+        font=\footnotesize\bfseries
+    },
+    processing/.style={
+        draw=teal,
+        fill=teal!10,
+        rounded corners=2pt,
+        minimum width=28mm,
+        minimum height=7mm,
+        font=\footnotesize\bfseries,
+        text=teal,
+        align=center
+    }
+]
+
+% Participants and lifelines
+\foreach \x/\who in {
+    0/Client,
+    4/Coordinator,
+    8/SQLite,
+    11/RabbitMQ,
+    15/Worker
+}{
+    \node[actor] at (\x,0) {\who};
+    \draw[dashed,muted!65]
+        (\x,-.4) -- (\x,-17.5);
+}
+
+% Phase 1: Task submission
+\node[phase] at (-1.3,-.9)
+    {1. Task submission};
+
+\draw[msg]
+    (0,-1.7)
+    -- node[lab]{POST /tasks}
+    (4,-1.7);
+
+\draw[msg]
+    (4,-2.35)
+    -- node[lab]{Persist queued task}
+    (8,-2.35);
+
+\draw[reply]
+    (4,-3.0)
+    -- node[lab]{202 Accepted + task ID}
+    (0,-3.0);
+
+% Phase 2: Scheduling and dispatch
+\node[phase] at (-1.3,-3.6)
+    {2. Scheduling and dispatch};
+
+\draw[msg]
+    (4,-4.4)
+    -- node[lab]{Save attempt + outbox}
+    (8,-4.4);
+
+\draw[msg]
+    (4,-5.05)
+    -- node[lab]{Publish assignment}
+    (11,-5.05);
+
+\draw[reply]
+    (11,-5.7)
+    -- node[lab]{Confirm assignment publication}
+    (4,-5.7);
+
+\draw[msg]
+    (15,-6.35)
+    -- node[lab]{Fetch assignment}
+    (11,-6.35);
+
+\draw[reply]
+    (11,-7.0)
+    -- node[lab]{Deliver assignment}
+    (15,-7.0);
+
+% Phase 3: Worker execution
+\node[phase] at (-1.3,-7.6)
+    {3. Worker execution};
+
+\draw[msg]
+    (15,-8.4)
+    -- node[lab]{Claim attempt via XML-RPC}
+    (4,-8.4);
+
+\draw[reply]
+    (4,-9.05)
+    -- node[lab]{Ownership accepted}
+    (15,-9.05);
+
+\node[processing] at (15,-9.75)
+    {ONNX inference};
+
+\draw[msg]
+    (15,-10.65)
+    -- node[lab]{Publish result}
+    (11,-10.65);
+
+\draw[reply]
+    (11,-11.3)
+    -- node[lab]{Confirm publication}
+    (15,-11.3);
+
+\draw[reply]
+    (15,-11.95)
+    -- node[lab]{ACK assignment}
+    (11,-11.95);
+
+% Phase 4: Result validation and completion
+\node[phase] at (-1.3,-12.55)
+    {4. Result validation and completion};
+
+\draw[msg]
+    (4,-13.35)
+    -- node[lab]{Fetch result}
+    (11,-13.35);
+
+\draw[reply]
+    (11,-14.0)
+    -- node[lab]{Deliver result}
+    (4,-14.0);
+
+\draw[msg]
+    (4,-14.65)
+    -- node[lab]{Commit validated result}
+    (8,-14.65);
+
+\draw[reply]
+    (4,-15.3)
+    -- node[lab]{ACK result}
+    (11,-15.3);
+
+% Phase 5: Result retrieval
+\node[phase] at (-1.3,-15.9)
+    {5. Result retrieval};
+
+\draw[msg]
+    (0,-16.7)
+    -- node[lab]{GET /tasks/\{task\_id\}}
+    (4,-16.7);
+
+\draw[reply]
+    (4,-17.35)
+    -- node[lab]{200 OK + prediction}
+    (0,-17.35);
+
+% Legend
+\draw[msg] (1.5,-18.1) -- (2.7,-18.1);
+\node[anchor=west,font=\footnotesize]
+    at (2.85,-18.1) {Request or publication};
+
+\draw[reply] (8,-18.1) -- (9.2,-18.1);
+\node[anchor=west,font=\footnotesize]
+    at (9.35,-18.1) {Response or acknowledgment};
+
+\end{tikzpicture}%
+}
+\caption{One successful request. The worker acknowledges the assignment after the broker confirms result publication. The coordinator can fetch the result independently of that acknowledgment. Only the final client poll is shown.}
+
+\label{fig:sequence}
+\end{figure}
+
+SQLite saves the assignment, event and outbox entry in one transaction. The coordinator clears the entry after RabbitMQ confirms publication. A crash between those steps can cause a second publication. Claim checks and result validation limit which attempt can commit. SQLite uses WAL with full synchronization. The coordinator reads at most eight outbox entries at a time.\clearpage
+
+\subsection{Scheduling and dynamic membership}
+Each online worker can reserve up to eight tasks but runs one inference at a time. The coordinator filters workers by capacity and model hash. Round-robin rotates through eligible worker IDs in sorted order. The adaptive scheduler estimates how long each worker would take to finish the new task.
+\[
+i^*=\arg\min_{i\in\mathcal E}(q_i+1)\hat{s}_i,\qquad
+\hat{s}_i\gets(1-\alpha)\hat{s}_i+\alpha s_i,\quad \alpha=0.25.
+\]
+Here $q_i$ counts outstanding reservations and $\hat{s}_i$ estimates service time, initially 18.46 ms. The sample $s_i$ includes decoding, verification, inference and any injected delay, excluding result publication. With two reservations at 20 ms each, a worker scores 60 ms and wins over an idle worker at 80 ms. Worker ID breaks ties.
+
+Workers send heartbeats every two seconds. After ten seconds without one, the coordinator treats the worker as offline. A delayed response can also trigger this decision.
+
+\section{Fault tolerance and coordination}
+\subsection{Task lifecycle and fencing}
+A task keeps its ID across retries. Dispatch assigns a new attempt UUID, binds it to a worker session and starts a 30-second lease. Claiming the task resets the lease. Only the running attempt receives renewals, so a long queue wait can exhaust a lease before execution starts.
+
+\begin{figure}[H]\centering\resizebox{.97\linewidth}{!}{\begin{tikzpicture}[font=\small,>=Latex,
+s/.style={draw=navy,fill=navy!5,rounded corners=3pt,minimum width=26mm,minimum height=9mm,align=center},t/.style={s,draw=teal,fill=teal!9},a/.style={->,thick,navy}]
+\node[s] (q) at (0,0) {Queued};\node[s] (d) at (4,0) {Dispatched};
+\node[s] (r) at (8,0) {Running};\node[t] (c) at (12,0) {Completed};
+\node[s] (p) at (0,-2.4) {Retry pending};
+\node[s,dashed] (l) at (6,-2.4) {Attempt lost};
+\node[t] (f) at (12,-2.4) {Failed};
+\draw[a] (q)--node[above,font=\scriptsize]{reserve}(d);
+\draw[a] (d)--node[above,font=\scriptsize]{claim}(r);
+\draw[a] (r)--node[above,font=\scriptsize]{success}(c);
+\draw[a] (d.south)--(l.north west);
+\draw[a] (r.south)--(l.north east);
+\draw[a] (l)--node[below,font=\scriptsize]{attempts remain}(p);
+\draw[a] (p.north)--node[above,sloped,font=\scriptsize]{redispatch}(d.south west);
+\draw[a] (l)--node[below,font=\scriptsize]{budget exhausted}(f);
+\draw[a] (r.south east)--node[above,sloped,font=\scriptsize]{inference error}(f.north);
+\end{tikzpicture}}
+\caption{Logical states and recovery transitions. Three attempts maximum; accepted completed/failed states are terminal.}\label{fig:states}
+\end{figure}
+
+The recovery scan invalidates lost attempts. Up to three attempts are allowed. An inference error ends the task immediately. A restart invalidates active attempts, while waiting for an initial assignment consumes no retries.
+
+The coordinator accepts a result only for the running attempt with matching task, worker, session and attempt IDs. Success also requires matching input and model hashes. This lets the coordinator accept one success even if several workers executed the task.
+
+\clearpage
+\subsection{Observed recovery and logical clock trace}
+Task messages and selected control operations carry Lamport clocks. Durable coordinator events record task/attempt information, while worker logs trace relevant messages. Restart restores the latest durable coordinator event clock. Not every RPC carries a clock, and rejected claims may increment an unjournaled counter. Thus the journal is a selected causal trace rather than an exhaustive global event history.
+
+The Phase 5/6 event journal records a task originally assigned to worker A and then reassigned to worker B. Table~\ref{tab:trace} gives the observed order.
+\begin{table}[!htbp]\caption{Selected Phase 5/6 events for one recovered task. Clock units are logical, not milliseconds.}\label{tab:trace}
+\begin{tabularx}{\linewidth}{@{}rrp{38mm}Y@{}}\toprule
+ID & Clock & Event & Interpretation\\\midrule
+3 & 4 & submitted & Task persisted.\\
+4 & 5 & dispatched & First attempt assigned to A.\\
+5 & 6 & publish\_confirmed & Broker acceptance.\\
+6 & 7 & claimed & A accepts (remote clock 6).\\
+7 & 8 & attempt\_lost & Old attempt invalidated.\\
+8 & 9 & dispatched & Fresh attempt assigned to B.\\
+9 & 10 & publish\_confirmed & Replacement published.\\
+10 & 11 & claimed & B accepts (remote clock 10).\\
+11-12 & 12-13 & lease\_renewed & Replacement remains active.\\
+13 & 14 & result\_committed & Replacement accepted (remote clock 13).\\
+14 & 15 & result\_rejected & Stale first attempt rejected.\\\bottomrule
+\end{tabularx}\end{table}
+The trace supports one accepted terminal result and rejection of an obsolete attempt; it does not prove the first attempt never executed. The latest validation window of 1,000 coordinator events had strictly increasing clocks, and all 392 checked events with remote clocks satisfied the receive inequality \cite{analysis}.
+
+\subsection{Coordinator memory failure and recovery}
+During a fixed-CPU run, the V1 coordinator reached its 512 MiB limit and was killed. It had kept historical images in memory as Base64 strings. V2 looks up tasks by indexed status and loads individual records as needed. After the change, the coordinator retained 1,964 records and recovered five unfinished tasks. The incomplete run was excluded from the benchmark totals.
+
+V2.1.0 added a pixel limit after resizing to handle extreme aspect ratios and a 180-second startup grace period for database migration. The coordinator memory limit remained at 512 MiB.
+\clearpage
+\section{Experimental methodology}
+\subsection{Test platform}
+All tests ran on one Razer Blade 14 (2022) physical host under WSL2-backed Docker Desktop. The GPU was not used. This is logical distribution with isolated processes, not physical multi-host scaling.
+\begin{table}[!htbp]\caption{Verified environment and key software versions.}
+\begin{tabularx}{\linewidth}{@{}p{42mm}Y@{}}\toprule
+Item & Configuration\\\midrule
+Host CPU / RAM & AMD Ryzen 9 6900HX, 8 cores/16 threads, 16 GB installed\\
+Host OS & Windows 11 Home x64, build 26300; WSL2\\
+Docker allocation & 16 logical CPUs; 7.39 GiB memory\\
+Docker & Desktop 4.52.0; Engine 29.0.1; Compose 2.40.3-desktop.1\\
+Inference software & Python 3.12; ONNX Runtime 1.32.0; ONNX 1.23.2; NumPy 2.5.5; Pillow 13.0.0\\
+Communication & FastAPI 0.115.12; Uvicorn 0.34.2; Pika 1.3.2; RabbitMQ 4.4.1-management\\
+Resource limits & Coordinator 1 CPU/512 MiB; broker 1 CPU/1 GiB; each worker 512 MiB; CPU quotas varied\\
+Analysis & Matplotlib 3.11.2; preserved JSON and CSV evidence\\\bottomrule
+\end{tabularx}\end{table}
+\subsection{Controls and configurations}
+Each request classifies one of three fixed images with verified hash. Standalone: 300 measured sequential requests after 30 warm-ups. The distributed runner checks unique logical IDs, reference class IDs, input/model hashes and probability agreement, and records times and body lengths. Recorded formal benchmark attempts all succeeded on attempt one.
+
+The final controlled V2 experiments used 90 measured requests/run, client concurrency 16 and three repetitions per policy/configuration. Warm-ups were $\max(3,3w)$ per invocation for $w$ workers. CPU quotas were verified using Docker inspect.
+\begin{itemize}
+\item \textbf{Fixed total CPU:} 1, 2 and 4 workers with aggregate worker quota 1 CPU (1, 0.5 and 0.25 CPU each).
+\item \textbf{Homogeneous:} one CPU per worker, 2 and 4 workers compared against the equivalent one-worker fixed-CPU baseline. Total worker CPU and memory increase.
+\item \textbf{Heterogeneous:} two workers with 0.25 and 1 CPU quotas, compared across policies.
+\end{itemize}
+The fixed-CPU scenario controls worker CPU total, not total memory, coordinator/broker/client usage or host-wide capacity.
+
+\clearpage
+\subsection{Run inventory and revision separation}
+\begin{table}[!htbp]\caption{Formal measured distributed benchmark inventory. Warm-ups, initial smoke and fault tests excluded.}\label{tab:inventory}
+\begin{tabularx}{\linewidth}{@{}Yrr@{}}\toprule
+Dataset & Runs & Requests\\\midrule
+V1 homogeneous (30 measured/run; concurrency 8) & 18 & 540\\
+V1 heterogeneous & 6 & 540\\
+V1 fixed total CPU (completed runs before failure) & 8 & 720\\
+V2 memory stress validation & 3 & 270\\
+V2 fixed total CPU & 18 & 1,620\\
+V2 homogeneous and heterogeneous & 18 & 1,620\\\midrule
+\textbf{Total formal} & \textbf{71} & \textbf{5,310}\\
+\textbf{Final controlled V2 subset} & \textbf{36} & \textbf{3,240}\\\bottomrule
+\end{tabularx}\end{table}
+The initial 30-task smoke run is excluded. V1 kept task history in memory, while V2 queried SQLite. The main comparison uses only the 36 controlled V2 runs. V2.1.0 received regression and live checks without a new performance benchmark. The application commit was \texttt{d9c49c2}, followed by the release commit \texttt{18cd789} tagged \texttt{v2.1.0}.
+
+\subsection{Metrics and analysis}
+For measured run $r$ with $N_r$ completed tasks and elapsed client time $T_r$,
+\[
+X_r=\frac{N_r}{T_r},\quad \bar X=\frac{1}{3}\sum_{r=1}^{3}X_r,\quad
+s=\sqrt{\frac{\sum_r(X_r-\bar X)^2}{2}}.
+\]
+Throughput $X$ is tasks/s; $s$ is sample standard deviation across three runs. Mean client duration and P95/P99 are calculated over pooled task durations (270 per configuration), not averaged run percentiles. Client latency includes submission and polling, coordinator completion is lifecycle duration, and worker pipeline time excludes communication. For $w$ workers the throughput ratio to the corresponding one-worker policy is $S_w=\bar X_w/\bar X_1$, not a pure model-compute speedup.
+
+The client records HTTP body sizes and poll counts. An image of $n$ bytes requires $4\lceil n/3\rceil$ Base64 bytes. The totals exclude protocol framing and retransmissions. The plots and tables use the archived measurements \cite{analysis}. Each configuration ran three times in a fixed sequence. The comparisons are descriptive because run order and host load could affect them.
+
+\clearpage
+\section{Experimental results}
+\subsection{Correctness and standalone reference}
+All 44 initial inference checks passed. Windows and Linux workers returned the same five highest-ranked classes in the same order for each image.
+\begin{table}[!htbp]\caption{Standalone CPU baseline: 300 sequential measured requests.}
+\begin{tabularx}{\linewidth}{@{}Yr@{}}\toprule
+Metric & Value\\\midrule
+Throughput & 53.17 tasks/s\\
+Mean total processing & 18.46 ms\\
+P95 / P99 processing & 39.59 / 41.56 ms\\
+Mean neural network inference & 2.45 ms\\\bottomrule
+\end{tabularx}\end{table}
+Distributed end-to-end throughput was markedly lower. Short computation relative to serialization, scheduling, persistence, routing and HTTP polling provides a plausible explanation. Timing scope and concurrency differ, however, so the standalone/distributed gap is not a direct measure of network overhead.
+
+\subsection{Fixed total CPU scaling}
+\fig{figures/fixed_cpu_throughput.pdf}{0.80}{Final V2 fixed-CPU throughput, three runs per configuration; error bars are sample standard deviations. Total worker quota is one CPU.}{fig:fixedcpu}
+Two adaptive workers achieved 11.38 tasks/s, about 1.05 times the single-worker rate of 10.86. Four workers fell to 10.72 tasks/s. As each worker's CPU share shrank, average pipeline time rose from 19.83 ms with one worker to 39.31 ms with four. Round-robin also peaked at two workers, with 11.09 tasks/s.
+
+\clearpage
+\subsection{Homogeneous scaling}
+\fig{figures/homogeneous_throughput.pdf}{0.81}{Final V2 homogeneous throughput: one CPU per worker. One-worker fixed-CPU baseline reused, not a separate sample; error bars are sample SDs.}{fig:homogeneous}
+With one CPU per worker, round-robin throughput rose from 10.82 to 11.01 tasks/s between one and four workers. That difference of 0.19 tasks/s is smaller than the one-worker sample SD of 0.28 tasks/s. Adaptive throughput fell from 10.86 to 10.56 tasks/s. Additional CPU capacity brought little benefit for these images.
+
+\subsection{Heterogeneous scheduling}
+\fig{figures/heterogeneous_allocation.pdf}{0.81}{Requests assigned to workers with 0.25 and 1 CPU. Each bar represents 270 requests.}{fig:allocation}
+Round-robin assigned 135 of 270 requests to each worker in both versions. Adaptive scheduling sent 190 requests to the full-CPU worker in V1 and 183 in V2. In V2 its share rose from 50.0\% to 67.8\%. The scheduler inferred the difference from service times without reading CPU quotas.
+\clearpage
+\subsection{Latency and policy trade-offs}
+\begin{table}[H]\caption{V2 results by configuration. Each row pools 270 requests. Throughput is the mean $\pm$ sample SD of three runs. RR denotes round-robin.}\label{tab:results}
+\footnotesize\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}Ylrrrrr@{}}\toprule
+Scenario & Policy & Workers & Tasks/s & Mean ms & P95 ms & P99 ms\\\midrule
+Fixed CPU & Adaptive & 1 & $10.86\pm0.10$ & 1405.91 & 2001.90 & 2341.31\\
+Fixed CPU & Adaptive & 2 & $11.38\pm0.02$ & 1347.96 & 2062.11 & 2182.97\\
+Fixed CPU & Adaptive & 4 & $10.72\pm0.37$ & 1419.83 & 2014.43 & 2680.17\\
+Fixed CPU & RR & 1 & $10.82\pm0.28$ & 1419.66 & 2118.06 & 2396.13\\
+Fixed CPU & RR & 2 & $11.09\pm0.09$ & 1385.37 & 2166.96 & 2409.19\\
+Fixed CPU & RR & 4 & $11.03\pm0.15$ & 1387.39 & 1923.74 & 2325.11\\
+Heterogeneous & Adaptive & 2 & $10.78\pm0.35$ & 1421.35 & 2175.77 & 2541.76\\
+Heterogeneous & RR & 2 & $10.62\pm0.10$ & 1445.85 & 2037.11 & 2532.59\\
+Homogeneous & Adaptive & 2 & $10.62\pm0.50$ & 1437.17 & 2225.68 & 2382.55\\
+Homogeneous & Adaptive & 4 & $10.56\pm0.11$ & 1453.14 & 2018.57 & 2264.12\\
+Homogeneous & RR & 2 & $9.92\pm0.74$ & 1551.38 & 2344.19 & 2757.66\\
+Homogeneous & RR & 4 & $11.01\pm0.18$ & 1396.60 & 1989.81 & 2404.00\\\bottomrule
+\end{tabularx}\end{table}
+\begin{figure}[H]
+\centering
+\resizebox{.98\linewidth}{!}{%
+\begin{tikzpicture}[
+    x=0.0036cm,
+    y=0.55cm,
+    font=\small,
+    bar/.style={fill=blue!65!teal},
+    marker/.style={
+        draw=orange!90!black,
+        fill=orange!90!black,
+        rotate=45
+    },
+    category/.style={
+        font=\small\bfseries,
+        text=navy,
+        anchor=west
+    },
+    rowlabel/.style={
+        font=\small,
+        anchor=east,
+        text=navy
+    }
+]
+
+% Background shading for experimental groups
+\fill[navy!3]
+    (-1300,9.45) rectangle (3050,15.45);
+
+\fill[teal!4]
+    (-1300,5.95) rectangle (3050,7.95);
+
+\fill[navy!3]
+    (-1300,0.45) rectangle (3050,4.45);
+
+% Vertical gridlines and horizontal axis labels
+\foreach \x in {0,500,1000,1500,2000,2500,3000}{
+    \draw[gray!25,thin]
+        (\x,0.3) -- (\x,15.5);
+
+    \node[below,font=\small,text=muted]
+        at (\x,0.15) {\x};
+}
+
+% Main axes
+\draw[navy,thick]
+    (0,0.3) -- (3000,0.3);
+
+\draw[navy,thick]
+    (0,0.3) -- (0,15.5);
+
+% Group headings
+\node[category] at (-1250,16.05)
+    {Fixed total CPU};
+
+\node[category] at (-1250,8.65)
+    {Heterogeneous workers};
+
+\node[category] at (-1250,5.15)
+    {Homogeneous workers};
+
+% Legend
+\fill[bar]
+    (1750,15.88) rectangle (1930,16.22);
+
+\node[anchor=west,font=\small]
+    at (1980,16.05) {P95};
+
+\node[marker,minimum size=5pt,inner sep=0pt]
+    at (2480,16.05) {};
+
+\node[anchor=west,font=\small]
+    at (2560,16.05) {P99};
+
+% Reusable plotting command
+% Arguments: vertical position, label, P95, P99
+\newcommand{\latencyrow}[4]{%
+    \node[rowlabel] at (-60,#1) {#2};
+
+    \fill[bar,rounded corners=0.7pt]
+        (0,{#1-0.24})
+        rectangle
+        (#3,{#1+0.24});
+
+    \node[marker,minimum size=5pt,inner sep=0pt]
+        at (#4,#1) {};
+}
+
+% Fixed total CPU
+\latencyrow{15}{1 worker - Adaptive}{2001.90}{2341.31}
+\latencyrow{14}{2 workers - Adaptive}{2062.11}{2182.97}
+\latencyrow{13}{4 workers - Adaptive}{2014.43}{2680.17}
+
+\latencyrow{12}{1 worker - RR}{2118.06}{2396.13}
+\latencyrow{11}{2 workers - RR}{2166.96}{2409.19}
+\latencyrow{10}{4 workers - RR}{1923.74}{2325.11}
+
+% Heterogeneous workers
+\latencyrow{7.5}{2 workers - Adaptive}{2175.77}{2541.76}
+\latencyrow{6.5}{2 workers - RR}{2037.11}{2532.59}
+
+% Homogeneous workers
+\latencyrow{4}{2 workers - Adaptive}{2225.68}{2382.55}
+\latencyrow{3}{4 workers - Adaptive}{2018.57}{2264.12}
+
+\latencyrow{2}{2 workers - RR}{2344.19}{2757.66}
+\latencyrow{1}{4 workers - RR}{1989.81}{2404.00}
+
+% Horizontal axis title
+\node[font=\small\bfseries,text=navy]
+    at (1500,-0.95)
+    {Pooled client latency (ms)};
+
+\end{tikzpicture}%
+}
+\caption{Pooled client latency by scenario. Bars show P95 and diamonds show P99 across 270 requests per configuration. Lower values indicate shorter waits.}
+
+\label{fig:tail}
+\end{figure}
+With unequal quotas, adaptive throughput rose by 1.5\%, from 10.62 to 10.78 tasks/s. The gap of 0.16 tasks/s was smaller than the adaptive sample SD of 0.35 tasks/s. Mean latency fell by 24.5 ms, but P95 rose from 2,037 to 2,176 ms (6.8\%). The faster average came with longer waits at the tail.
+\clearpage
+\subsection{Communication and execution cost}
+\begin{table}[!htbp]\caption{Application communication quantities: 36 final V2 controlled runs, 3,240 measured requests. MB are decimal.}\label{tab:bytes}
+\begin{tabularx}{\linewidth}{@{}Yrr@{}}\toprule
+Measurement & Total & Approx. MB\\\midrule
+HTTP upload body & 1,125,426,960 bytes & 1,125.43\\
+HTTP response bodies & 27,789,944 bytes & 27.79\\
+Base64 image content (calculated) & 1,500,577,920 bytes & 1,500.58\\
+Status polls & 55,346 & N/A\\\bottomrule
+\end{tabularx}\end{table}
+Encoding the images added about 375.15 MB before JSON fields. Clients made 17.08 status polls per request on average. The calculated Base64 size excludes AMQP framing.
+
+For the fastest configuration, two adaptive workers sharing one CPU, the client spent an average of 446.46 ms submitting a request and another 901.50 ms waiting for the result and polling. Together these accounted for 1,347.96 ms. The coordinator recorded 884.07 ms from task creation to completion. The worker pipeline took 21.74 ms, or 1.6\% of client time. The coordinator and worker measurements overlap the client intervals.
+
+The scheduler reloads active records containing Base64 images under the same lock used by status requests. Metrics also aggregate completed tasks. Timing lock waits and database operations would show whether these shared operations explain the limited scaling.
+
+\subsection{Memory use after the redesign}
+\fig{figures/memory_samples.pdf}{0.73}{Recorded coordinator memory observations, with dashed line marking 512 MiB limit. These are discrete samples, not peak usage or a continuous trace.}{fig:memory}
+All twelve V2 snapshots showed a healthy coordinator. After recreation and the V2.1.0 smoke test, the coordinator used 64.37 MiB. These readings cannot establish peak usage. Completed tasks still retain image data on disk without a retention limit.
+
+\clearpage
+\subsection{Failure recovery and terminal safety}
+\begin{table}[!htbp]\caption{Selected observed fault scenarios. Times are recorded recovery-script durations, not means.}\label{tab:faults}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{37mm}Y>{\raggedright\arraybackslash}p{31mm}@{}}\toprule
+Scenario & Observed outcome & Time / count\\\midrule
+Worker interruption (V1) & Reassigned unfinished work; stale result, restart and idempotence checks exercised. & 13.704 s\\
+Worker interruption (V2) & Same scenario on indexed persistence implementation. & 13.500 s\\
+Coordinator OOM & History retained after correction; unfinished work recovered. & 1,964 records, 5~recovered\\
+No available workers & Accepted task waited, then completed when workers returned. & 26.622 s\\
+Three abrupt terminations & Retry budget exhausted; task stayed failed after workers rejoined. & 36.610 s, 3~attempts\\
+Normal post-fault service & Adaptive smoke completed. & 12/12\\
+Final V2.1.0 smoke & Two workers completed all requests; distribution 5/7. & 12/12\\\bottomrule
+\end{tabularx}\end{table}
+The final database held 5,603 tasks, including warm-ups and fault tests. Of these, 5,602 succeeded and one deliberately exhausted its retry budget. No tasks remained unfinished. The dashboard counted two rejected results across the full history. Table~\ref{tab:trace} follows one of those rejections.
+
+Both workers recovered from heartbeat timeouts without restarting. The cause remains unresolved. The coordinator can reconnect to the broker, but a worker that loses its AMQP connection may need a restart.
+
+\subsection{Monitoring and final regression}
+The 65 V2.1.0 unit tests cover inference, persistence, scheduling and clocks. Separate recovery scripts exercise fencing and retries through the running services. The final live check completed 12 tasks. Appendix~\ref{app:screens} shows the deployment and test evidence.
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,trim=390 0 385 238,clip]{screenshots/01_dashboard_overview.png}
+\caption{Cumulative dashboard counters across all runs on December 15, 2026.}\label{fig:dashboard}\end{figure}
+
+\clearpage
+\section{Discussion}
+\label{sec:discussion}
+\subsection{Answers to the research questions}
+\begin{tabularx}{\linewidth}{@{}p{9mm}Y@{}}\toprule
+RQ & Evidence-based answer\\\midrule
+1 & Standalone throughput 53.17 tasks/s versus best V2 distributed mean 11.38 tasks/s. Different timing scopes preclude attributing the gap purely to networking.\\
+2 & Two adaptive workers gave best fixed-CPU throughput. Adding homogeneous resources did not produce linear end-to-end scaling.\\
+3 & Adaptive shifted allocation toward the full CPU worker (183/270 vs 135/270 in V2), but throughput gains were small and tail latency not uniformly improved.\\
+4 & Worker interruption, coordinator recovery and no-worker experiments recovered unfinished tasks when retry budget and capacity permitted. Three lost attempts caused terminal failure.\\
+5 & In the fastest configuration, submission took 446.46 ms of the 1,347.96 ms average client time. The timings do not isolate network, database and broker costs.\\
+6 & The coordinator accepted the replacement attempt and rejected the late result. The recorded Lamport clocks preserve the order of the selected messages in Table~\ref{tab:trace}.\\\bottomrule
+\end{tabularx}
+
+\subsection{Limitations and threats to validity}
+\begin{itemize}
+\item \textbf{Workload and methodology:} three repeated images measure execution rather than generalization. Three repetitions and nonrandomized sequential order limit statistical inference; database history grows between experiments.
+\item \textbf{Topology and resources:} all processes share one host; no independent physical failure domains. Fixed worker CPU does not mean fixed memory or host usage.
+\item \textbf{Measurements:} timing boundaries differ; application traffic is not complete wire traffic; sampled memory is not peak memory. No direct profiling of all bottlenecks.
+\item \textbf{Availability:} single coordinator/broker; worker reconnection can require manual restoration. Heartbeat false suspicions occurred. Permanent disk loss, host failure and network partitions were not comprehensively tested.
+\item \textbf{Safety and trust:} current-attempt checks and persistence are tested safeguards, not exactly-once execution or consensus. No Byzantine protection or application authentication; local trusted use only.
+\item \textbf{Storage and reproduction:} history has no retention policy; version locks do not pin all package artifact hashes or all distributed transitive dependencies. Third-party redistribution conditions remain under review.
+\end{itemize}
+
+\subsection{Changes from the proposal}
+The scheduler uses measured service time and outstanding work. It omits the communication term in the proposal. The prototype also omits a dead-letter exchange and a global task deadline. The experiments used client concurrency levels of 8 and 16. The proposed tests at 10, 50 and 100 and the full set of malformed-message tests remain open.
+
+\clearpage
+\section{Course alignment}
+Table~\ref{tab:coursemap} connects the lecture topics \cite{course} to specific operations in the system.
+\begin{table}[H]\caption{Lecture-to-implementation mapping.}\label{tab:coursemap}
+\begin{tabularx}{\linewidth}{@{}p{35mm}YY@{}}\toprule
+Lecture & Concepts & Application / evidence\\\midrule
+01 Introduction & Scalability, dependability & Worker scaling, failure recovery\\
+02 Basic Concepts & Middleware, isolated processes & Independent containers\\
+03 Architectural Models & Interaction and failure models & Coordinator-worker architecture\\
+04 Networks & TCP/IP, throughput, latency & Application-level communication measurements\\
+05 Processes & Concurrency, host selection & Worker loops, EWMA scheduler\\
+06 Communication & Message passing, serialization & HTTP, RPC, JSON/Base64\\
+07a RPC & Remote invocation, timeout & Registration, claim, heartbeat, renew\\
+07b RMI & Remote interfaces and binding & Conceptual comparison; no RMI implementation\\
+08 Indirect Communication & Queues, intermediaries, ACKs & Session queues, confirms and ACKs\\
+09 Coordination & Logical clocks, ownership & Lamport journal, attempt fencing\\\bottomrule
+\end{tabularx}\end{table}
+\section{Conclusion and future work}
+Adaptive scheduling changed where work went more than how fast it finished. The full-CPU worker handled 48 more requests than under round-robin in the V2 heterogeneous test. Mean latency improved slightly, while P95 latency increased by about 139 ms.
+
+The recovery trace shows why attempt IDs matter. The replacement worker completed the task, and a late result from the first attempt could no longer change it. The memory incident also exposed the cost of retaining image history in the coordinator process.
+
+The next experiment should separate image bytes from task metadata and measure lock wait time, SQLite writes and polling under randomized run order. Targeted tests should cover lost claim replies, expiry before claim and outbox republication after a crash.
+
+\clearpage
+\phantomsection\addcontentsline{toc}{section}{References}\begin{thebibliography}{12}
+\bibitem{course} S.-y. Wu, \emph{Distributed Systems}, National Dong Hwa University, Fall 2026. Course Information and Lectures 01-09 (including RPC, RMI, Indirect Communication and Coordination).
+\bibitem{lamport} L. Lamport, \emph{Time, clocks, and the ordering of events in a distributed system}, Communications of the ACM, vol. 21, no. 7, pp. 558-565, 1978. DOI: \href{https://doi.org/10.1145/359545.359563}{10.1145/359545.359563}.
+\bibitem{mobilenet} A. Howard et al., \emph{Searching for MobileNetV3}, IEEE/CVF International Conference on Computer Vision (ICCV), 2019. \url{https://arxiv.org/abs/1905.02244}.
+\bibitem{rabbit} RabbitMQ, \emph{Consumer Acknowledgements and Publisher Confirms}, official documentation. \url{https://www.rabbitmq.com/docs/confirms}. Accessed December 20, 2026.
+\bibitem{proposal} L. B. Dube, \emph{ResilientAI Project Proposal V1.0}, NDHU, December 10, 2026. Original proposal retained under \texttt{proposal/} in the project repository.
+\bibitem{repo} L. B. Dube, \emph{ResilientAI: Source Code, Technical Documentation and Experimental Evidence}, version 2.1.0, December 15, 2026. \url{https://github.com/luhlelodube/ResilientAI/tree/v2.1.0}. Application checkpoint d9c49c2; release checkpoint 18cd789.
+\bibitem{analysis} L. B. Dube, \emph{ResilientAI - Consolidated Experimental Analysis}, December 15, 2026. \texttt{results/analysis/ANALYSIS.md}, \texttt{configuration\_summary.csv}, \texttt{validation\_summary.json}, and \texttt{scripts/analyze\_evidence.py}. Evidence checkpoint 78cbede.
+\bibitem{model} Renesas, \emph{MobileNetV3-Small-075-ONNX}, revision 156f668, FP32 artifact from timm. \url{https://huggingface.co/Renesas/MobileNetV3-Small-075-ONNX}. Exact acquisition URL and SHA-256 in \texttt{models/model\_manifest.json}.
+\bibitem{assets} PyTorch Hub and Hugging Face documentation images, sources and input hashes recorded in \texttt{data/workload\_manifest.json}; label sources and checksums in \texttt{models/model\_manifest.json}. Redistribution review pending.
+\end{thebibliography}
+\clearpage
+\appendix
+\section{Reproduction and evidence index}
+\subsection{Local deployment}
+Use a separate evaluation copy so archived files are not overwritten. Full environment, credential and asset acquisition instructions are in the README. Windows PowerShell commands from the checked-out repository, with Docker Desktop running:
+\begin{lstlisting}
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements-windows.lock.txt -r requirements-distributed.txt
+python -m pip check
+python scripts/acquire_assets.py
+python -m pytest tests/unit -q
+# Set up .env from .env.example with a unique local password.
+$env:SCHEDULING_POLICY = 'adaptive'
+$env:TEST_TASK_DELAY_SECONDS = '0'
+docker compose -f compose.yaml -f compose.distributed.yaml config --quiet
+docker compose -f compose.yaml -f compose.distributed.yaml build coordinator
+docker compose -f compose.yaml -f compose.distributed.yaml up -d --scale worker=2 --wait
+Invoke-RestMethod http://localhost:8080/health
+Invoke-RestMethod http://localhost:8080/workers
+\end{lstlisting}
+Wait until two workers are registered online. Dashboard: \url{http://localhost:8080/dashboard}; Swagger: \url{http://localhost:8080/docs}; RabbitMQ: \url{http://localhost:15672/}. Use local credentials; never commit \texttt{.env}. After verifying policy and membership, run a new labeled benchmark:
+\begin{lstlisting}
+python scripts/benchmark_distributed.py --workers 2 --policy adaptive --requests 90 --concurrency 16 --repeat 3 --label reproduction
+docker compose -f compose.yaml -f compose.distributed.yaml stop
+\end{lstlisting}
+Do not remove volumes containing historical evidence. Fresh runs should be labeled separately from archived experiments.
+
+\subsection{Repository evidence map}
+\begin{tabularx}{\linewidth}{@{}p{55mm}Y@{}}\toprule
+Path & Content\\\midrule
+\texttt{src/coordinator}, \texttt{src/worker}, \texttt{src/common} & Coordinator, inference workers, messaging, scheduling and clocks\\
+\texttt{models/model\_manifest.json}, \texttt{data/workload\_manifest.json} & Acquisition and hashes\\
+\texttt{tests/unit/} & Unit regression suite\\
+\texttt{results/phase2/}, \texttt{phase3/}, \texttt{phase4/}, \texttt{phase56/} & Inference, distributed baseline, membership, recovery\\
+\texttt{results/phase8/} & Benchmarks, diagnostics, fault checks and final snapshots\\
+\texttt{results/analysis/}, \texttt{results/figures/} & Consolidated CSVs and figures\\
+\texttt{docs/FINAL\_AUDIT.md} & Audited boundaries and acceptance checks\\\bottomrule
+\end{tabularx}
+\clearpage
+\section{Runtime screenshots}\label{app:screens}
+The following views show the system on December 15, 2026. Selected screenshots are cropped for readability.
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,trim=0 0 1290 0,clip]{screenshots/02_docker_deployment.png}
+\caption{Docker Desktop lists RabbitMQ, the coordinator and two workers.}\label{fig:docker}\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,trim=300 222 265 114,clip]{screenshots/03_fastapi_interface.png}
+\caption{FastAPI endpoints for task submission, status and monitoring. The API title predates the final release.}\label{fig:api}\end{figure}
+\fig{screenshots/07_worker_registry.png}{1}{Two online workers with 5 and 7 session completions, EWMA estimates 20.74 and 23.35 ms.}{fig:workers}
+\clearpage
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,trim=40 455 750 371,clip]{screenshots/04_rabbitmq_queues.png}
+\caption{RabbitMQ result queue and selected session queues. Older queues remain until expiry.}\label{fig:queues}\end{figure}
+\fig{screenshots/06_regression_tests.png}{.78}{Final local regression verification showing 65 passing tests and dependency check.}{fig:tests}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,trim=490 0 120 106,clip]{screenshots/05_lamport_event_journal.png}
+\caption{Recent events in reverse chronological order. The clock column records Lamport timestamps.}\label{fig:journal}\end{figure}
+\end{document}

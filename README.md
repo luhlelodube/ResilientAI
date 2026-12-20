@@ -8,7 +8,7 @@ Author: Luhlelo Bonkhe Dube | Instructor: Prof. Shiow-yang Wu
 
 ## Status
 
-Final audited implementation V2.1, source checkpoint `d9c49c2` (2026-12-15). Application and experimental evaluation complete; report, video and submission remain pending. V1/V2 benchmark evidence is preserved separately from V2.1 smoke verification.
+Final audited implementation V2.1, source checkpoint `d9c49c2` (2026-12-15). Application, experimental evaluation and final technical report complete. V1/V2 benchmark evidence is preserved separately from V2.1 smoke verification.
 
 ResilientAI executes real MobileNetV3-Small-075 CPU inference using independent Docker workers, a FastAPI coordinator, XML-RPC control operations, RabbitMQ task/result messages, indexed SQLite persistence and a read-only dashboard. It supports round-robin and adaptive EWMA scheduling, session/attempt fencing, bounded recovery and Lamport event tracing.
 
@@ -23,6 +23,16 @@ ResilientAI executes real MobileNetV3-Small-075 CPU inference using independent 
 | Completed / deliberately failed | 5,602 / 1 |
 | Highest V2 mean throughput | 11.38 tasks/s (2 adaptive workers, aggregate 1 CPU) |
 | V2 heterogeneous allocation to 1 CPU worker | 183/270 adaptive vs 135/270 RR |
+
+## Final report
+
+- [Final technical report (PDF)](report/ResilientAI_Final_Report.pdf)
+- [LaTeX source](report/main.tex)
+- [Original project proposal](proposal/ResilientAI_Project_Proposal_V1.0.pdf)
+- [Experimental analysis](results/analysis/ANALYSIS.md)
+- [Frozen implementation v2.1.0](https://github.com/luhlelodube/ResilientAI/tree/v2.1.0)
+
+Implementation frozen December 15, 2026.
 
 ## Setup (Windows PowerShell)
 
@@ -100,3 +110,11 @@ Do not use `down -v`, volume removal or global prune unless deliberately discard
 ## Boundaries
 
 Single physical host; central coordinator and broker; no HA, consensus, Byzantine fault protection or exactly-once physical execution. Heartbeat timeouts can temporarily misclassify workers; recovery observed, cause unresolved. Worker AMQP reconnection is not automatic. No database retention policy. Three images do not establish classification accuracy. Application-level bytes and timing are measured, not exact wire overhead. Local trusted demonstration only; do not expose HTTP/RPC publicly. Historical Swagger title and image tag are not implementation version identifiers.
+
+## License
+
+The original software and associated software documentation are licensed under the [MIT License](LICENSE).
+
+Academic reports, proposals, experimental evidence and screenshots are excluded from this license grant unless explicitly stated otherwise. Third-party assets remain subject to their respective licenses.
+
+See [Third-Party Notices](THIRD_PARTY_NOTICES.md) for attribution and asset information.
